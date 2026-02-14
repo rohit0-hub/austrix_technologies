@@ -1,0 +1,216 @@
+import React, { useState } from 'react';
+import { Mail, Phone, MapPin, Send, Loader2 } from 'lucide-react';
+
+const Contact = () => {
+    const [formData, setFormData] = useState({
+        fullName: '',
+        email: '',
+        message: ''
+    });
+    const [status, setStatus] = useState('');
+    const [loading, setLoading] = useState(false);
+
+    const handleChange = (e) => {
+        setFormData({
+            ...formData,
+            [e.target.name]: e.target.value
+        });
+    };
+
+    const handleSubmit = async (e) => {
+        e.preventDefault();
+        setLoading(true);
+        setStatus('');
+
+        // Simulating API call for now or use existing logic
+        try {
+            const response = await fetch('http://localhost:5001/api/contact', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(formData),
+            });
+
+            if (response.ok) {
+                setStatus('success');
+                setFormData({ fullName: '', email: '', message: '' });
+                setTimeout(() => setStatus(''), 5000);
+            } else {
+                setStatus('error');
+            }
+        } catch (error) {
+            console.error('Error:', error);
+            setStatus('error');
+        } finally {
+            setLoading(false);
+        }
+    };
+
+    return (
+        <section style={{
+            paddingTop: '120px',
+            paddingBottom: '100px',
+            minHeight: '100vh',
+            backgroundColor: 'var(--bg-white)'
+        }}>
+            <div className="container" style={{ maxWidth: '1000px' }}>
+                <div style={{ textAlign: 'center', marginBottom: '80px' }}>
+                    <span style={{
+                        color: 'var(--text-light)',
+                        fontWeight: 600,
+                        fontSize: '0.875rem',
+                        textTransform: 'uppercase',
+                        letterSpacing: '1.5px',
+                        display: 'block',
+                        marginBottom: '16px'
+                    }}>
+                        Get In Touch
+                    </span>
+                    <h2 style={{
+                        fontSize: 'clamp(2.5rem, 5vw, 3.5rem)',
+                        fontWeight: 700,
+                        color: 'var(--text-dark)',
+                        marginBottom: '24px'
+                    }}>
+                        Let's Build Something Great
+                    </h2>
+                    <p style={{ fontSize: '1.125rem', color: 'var(--text-body)', maxWidth: '600px', margin: '0 auto' }}>
+                        Have a project in mind? We'd love to hear from you. Send us a message and we'll get back to you shortly.
+                    </p>
+                </div>
+
+                <div style={{
+                    display: 'grid',
+                    gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
+                    gap: '60px',
+                    alignItems: 'start'
+                }}>
+                    {/* Contact Info Side */}
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '40px' }}>
+                        <div style={{ borderRadius: '12px', overflow: 'hidden', height: '300px', boxShadow: '0 10px 30px rgba(0,0,0,0.05)' }}>
+                            <img
+                                src="https://images.unsplash.com/photo-1516387938699-a93567ec168e?auto=format&fit=crop&q=80&w=600"
+                                alt="Modern Workspace"
+                                style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                            />
+                        </div>
+
+                        <div style={{ display: 'flex', flexDirection: 'column', gap: '30px' }}>
+                            <div style={{ display: 'flex', gap: '20px', alignItems: 'center' }}>
+                                <div style={{ width: '50px', height: '50px', borderRadius: '12px', background: 'var(--bg-light)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--primary)' }}>
+                                    <Mail size={24} />
+                                </div>
+                                <div>
+                                    <h3 style={{ fontSize: '1.1rem', fontWeight: 600, color: 'var(--text-dark)', marginBottom: '4px' }}>Email Us</h3>
+                                    <p style={{ color: 'var(--text-body)' }}>hello@austrix.com</p>
+                                </div>
+                            </div>
+
+                            <div style={{ display: 'flex', gap: '20px', alignItems: 'center' }}>
+                                <div style={{ width: '50px', height: '50px', borderRadius: '12px', background: 'var(--bg-light)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--primary)' }}>
+                                    <Phone size={24} />
+                                </div>
+                                <div>
+                                    <h3 style={{ fontSize: '1.1rem', fontWeight: 600, color: 'var(--text-dark)', marginBottom: '4px' }}>Call Us</h3>
+                                    <p style={{ color: 'var(--text-body)' }}>+91 9970070314</p>
+                                </div>
+                            </div>
+
+                            <div style={{ display: 'flex', gap: '20px', alignItems: 'center' }}>
+                                <div style={{ width: '50px', height: '50px', borderRadius: '12px', background: 'var(--bg-light)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--primary)' }}>
+                                    <MapPin size={24} />
+                                </div>
+                                <div>
+                                    <h3 style={{ fontSize: '1.1rem', fontWeight: 600, color: 'var(--text-dark)', marginBottom: '4px' }}>Visit Us</h3>
+                                    <p style={{ color: 'var(--text-body)' }}>plot 88 post kadbi square kamptee road nagpur, 440014</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    {/* Form Side */}
+                    <div style={{
+                        background: 'white',
+                        padding: '40px',
+                        borderRadius: '24px',
+                        border: '1px solid var(--border)',
+                        boxShadow: '0 20px 40px -10px rgba(0, 0, 0, 0.05)'
+                    }}>
+                        <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
+                            <div>
+                                <label style={{ display: 'block', marginBottom: '8px', fontWeight: 500, color: 'var(--text-dark)' }}>Full Name</label>
+                                <input
+                                    type="text"
+                                    name="fullName"
+                                    value={formData.fullName}
+                                    onChange={handleChange}
+                                    style={{ width: '100%', padding: '14px', borderRadius: '8px', border: '1px solid var(--border)', fontSize: '1rem', outline: 'none', transition: 'border-color 0.2s', backgroundColor: 'var(--bg-light)' }}
+                                    onFocus={(e) => e.target.style.borderColor = 'var(--primary)'}
+                                    onBlur={(e) => e.target.style.borderColor = 'var(--border)'}
+                                    required
+                                />
+                            </div>
+                            <div>
+                                <label style={{ display: 'block', marginBottom: '8px', fontWeight: 500, color: 'var(--text-dark)' }}>Email Address</label>
+                                <input
+                                    type="email"
+                                    name="email"
+                                    value={formData.email}
+                                    onChange={handleChange}
+                                    style={{ width: '100%', padding: '14px', borderRadius: '8px', border: '1px solid var(--border)', fontSize: '1rem', outline: 'none', transition: 'border-color 0.2s', backgroundColor: 'var(--bg-light)' }}
+                                    onFocus={(e) => e.target.style.borderColor = 'var(--primary)'}
+                                    onBlur={(e) => e.target.style.borderColor = 'var(--border)'}
+                                    required
+                                />
+                            </div>
+                            <div>
+                                <label style={{ display: 'block', marginBottom: '8px', fontWeight: 500, color: 'var(--text-dark)' }}>Message</label>
+                                <textarea
+                                    rows="5"
+                                    name="message"
+                                    value={formData.message}
+                                    onChange={handleChange}
+                                    style={{ width: '100%', padding: '14px', borderRadius: '8px', border: '1px solid var(--border)', fontSize: '1rem', outline: 'none', transition: 'border-color 0.2s', backgroundColor: 'var(--bg-light)', resize: 'vertical' }}
+                                    onFocus={(e) => e.target.style.borderColor = 'var(--primary)'}
+                                    onBlur={(e) => e.target.style.borderColor = 'var(--border)'}
+                                    required
+                                ></textarea>
+                            </div>
+
+                            <button type="submit" className="btn-primary" disabled={loading} style={{ width: '100%', display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '10px' }}>
+                                {loading ? (
+                                    <>
+                                        <Loader2 className="animate-spin" size={20} />
+                                        Sending...
+                                    </>
+                                ) : (
+                                    <>
+                                        <Send size={18} /> Send Message
+                                    </>
+                                )}
+                            </button>
+
+                            {status === 'success' && (
+                                <div style={{ color: 'green', display: 'flex', alignItems: 'center', gap: '8px', marginTop: '10px' }}>
+                                    <span>Message sent successfully!</span>
+                                </div>
+                            )}
+                            {status === 'error' && (
+                                <div style={{ color: 'red', display: 'flex', alignItems: 'center', gap: '8px', marginTop: '10px' }}>
+                                    <span>Something went wrong. Please try again.</span>
+                                </div>
+                            )}
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <style>{`
+                @media (max-width: 900px) {
+                    .container > div:last-child { grid-template-columns: 1fr !important; }
+                }
+            `}</style>
+        </section>
+    );
+};
+
+export default Contact;

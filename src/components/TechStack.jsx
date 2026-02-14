@@ -1,0 +1,167 @@
+import React from 'react';
+import { Code2, Database, Layout, Server, Smartphone, Cloud, Shield, Zap, Cpu } from 'lucide-react';
+import { Link } from 'react-router-dom';
+
+const TechStack = () => {
+    const categories = [
+        {
+            title: 'Frontend Development',
+            description: 'Building responsive, interactive, and fast user interfaces.',
+            icon: <Layout size={28} />,
+            technologies: ['React.js', 'Next.js', 'Vue.js', 'TypeScript', 'Tailwind CSS', 'Redux', 'Framer Motion']
+        },
+        {
+            title: 'Backend & API',
+            description: 'Robust server-side logic and scalable APIs.',
+            icon: <Server size={28} />,
+            technologies: ['Node.js', 'Express', 'Django', 'Python', 'GraphQL', 'REST API', 'Microservices']
+        },
+        {
+            title: 'Database & Storage',
+            description: 'Secure and efficient data management.',
+            icon: <Database size={28} />,
+            technologies: ['PostgreSQL', 'MongoDB', 'MySQL', 'Redis', 'Supabase', 'Firebase']
+        },
+        {
+            title: 'Mobile Development',
+            description: 'Cross-platform and native mobile experiences.',
+            icon: <Smartphone size={28} />,
+            technologies: ['React Native', 'Flutter', 'iOS (Swift)', 'Android (Kotlin)', 'Expo']
+        },
+        {
+            title: 'Cloud & DevOps',
+            description: 'Automated deployment and scalable infrastructure.',
+            icon: <Cloud size={28} />,
+            technologies: ['AWS', 'Google Cloud', 'Docker', 'Kubernetes', 'CI/CD', 'Terraform']
+        },
+        {
+            title: 'Security & Optimization',
+            description: 'Ensuring data protection and high performance.',
+            icon: <Shield size={28} />,
+            technologies: ['OAuth 2.0', 'JWT', 'SSL/TLS', 'Cloudflare', 'Performance Tuning']
+        }
+    ];
+
+    const strategyPoints = [
+        { icon: <Zap size={24} />, title: "High Performance", desc: "Optimized for speed and efficiency." },
+        { icon: <Cpu size={24} />, title: "Scalability", desc: "Built to grow with your business needs." },
+        { icon: <Shield size={24} />, title: "Security First", desc: "Enterprise-grade protection standards." }
+    ];
+
+    return (
+        <div style={{ backgroundColor: 'var(--bg-white)', paddingBottom: '100px' }}>
+            {/* Hero Section */}
+            <section style={{
+                padding: '120px 0 80px 0',
+                textAlign: 'center',
+                background: 'linear-gradient(to bottom, var(--bg-light), transparent)'
+            }}>
+                <div className="container">
+                    <span style={{ color: 'var(--primary)', fontWeight: 600, letterSpacing: '1px', textTransform: 'uppercase', fontSize: '0.9rem', marginBottom: '16px', display: 'block' }}>
+                        Technology
+                    </span>
+                    <h1 style={{ fontSize: '3.5rem', fontWeight: 800, color: 'var(--text-dark)', marginBottom: '24px' }}>
+                        Built on Modern Foundations
+                    </h1>
+                    <p style={{ fontSize: '1.2rem', color: 'var(--text-body)', maxWidth: '700px', margin: '0 auto' }}>
+                        We choose the right tools for the job. Our technology stack is curated for performance, scalability, and long-term maintainability.
+                    </p>
+                </div>
+            </section>
+
+            {/* Strategic Approach */}
+            <section style={{ padding: '60px 0' }}>
+                <div className="container">
+                    <div style={{ display: 'flex', justifyContent: 'center', gap: '40px', flexWrap: 'wrap', marginBottom: '80px' }}>
+                        {strategyPoints.map((point, index) => (
+                            <div key={index} style={{ display: 'flex', alignItems: 'center', gap: '16px', backgroundColor: 'white', padding: '20px 32px', borderRadius: '50px', border: '1px solid var(--border)', boxShadow: '0 4px 12px rgba(0,0,0,0.03)' }}>
+                                <div style={{ color: 'var(--primary)' }}>{point.icon}</div>
+                                <div>
+                                    <h4 style={{ margin: 0, fontSize: '1rem', fontWeight: 600, color: 'var(--text-dark)' }}>{point.title}</h4>
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            </section>
+
+            {/* Tech Grid */}
+            <section>
+                <div className="container">
+                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(350px, 1fr))', gap: '30px' }}>
+                        {categories.map((category, index) => (
+                            <div key={index} style={{
+                                padding: '40px',
+                                backgroundColor: 'white',
+                                borderRadius: '16px',
+                                border: '1px solid var(--border)',
+                                transition: 'transform 0.3s ease, box-shadow 0.3s ease',
+                                position: 'relative',
+                                overflow: 'hidden'
+                            }}
+                                onMouseEnter={(e) => {
+                                    e.currentTarget.style.transform = 'translateY(-5px)';
+                                    e.currentTarget.style.boxShadow = '0 20px 40px -5px rgba(0, 0, 0, 0.1)';
+                                    e.currentTarget.style.borderColor = 'var(--primary)';
+                                }}
+                                onMouseLeave={(e) => {
+                                    e.currentTarget.style.transform = 'translateY(0)';
+                                    e.currentTarget.style.boxShadow = 'none';
+                                    e.currentTarget.style.borderColor = 'var(--border)';
+                                }}
+                            >
+                                <div style={{
+                                    width: '50px', height: '50px', borderRadius: '10px',
+                                    background: 'var(--bg-light)', color: 'var(--primary)',
+                                    display: 'flex', alignItems: 'center', justifyContent: 'center',
+                                    marginBottom: '24px'
+                                }}>
+                                    {category.icon}
+                                </div>
+                                <h3 style={{ fontSize: '1.4rem', fontWeight: 700, color: 'var(--text-dark)', marginBottom: '8px' }}>
+                                    {category.title}
+                                </h3>
+                                <p style={{ color: 'var(--text-light)', fontSize: '0.95rem', marginBottom: '24px' }}>
+                                    {category.description}
+                                </p>
+
+                                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px' }}>
+                                    {category.technologies.map((tech, i) => (
+                                        <span key={i} style={{
+                                            padding: '6px 14px',
+                                            backgroundColor: 'rgba(37, 99, 235, 0.05)',
+                                            color: 'var(--primary)',
+                                            borderRadius: '6px',
+                                            fontSize: '0.85rem',
+                                            fontWeight: 500,
+                                            border: '1px solid rgba(37, 99, 235, 0.1)'
+                                        }}>
+                                            {tech}
+                                        </span>
+                                    ))}
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            </section>
+
+            {/* Simple CTA */}
+            <section style={{ marginTop: '100px', textAlign: 'center' }}>
+                <div className="container">
+                    <div style={{ background: 'var(--text-dark)', borderRadius: '20px', padding: '60px', color: 'white' }}>
+                        <h2 style={{ fontSize: '2.5rem', fontWeight: 700, marginBottom: '20px' }}>Have a specific tech requirement?</h2>
+                        <p style={{ fontSize: '1.1rem', color: 'rgba(255,255,255,0.7)', marginBottom: '30px' }}>
+                            Our engineers are adaptable and can work with your existing stack.
+                        </p>
+                        <Link to="/contact" className="btn-primary" style={{ backgroundColor: 'white', color: 'var(--text-dark)', border: 'none' }}>
+                            Discuss Your Project
+                        </Link>
+                    </div>
+                </div>
+            </section>
+        </div>
+    );
+};
+
+export default TechStack;
