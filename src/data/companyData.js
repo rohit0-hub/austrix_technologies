@@ -68,6 +68,27 @@ export const testimonials = [
 
 export const bfsiPartners = ['Manipal', 'ITM', 'NIIT', 'Adda247'];
 
+export const teamMembers = [
+  {
+    name: 'Rohit Dekate',
+    role: 'Product Manager & Full-Stack Software Engineer',
+    description:
+      'Drives product planning and full-stack engineering, turning business requirements into scalable, on-time software releases.',
+  },
+  {
+    name: 'Pranjali',
+    role: 'HR Head',
+    description:
+      'Leads talent acquisition, team culture, and people operations to keep Austrix Innovations growing with the right talent.',
+  },
+  {
+    name: 'Ankit',
+    role: 'Team Lead & Mobile App Full-Stack Developer',
+    description:
+      'Leads engineering execution and builds high-performance mobile apps and full-stack solutions for web and field teams.',
+  },
+];
+
 export const divisions = [
   {
     id: 'it',

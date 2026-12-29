@@ -15,6 +15,11 @@
 - **Anita Tembhurne** — Founder & Director
 - **Ayush Tembhurne** — Co-Founder & CTO
 
+## Core Team
+- **Rohit Dekate** — Product Manager & Full-Stack Software Engineer
+- **Pranjali** — HR Head
+- **Ankit** — Team Lead & Mobile App Full-Stack Developer
+
 ## Key Pages
 - [Home](https://www.austrixinnovations.com/)
 - [About](https://www.austrixinnovations.com/about)

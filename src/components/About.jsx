@@ -2,7 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { Quote, Code2, GraduationCap, ExternalLink, CheckCircle, Building2, ArrowRight } from 'lucide-react';
 import SEO from './SEO';
-import { divisions, bfsiPartners } from '../data/companyData';
+import { divisions, bfsiPartners, teamMembers } from '../data/companyData';
 
 const About = () => {
     const leaders = [
@@ -45,7 +45,7 @@ const About = () => {
                 </div>
 
                 {/* Leadership Team Section */}
-                <section style={{ marginBottom: '96px' }}>
+                <section style={{ marginBottom: '88px' }}>
                     <div style={{ textAlign: 'center', marginBottom: '52px' }}>
                         <h2 style={{ fontSize: '2.2rem', fontWeight: 800, color: 'var(--text-dark)', marginBottom: '12px' }}>
                             Meet Our Leadership
@@ -88,6 +88,50 @@ const About = () => {
                                         &ldquo;{leader.quote}&rdquo;
                                     </div>
                                 </div>
+                            </div>
+                        ))}
+                    </div>
+                </section>
+
+                {/* Core Team / Employees Section */}
+                <section style={{ marginBottom: '96px' }}>
+                    <div style={{ textAlign: 'center', marginBottom: '52px' }}>
+                        <span className="section-eyebrow">Our Team</span>
+                        <h2 style={{ fontSize: '2.2rem', fontWeight: 800, color: 'var(--text-dark)', marginBottom: '12px' }}>
+                            Meet the People Behind the Work
+                        </h2>
+                        <p style={{ fontSize: '1.05rem', color: 'var(--text-body)', maxWidth: '620px', margin: '0 auto' }}>
+                            Our core team of product, engineering, and people leaders turning ideas into dependable software.
+                        </p>
+                    </div>
+
+                    <div className="grid-3">
+                        {teamMembers.map((member) => (
+                            <div
+                                key={member.name}
+                                className="card-hover"
+                                style={{
+                                    backgroundColor: 'white',
+                                    borderRadius: '16px',
+                                    border: '1px solid var(--border)',
+                                    borderTop: '4px solid var(--primary)',
+                                    padding: '32px',
+                                    boxShadow: 'var(--shadow-sm)',
+                                    display: 'flex',
+                                    flexDirection: 'column'
+                                }}
+                            >
+                                <div style={{ paddingBottom: '16px', marginBottom: '16px', borderBottom: '1px solid var(--border)' }}>
+                                    <h3 style={{ fontSize: '1.35rem', fontWeight: 700, color: 'var(--text-dark)', marginBottom: '6px' }}>
+                                        {member.name}
+                                    </h3>
+                                    <p style={{ color: 'var(--primary)', fontWeight: 600, fontSize: '0.82rem', textTransform: 'uppercase', letterSpacing: '0.7px', lineHeight: 1.45 }}>
+                                        {member.role}
+                                    </p>
+                                </div>
+                                <p style={{ color: 'var(--text-body)', fontSize: '0.94rem', lineHeight: 1.65 }}>
+                                    {member.description}
+                                </p>
                             </div>
                         ))}
                     </div>
