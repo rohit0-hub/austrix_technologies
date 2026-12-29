@@ -134,7 +134,7 @@ const Home = () => {
                             />
                             <div style={{ minWidth: 0 }}>
                                 <div className="trust-logo-name">{saasProduct.name}</div>
-                                <div className="trust-logo-meta">Our SaaS Product</div>
+                                <div className="trust-logo-meta">SaaS Product</div>
                             </div>
                         </a>
 
@@ -829,6 +829,8 @@ const Home = () => {
                                                     <img
                                                         src={partner.logo}
                                                         alt={`${partner.name} logo`}
+                                                        width="120"
+                                                        height="32"
                                                         loading="lazy"
                                                         decoding="async"
                                                     />

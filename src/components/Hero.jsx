@@ -16,20 +16,22 @@ const Hero = () => {
                 <div>
                     <h1 style={{
                         fontFamily: 'var(--font-display)',
-                        fontSize: 'clamp(2.5rem, 5.1vw, 4.15rem)',
-                        lineHeight: 1.06,
+                        fontSize: 'clamp(2.45rem, 5.1vw, 4.15rem)',
+                        lineHeight: 1.12,
                         marginBottom: '24px',
                         fontWeight: 700,
                         color: 'var(--text-dark)',
                         letterSpacing: '-0.035em'
                     }}>
                         Software Built to Run{' '}
+                        <span style={{ color: 'var(--primary)' }}>Real</span>{' '}
                         <span style={{
                             color: 'var(--primary)',
                             borderBottom: '3px solid var(--primary)',
-                            paddingBottom: '2px'
+                            paddingBottom: '2px',
+                            display: 'inline-block'
                         }}>
-                            Real Businesses.
+                            Businesses.
                         </span>
                     </h1>
 

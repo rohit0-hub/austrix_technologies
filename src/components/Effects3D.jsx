@@ -673,7 +673,7 @@ const HERO_SLIDES = [
     status: 'Live',
     type: 'globe',
     footerLabel: 'Built for Growth',
-    footerTitle: 'Web, App, SaaS, ERP & CRM',
+    footerTitle: 'Web · App · SaaS · ERP',
     ctaLabel: 'Start Project',
     ctaTo: '/contact',
   },
@@ -697,7 +697,7 @@ const HERO_SLIDES = [
     status: 'Live',
     logo: '/logos/karnadigit.png',
     summary: 'Corporate website with full Admin HR/Payroll and mobile Employee Self-Service portal.',
-    chips: ['Attendance', 'Leave & LWP', 'PF / TDS Payroll', 'PDF Payslips'],
+    chips: ['Attendance', 'Leave & LWP', 'PF & TDS', 'PDF Payslips'],
     footerLabel: 'Client Deliverable',
     footerTitle: 'karnadigititservices.in',
     ctaLabel: 'Visit Site',
@@ -896,9 +896,9 @@ export const HeroScene3D = () => {
                       <div className="hero-globe-frame" style={{ marginBottom: '14px' }}>
                         <OrbitalGlobeCanvas size={204} />
                         <div className="hero-globe-telemetry">
-                          <span>NAGPUR · IN</span>
+                          <span>NAGPUR, IN</span>
                           <span>ALL SOFTWARE</span>
-                          <span>LIVE SYSTEMS</span>
+                          <span>LIVE</span>
                         </div>
                       </div>
                     ) : (

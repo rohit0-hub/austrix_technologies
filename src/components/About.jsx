@@ -25,7 +25,7 @@ const About = () => {
         <div style={{ paddingTop: '112px', minHeight: '100vh', backgroundColor: 'var(--bg-white)', position: 'relative', overflow: 'hidden' }}>
             <div className="aurora-orb aurora-orb-blue" style={{ width: '380px', height: '380px', top: '20px', right: '-120px' }} aria-hidden="true" />
             <div className="aurora-orb aurora-orb-cyan" style={{ width: '320px', height: '320px', top: '340px', left: '-120px' }} aria-hidden="true" />
-            <div style={{ position: 'absolute', top: '128px', right: '6%', opacity: 0.7 }} aria-hidden="true">
+            <div className="desktop-accent-cube" style={{ position: 'absolute', top: '128px', right: '6%', opacity: 0.7 }} aria-hidden="true">
                 <Cube3D size={56} />
             </div>
             <SEO
@@ -242,6 +242,8 @@ const About = () => {
                                                     <img
                                                         src={partner.logo}
                                                         alt={`${partner.name} logo`}
+                                                        width="120"
+                                                        height="32"
                                                         loading="lazy"
                                                         decoding="async"
                                                     />

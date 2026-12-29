@@ -157,10 +157,12 @@ const Contact = () => {
                     }}>
                         <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
                             <div>
-                                <label style={{ display: 'block', marginBottom: '8px', fontWeight: 500, color: 'var(--text-dark)' }}>Full Name</label>
+                                <label htmlFor="contact-full-name" style={{ display: 'block', marginBottom: '8px', fontWeight: 500, color: 'var(--text-dark)' }}>Full Name</label>
                                 <input
+                                    id="contact-full-name"
                                     type="text"
                                     name="fullName"
+                                    autoComplete="name"
                                     value={formData.fullName}
                                     onChange={handleChange}
                                     style={{ width: '100%', padding: '14px', borderRadius: '8px', border: '1px solid var(--border)', fontSize: '1rem', outline: 'none', transition: 'border-color 0.2s', backgroundColor: 'var(--bg-light)' }}
@@ -170,10 +172,12 @@ const Contact = () => {
                                 />
                             </div>
                             <div>
-                                <label style={{ display: 'block', marginBottom: '8px', fontWeight: 500, color: 'var(--text-dark)' }}>Email Address</label>
+                                <label htmlFor="contact-email" style={{ display: 'block', marginBottom: '8px', fontWeight: 500, color: 'var(--text-dark)' }}>Email Address</label>
                                 <input
+                                    id="contact-email"
                                     type="email"
                                     name="email"
+                                    autoComplete="email"
                                     value={formData.email}
                                     onChange={handleChange}
                                     style={{ width: '100%', padding: '14px', borderRadius: '8px', border: '1px solid var(--border)', fontSize: '1rem', outline: 'none', transition: 'border-color 0.2s', backgroundColor: 'var(--bg-light)' }}
@@ -183,8 +187,9 @@ const Contact = () => {
                                 />
                             </div>
                             <div>
-                                <label style={{ display: 'block', marginBottom: '8px', fontWeight: 500, color: 'var(--text-dark)' }}>Message</label>
+                                <label htmlFor="contact-message" style={{ display: 'block', marginBottom: '8px', fontWeight: 500, color: 'var(--text-dark)' }}>Message</label>
                                 <textarea
+                                    id="contact-message"
                                     rows="5"
                                     name="message"
                                     value={formData.message}
