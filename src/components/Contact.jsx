@@ -22,7 +22,6 @@ const Contact = () => {
         setLoading(true);
         setStatus('');
 
-        // Simulating API call for now or use existing logic
         try {
             const response = await fetch(`${import.meta.env.VITE_API_BASE_URL}/api/contact`, {
                 method: 'POST',

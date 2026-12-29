@@ -1,10 +1,6 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 
 const TermsOfService = () => {
-    useEffect(() => {
-        window.scrollTo(0, 0);
-    }, []);
-
     return (
         <div style={{ backgroundColor: 'var(--bg-white)', padding: '120px 0' }}>
             <div className="container" style={{ maxWidth: '800px' }}>

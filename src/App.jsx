@@ -24,8 +24,6 @@ const ScrollToTop = () => {
 import PrivacyPolicy from './components/PrivacyPolicy';
 import TermsOfService from './components/TermsOfService';
 
-// ... (previous imports)
-
 function App() {
   return (
     <Router>

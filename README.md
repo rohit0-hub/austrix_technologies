@@ -1,123 +1,54 @@
-# Ausat Technologies Website
+# Austrix Innovations Website
 
-Professional website for Ausat Technologies - A Nagpur-based software startup providing complete software solutions.
+Official frontend website for **Austrix Innovations** — [austrixinnovations.com](https://www.austrixinnovations.com/).
 
-## Features
+## Overview
 
-- 🎨 Modern, premium dark theme design
-- ⚡ Built with React + Vite for blazing fast performance
-- 🎭 Smooth animations using Framer Motion
-- 📱 Fully responsive (mobile, tablet, desktop)
-- 📧 Contact form with email integration
-- 💼 Careers page
-- 🛠️ Tech stack showcase
+Austrix Innovations operates two core divisions:
+- **IT Division** (`austrixinnovations.com`) — Custom web applications, mobile apps, field sales automation CRMs, UI/UX design, and cloud solutions.
+- **BFSI Division** ([austrixbfsiacademy.in](https://austrixbfsiacademy.in/)) — Our specialized BFSI training venture with institutional and channel partners including Manipal, ITM, NIIT, and Adda247.
 
 ## Tech Stack
 
-### Frontend
-- React.js
-- Vite
-- Framer Motion (animations)
-- Lucide React (icons)
-- Vanilla CSS
-
-### Backend
-- Node.js
-- Express
-- Nodemailer (email sending)
-- CORS
-
-## Getting Started
-
-### Prerequisites
-- Node.js (v14 or higher)
-- npm or yarn
-
-### Installation
-
-1. **Clone the repository**
-```bash
-cd /Users/apple/Desktop/ausattechnologies
-```
-
-2. **Install frontend dependencies**
-```bash
-npm install
-```
-
-3. **Install backend dependencies**
-```bash
-cd server
-npm install
-cd ..
-```
-
-### Running the Application
-
-You need to run both frontend and backend servers:
-
-#### Terminal 1 - Frontend (React)
-```bash
-npm run dev
-```
-The frontend will run on `http://localhost:5173` or `http://localhost:5174`
-
-#### Terminal 2 - Backend (Node.js)
-```bash
-cd server
-npm start
-```
-The backend will run on `http://localhost:5000`
-
-## Email Configuration
-
-The contact form sends emails to: **info@ausattechnologies.com**
-
-Email credentials are stored in `server/.env`:
-- Email: ausattechnologies@gmail.com
-- Password: Ayush@2681998
-
-**Note:** For Gmail, you may need to enable "Less secure app access" or use an App Password.
-
-## Contact Information
-
-- **Address:** Plot 88, Post Kamptee Road, Nagpur 440014
-- **Phone:** +91 9970070314
-- **Email:** info@ausattechnologies.com
-- **HR Email:** hr@ausattechnologies.com
-
-## Services
-
-- Web Development (React.js, Vite)
-- Mobile Development (React Native)
-- UI/UX Design (Figma)
-- Video Editing
-- Complete Software Solutions
+- **React 19** + **Vite 7**
+- **React Router DOM**
+- **Lucide React**
+- **CSS Variables** (clean responsive layout)
 
 ## Project Structure
 
 ```
-ausattechnologies/
-├── src/
-│   ├── components/
-│   │   ├── Navbar.jsx
-│   │   ├── Hero.jsx
-│   │   ├── Services.jsx
-│   │   ├── TechStack.jsx
-│   │   ├── Careers.jsx
-│   │   ├── Contact.jsx
-│   │   └── Footer.jsx
-│   ├── App.jsx
-│   ├── main.jsx
-│   └── index.css
-├── server/
-│   ├── index.js
-│   ├── .env
-│   └── package.json
-├── package.json
-└── README.md
+src/
+├── assets/images/        # Brand logos
+├── components/           # Page & layout components
+├── data/companyData.js   # Clients, testimonials & divisions data
+├── App.jsx               # Route configuration
+├── index.css             # Design system & responsive styles
+└── main.jsx              # App entry point
+```
+
+## Development
+
+```bash
+npm install
+npm run dev
+```
+
+## Build
+
+```bash
+npm run build
+npm run preview
+```
+
+## Environment Variables
+
+Create a `.env` file with:
+
+```env
+VITE_API_BASE_URL=<your-backend-api-url>
 ```
 
 ## License
 
-© 2026 Ausat Technologies. All Rights Reserved.
+© Austrix Innovations. All Rights Reserved.

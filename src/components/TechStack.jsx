@@ -1,5 +1,5 @@
 import React from 'react';
-import { Code2, Database, Layout, Server, Smartphone, Cloud, Shield, Zap, Cpu } from 'lucide-react';
+import { Database, Layout, Server, Smartphone, Cloud, Shield, Zap, Cpu } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 const TechStack = () => {
