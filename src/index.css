@@ -1190,7 +1190,9 @@ h1, h2, h3, h4 {
   .hero-3d-badge-top,
   .hero-3d-badge-bottom,
   .hero-3d-live-dot,
-  .hero-3d-line-anim {
+  .hero-3d-line-anim,
+  .marquee-track,
+  .beam-border-shell::before {
     animation: none !important;
   }
 
@@ -1198,5 +1200,237 @@ h1, h2, h3, h4 {
     opacity: 1 !important;
     transform: none !important;
     transition: none !important;
+  }
+
+  .cursor-spotlight-glow,
+  .cursor-spotlight-ring {
+    display: none !important;
+  }
+}
+
+/* =========================================================
+   NEXT-LEVEL SIGNATURE EFFECTS (BEAM BORDERS, MARQUEE,
+   CURSOR SPOTLIGHT, SCROLL RAIL, FILM GRAIN)
+   ========================================================= */
+
+/* Subtle tactile film-grain overlay across the entire viewport */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9998;
+  opacity: 0.026;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Scroll Progress Rail */
+.scroll-progress-track {
+  position: fixed;
+  top: 80px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: transparent;
+  z-index: 1001;
+  pointer-events: none;
+}
+
+.scroll-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #0F4C54 0%, #1F7A86 65%, #A7DCE2 100%);
+  box-shadow: 0 0 10px rgba(31, 122, 134, 0.55);
+  transition: width 0.08s linear;
+}
+
+/* Cursor Spotlight Glow + Precision Ring */
+.cursor-spotlight-glow {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 440px;
+  height: 440px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(15, 76, 84, 0.085), transparent 65%);
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  will-change: transform;
+}
+
+.cursor-spotlight-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1px solid rgba(15, 76, 84, 0.38);
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  will-change: transform;
+}
+
+@media (hover: none), (pointer: coarse) {
+  .cursor-spotlight-glow,
+  .cursor-spotlight-ring {
+    display: none !important;
+  }
+}
+
+/* Animated Conic Light Beam Perimeter Border */
+@property --beam-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes beamRotate {
+  to {
+    --beam-angle: 360deg;
+  }
+}
+
+.beam-border-shell {
+  position: relative;
+  border-radius: 15px;
+  padding: 1.5px;
+  transform: translateZ(26px);
+  background: conic-gradient(
+    from var(--beam-angle),
+    rgba(196, 214, 217, 0.14) 0deg,
+    rgba(167, 220, 226, 0.85) 60deg,
+    rgba(255, 255, 255, 0.95) 90deg,
+    rgba(31, 122, 134, 0.65) 130deg,
+    rgba(196, 214, 217, 0.12) 200deg,
+    rgba(196, 214, 217, 0.14) 360deg
+  );
+  animation: beamRotate 6s linear infinite;
+  box-shadow: 0 36px 76px -18px rgba(11, 17, 18, 0.56);
+}
+
+.beam-border-inner {
+  transform: none !important;
+  border: none !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1) !important;
+  animation: none !important;
+}
+
+.beam-border-shell-light {
+  position: relative;
+  border-radius: 15px;
+  padding: 1.5px;
+  background: conic-gradient(
+    from var(--beam-angle),
+    rgba(15, 76, 84, 0.14) 0deg,
+    rgba(15, 76, 84, 0.68) 65deg,
+    rgba(31, 122, 134, 0.9) 95deg,
+    rgba(15, 76, 84, 0.14) 160deg,
+    rgba(15, 76, 84, 0.14) 360deg
+  );
+  animation: beamRotate 7.5s linear infinite;
+  box-shadow: var(--shadow-lg);
+}
+
+/* Orbital Globe Frame inside Hero 3D Card */
+.hero-globe-frame {
+  position: relative;
+  background: radial-gradient(circle at 50% 45%, rgba(31, 122, 134, 0.18), rgba(7, 11, 12, 0.72) 72%);
+  border: 1px solid rgba(196, 214, 217, 0.14);
+  border-radius: 10px;
+  padding: 8px 8px 10px;
+  margin-bottom: 16px;
+  overflow: hidden;
+}
+
+.hero-globe-telemetry {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.09em;
+  color: rgba(167, 220, 226, 0.75);
+  padding: 6px 6px 0;
+  border-top: 1px solid rgba(196, 214, 217, 0.1);
+}
+
+/* Infinite Architectural Marquee Ribbon */
+.marquee-shell {
+  width: 100%;
+  overflow: hidden;
+  background: var(--bg-dark);
+  border-top: 1px solid rgba(196, 214, 217, 0.14);
+  border-bottom: 1px solid rgba(196, 214, 217, 0.14);
+  padding: 16px 0;
+  position: relative;
+}
+
+.marquee-shell::before,
+.marquee-shell::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 90px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.marquee-shell::before {
+  left: 0;
+  background: linear-gradient(90deg, var(--bg-dark), transparent);
+}
+
+.marquee-shell::after {
+  right: 0;
+  background: linear-gradient(270deg, var(--bg-dark), transparent);
+}
+
+.marquee-track {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  gap: 44px;
+  animation: marqueeScroll 28s linear infinite;
+}
+
+.marquee-shell:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+.marquee-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(226, 236, 238, 0.86);
+  white-space: nowrap;
+}
+
+.marquee-diamond {
+  width: 6px;
+  height: 6px;
+  background: #A7DCE2;
+  transform: rotate(45deg);
+  display: inline-block;
+  flex-shrink: 0;
+  box-shadow: 0 0 8px rgba(167, 220, 226, 0.7);
+}
+
+@keyframes marqueeScroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
   }
 }

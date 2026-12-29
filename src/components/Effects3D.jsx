@@ -1,13 +1,141 @@
 import React, { useEffect, useRef, useState } from 'react';
 import {
   CheckCircle2,
-  Code2,
-  Cpu,
-  Globe,
-  Layers,
   ShieldCheck,
-  Smartphone,
+  ArrowUpRight,
 } from 'lucide-react';
+
+/**
+ * Ultra-thin scroll progress beam locked under the fixed Navbar.
+ */
+export const ScrollProgressRail = () => {
+  const [progress, setProgress] = useState(0);
+
+  useEffect(() => {
+    let ticking = false;
+    const update = () => {
+      const scrollTop = window.scrollY || document.documentElement.scrollTop;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      setProgress(docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0);
+      ticking = false;
+    };
+    const onScroll = () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(update);
+      }
+    };
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', update);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', update);
+    };
+  }, []);
+
+  return (
+    <div className="scroll-progress-track" aria-hidden="true">
+      <div className="scroll-progress-fill" style={{ width: `${progress}%` }} />
+    </div>
+  );
+};
+
+/**
+ * Subtle cursor-following radial spotlight + magnetic hover physics for primary CTAs.
+ */
+export const CursorSpotlight = () => {
+  const dotRef = useRef(null);
+  const glowRef = useRef(null);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    let mx = window.innerWidth / 2;
+    let my = window.innerHeight / 2;
+    let gx = mx;
+    let gy = my;
+    let active = false;
+    let rafId;
+
+    const onMove = (e) => {
+      mx = e.clientX;
+      my = e.clientY;
+      if (!active) {
+        active = true;
+        if (dotRef.current) dotRef.current.style.opacity = '1';
+        if (glowRef.current) glowRef.current.style.opacity = '1';
+      }
+    };
+
+    const onLeave = () => {
+      active = false;
+      if (dotRef.current) dotRef.current.style.opacity = '0';
+      if (glowRef.current) glowRef.current.style.opacity = '0';
+    };
+
+    // Magnetic micro-pull for buttons
+    const buttons = [];
+    const bindButtons = () => {
+      document.querySelectorAll('.btn-primary, .btn-white').forEach((btn) => {
+        if (btn.dataset.magBound) return;
+        btn.dataset.magBound = '1';
+        const onBtnMove = (e) => {
+          const r = btn.getBoundingClientRect();
+          const dx = (e.clientX - (r.left + r.width / 2)) * 0.16;
+          const dy = (e.clientY - (r.top + r.height / 2)) * 0.18;
+          btn.style.translate = `${dx.toFixed(1)}px ${dy.toFixed(1)}px`;
+        };
+        const onBtnLeave = () => {
+          btn.style.translate = '0px 0px';
+        };
+        btn.addEventListener('mousemove', onBtnMove);
+        btn.addEventListener('mouseleave', onBtnLeave);
+        buttons.push({ btn, onBtnMove, onBtnLeave });
+      });
+    };
+
+    bindButtons();
+    const mut = new MutationObserver(bindButtons);
+    mut.observe(document.body, { childList: true, subtree: true });
+
+    const tick = () => {
+      gx += (mx - gx) * 0.12;
+      gy += (my - gy) * 0.12;
+      if (dotRef.current) {
+        dotRef.current.style.transform = `translate3d(${mx}px, ${my}px, 0) translate(-50%, -50%)`;
+      }
+      if (glowRef.current) {
+        glowRef.current.style.transform = `translate3d(${gx}px, ${gy}px, 0) translate(-50%, -50%)`;
+      }
+      rafId = requestAnimationFrame(tick);
+    };
+    rafId = requestAnimationFrame(tick);
+
+    window.addEventListener('mousemove', onMove, { passive: true });
+    document.addEventListener('mouseleave', onLeave);
+
+    return () => {
+      cancelAnimationFrame(rafId);
+      mut.disconnect();
+      window.removeEventListener('mousemove', onMove);
+      document.removeEventListener('mouseleave', onLeave);
+      buttons.forEach(({ btn, onBtnMove, onBtnLeave }) => {
+        btn.removeEventListener('mousemove', onBtnMove);
+        btn.removeEventListener('mouseleave', onBtnLeave);
+      });
+    };
+  }, []);
+
+  return (
+    <>
+      <div ref={glowRef} className="cursor-spotlight-glow" aria-hidden="true" />
+      <div ref={dotRef} className="cursor-spotlight-ring" aria-hidden="true" />
+    </>
+  );
+};
 
 /**
  * Interactive 3D perspective tilt card with cursor-tracking glare highlight.
@@ -104,7 +232,7 @@ export const ScrollReveal3D = ({
           }
         });
       },
-      { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+      { threshold: 0.1, rootMargin: '0px 0px -36px 0px' }
     );
 
     observer.observe(el);
@@ -153,7 +281,7 @@ export const ParticleMeshBg = ({ dark = false, density = 42, className = '' }) =
         x: Math.sin(phi) * Math.cos(theta),
         y: Math.sin(phi) * Math.sin(theta),
         z: Math.cos(phi),
-        r: 1.5 + (i % 3) * 0.75,
+        r: 1.4 + (i % 3) * 0.7,
       };
     });
 
@@ -178,7 +306,7 @@ export const ParticleMeshBg = ({ dark = false, density = 42, className = '' }) =
       }
 
       ctx.clearRect(0, 0, width, height);
-      angle += 0.0028;
+      angle += 0.0024;
 
       const cosY = Math.cos(angle);
       const sinY = Math.sin(angle);
@@ -202,14 +330,13 @@ export const ParticleMeshBg = ({ dark = false, density = 42, className = '' }) =
           sy: cy + y2 * radius * scale * 1.05,
           z: z2,
           scale,
-          r: p.r * scale * 1.45,
+          r: p.r * scale * 1.4,
         };
       });
 
       const lineColor = dark ? '167, 220, 226' : '15, 76, 84';
       const dotColor = dark ? '226, 236, 238' : '15, 76, 84';
 
-      // Connecting lines
       ctx.lineWidth = 0.8;
       for (let i = 0; i < projected.length; i++) {
         for (let j = i + 1; j < projected.length; j++) {
@@ -219,7 +346,7 @@ export const ParticleMeshBg = ({ dark = false, density = 42, className = '' }) =
           const dy = a.sy - b.sy;
           const dist = Math.sqrt(dx * dx + dy * dy);
           if (dist < 115) {
-            const alpha = (1 - dist / 115) * (dark ? 0.24 : 0.12);
+            const alpha = (1 - dist / 115) * (dark ? 0.24 : 0.1);
             ctx.strokeStyle = `rgba(${lineColor}, ${alpha.toFixed(3)})`;
             ctx.beginPath();
             ctx.moveTo(a.sx, a.sy);
@@ -229,10 +356,9 @@ export const ParticleMeshBg = ({ dark = false, density = 42, className = '' }) =
         }
       }
 
-      // Nodes
       for (let i = 0; i < projected.length; i++) {
         const pt = projected[i];
-        const alpha = Math.max(0.12, (pt.z + 1.3) / 2.3) * (dark ? 0.65 : 0.36);
+        const alpha = Math.max(0.1, (pt.z + 1.3) / 2.3) * (dark ? 0.65 : 0.34);
         ctx.fillStyle = `rgba(${dotColor}, ${alpha.toFixed(3)})`;
         ctx.beginPath();
         ctx.arc(pt.sx, pt.sy, pt.r, 0, Math.PI * 2);
@@ -267,7 +393,7 @@ export const Cube3D = ({ size = 84, dark = false, className = '', style = {} }) 
   const faceStyle = {
     width: `${size}px`,
     height: `${size}px`,
-    borderColor: dark ? 'rgba(167, 220, 226, 0.35)' : 'rgba(15, 76, 84, 0.28)',
+    borderColor: dark ? 'rgba(167, 220, 226, 0.35)' : 'rgba(15, 76, 84, 0.26)',
     background: dark
       ? 'linear-gradient(135deg, rgba(31, 122, 134, 0.16), rgba(11, 17, 18, 0.08))'
       : 'linear-gradient(135deg, rgba(15, 76, 84, 0.08), rgba(250, 250, 248, 0.32))',
@@ -292,11 +418,258 @@ export const Cube3D = ({ size = 84, dark = false, className = '', style = {} }) 
 };
 
 /**
- * Flagship interactive 3D software ecosystem visual for the Hero section.
+ * Interactive 60fps 3D Geodesic Orbital Globe with live signal pulses.
+ * Directly inspired by Austrix's metallic orbital "A" emblem.
+ */
+export const OrbitalGlobeCanvas = ({ size = 280 }) => {
+  const canvasRef = useRef(null);
+  const pointerRef = useRef({ vx: 0, vy: 0 });
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = size * dpr;
+    canvas.height = size * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    const cx = size / 2;
+    const cy = size / 2;
+    const R = size * 0.36;
+
+    // Pre-generate Fibonacci sphere points
+    const count = 110;
+    const nodes = Array.from({ length: count }, (_, i) => {
+      const phi = Math.acos(1 - (2 * (i + 0.5)) / count);
+      const theta = Math.PI * (1 + Math.sqrt(5)) * i;
+      return {
+        x: Math.sin(phi) * Math.cos(theta),
+        y: Math.sin(phi) * Math.sin(theta),
+        z: Math.cos(phi),
+        phase: i * 0.37,
+      };
+    });
+
+    // Ring points for tilted metallic orbital ring
+    const ringCount = 96;
+    const makeRing = (tiltX, tiltZ, radiusScale) =>
+      Array.from({ length: ringCount }, (_, i) => {
+        const a = (i / ringCount) * Math.PI * 2;
+        const x0 = Math.cos(a) * radiusScale;
+        const y0 = 0;
+        const z0 = Math.sin(a) * radiusScale;
+        // Tilt X
+        const y1 = y0 * Math.cos(tiltX) - z0 * Math.sin(tiltX);
+        const z1 = y0 * Math.sin(tiltX) + z0 * Math.cos(tiltX);
+        // Tilt Z
+        const x2 = x0 * Math.cos(tiltZ) - y1 * Math.sin(tiltZ);
+        const y2 = x0 * Math.sin(tiltZ) + y1 * Math.cos(tiltZ);
+        return { x: x2, y: y2, z: z1, a };
+      });
+
+    const ringA = makeRing(1.08, -0.42, 1.38);
+    const ringB = makeRing(1.22, 0.58, 1.24);
+
+    let rotY = 0;
+    let rotX = 0.25;
+    let time = 0;
+    let rafId;
+    const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const project = (x, y, z) => {
+      const cosY = Math.cos(rotY);
+      const sinY = Math.sin(rotY);
+      const x1 = x * cosY - z * sinY;
+      const z1 = x * sinY + z * cosY;
+
+      const cosX = Math.cos(rotX);
+      const sinX = Math.sin(rotX);
+      const y2 = y * cosX - z1 * sinX;
+      const z2 = y * sinX + z1 * cosX;
+
+      const perspective = 3.2 / (3.2 + z2);
+      return {
+        sx: cx + x1 * R * perspective,
+        sy: cy + y2 * R * perspective,
+        z: z2,
+        scale: perspective,
+      };
+    };
+
+    const drawRing = (ring, speed, colorRgb, showSatellite) => {
+      const pts = ring.map((p) => project(p.x, p.y, p.z));
+      ctx.lineWidth = 1.2;
+      for (let i = 0; i < pts.length; i++) {
+        const a = pts[i];
+        const b = pts[(i + 1) % pts.length];
+        const depth = (a.z + b.z) * 0.5;
+        const alpha = depth < 0 ? 0.52 : 0.14;
+        ctx.strokeStyle = `rgba(${colorRgb}, ${alpha.toFixed(3)})`;
+        ctx.beginPath();
+        ctx.moveTo(a.sx, a.sy);
+        ctx.lineTo(b.sx, b.sy);
+        ctx.stroke();
+      }
+      if (showSatellite) {
+        const idx = Math.floor(((time * speed) % 1) * pts.length);
+        const sat = pts[idx];
+        const glow = ctx.createRadialGradient(sat.sx, sat.sy, 0, sat.sx, sat.sy, 11);
+        glow.addColorStop(0, 'rgba(255, 255, 255, 0.95)');
+        glow.addColorStop(0.35, 'rgba(167, 220, 226, 0.7)');
+        glow.addColorStop(1, 'rgba(31, 122, 134, 0)');
+        ctx.fillStyle = glow;
+        ctx.beginPath();
+        ctx.arc(sat.sx, sat.sy, 11, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    };
+
+    const render = () => {
+      if (!document.hidden) {
+        ctx.clearRect(0, 0, size, size);
+
+        // Ambient core glow
+        const coreGlow = ctx.createRadialGradient(cx, cy, R * 0.1, cx, cy, R * 1.18);
+        coreGlow.addColorStop(0, 'rgba(31, 122, 134, 0.34)');
+        coreGlow.addColorStop(0.55, 'rgba(15, 76, 84, 0.12)');
+        coreGlow.addColorStop(1, 'rgba(11, 17, 18, 0)');
+        ctx.fillStyle = coreGlow;
+        ctx.beginPath();
+        ctx.arc(cx, cy, R * 1.18, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Subtle rim sphere outline
+        const rim = ctx.createRadialGradient(cx - R * 0.25, cy - R * 0.3, R * 0.1, cx, cy, R);
+        rim.addColorStop(0, 'rgba(226, 236, 238, 0.08)');
+        rim.addColorStop(0.85, 'rgba(15, 76, 84, 0.08)');
+        rim.addColorStop(1, 'rgba(167, 220, 226, 0.22)');
+        ctx.fillStyle = rim;
+        ctx.beginPath();
+        ctx.arc(cx, cy, R, 0, Math.PI * 2);
+        ctx.fill();
+
+        if (!reduced) {
+          time += 0.012;
+          rotY += 0.006 + pointerRef.current.vx * 0.025;
+          rotX += (0.25 + pointerRef.current.vy * 0.45 - rotX) * 0.06;
+        }
+
+        // Back orbital ring
+        drawRing(ringB, 0.19, '167, 220, 226', true);
+
+        // Project nodes & sort back-to-front
+        const proj = nodes
+          .map((n) => ({ ...project(n.x, n.y, n.z), phase: n.phase }))
+          .sort((a, b) => b.z - a.z);
+
+        // Geodesic connections for front hemisphere
+        ctx.lineWidth = 0.7;
+        for (let i = 0; i < proj.length; i++) {
+          const a = proj[i];
+          if (a.z > 0.35) continue;
+          for (let j = i + 1; j < proj.length; j++) {
+            const b = proj[j];
+            if (b.z > 0.35) continue;
+            const dx = a.sx - b.sx;
+            const dy = a.sy - b.sy;
+            const d = dx * dx + dy * dy;
+            if (d < 920) {
+              const alpha = (1 - d / 920) * (a.z < 0 ? 0.32 : 0.1);
+              ctx.strokeStyle = `rgba(167, 220, 226, ${alpha.toFixed(3)})`;
+              ctx.beginPath();
+              ctx.moveTo(a.sx, a.sy);
+              ctx.lineTo(b.sx, b.sy);
+              ctx.stroke();
+            }
+          }
+        }
+
+        // Nodes with subtle breathing pulse
+        for (const p of proj) {
+          const pulse = 0.85 + Math.sin(time * 2.2 + p.phase) * 0.25;
+          const depthAlpha = Math.max(0.14, Math.min(1, (1.15 - p.z) * 0.58));
+          const rad = (p.z < 0 ? 2.1 : 1.15) * p.scale * pulse;
+          ctx.fillStyle =
+            p.z < -0.55
+              ? `rgba(255, 255, 255, ${depthAlpha.toFixed(3)})`
+              : `rgba(167, 220, 226, ${depthAlpha.toFixed(3)})`;
+          ctx.beginPath();
+          ctx.arc(p.sx, p.sy, rad, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Front orbital ring with glowing satellite
+        drawRing(ringA, 0.28, '226, 236, 238', true);
+      }
+
+      if (!reduced) {
+        rafId = requestAnimationFrame(render);
+      }
+    };
+
+    render();
+
+    return () => cancelAnimationFrame(rafId);
+  }, [size]);
+
+  const handleMove = (e) => {
+    const rect = canvasRef.current?.getBoundingClientRect();
+    if (!rect) return;
+    pointerRef.current.vx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+    pointerRef.current.vy = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+  };
+
+  const handleLeave = () => {
+    pointerRef.current.vx = 0;
+    pointerRef.current.vy = 0;
+  };
+
+  return (
+    <canvas
+      ref={canvasRef}
+      onMouseMove={handleMove}
+      onMouseLeave={handleLeave}
+      style={{
+        width: `${size}px`,
+        height: `${size}px`,
+        maxWidth: '100%',
+        display: 'block',
+        margin: '0 auto',
+        cursor: 'grab',
+      }}
+      aria-label="Interactive 3D orbital globe visual"
+    />
+  );
+};
+
+/**
+ * Infinite smooth marquee ribbon showcasing capabilities & ventures.
+ */
+export const InfiniteMarquee = ({ items }) => {
+  const doubled = [...items, ...items];
+  return (
+    <div className="marquee-shell" aria-hidden="true">
+      <div className="marquee-track">
+        {doubled.map((item, idx) => (
+          <span key={`${item}-${idx}`} className="marquee-item">
+            <span className="marquee-diamond" />
+            {item}
+          </span>
+        ))}
+      </div>
+    </div>
+  );
+};
+
+/**
+ * Flagship interactive 3D Orbital Engine visual for the Hero section.
  */
 export const HeroScene3D = () => {
   const sceneRef = useRef(null);
-  const [rot, setRot] = useState({ x: 8, y: -12 });
+  const [rot, setRot] = useState({ x: 6, y: -9 });
 
   const handleMouseMove = (e) => {
     const el = sceneRef.current;
@@ -306,13 +679,13 @@ export const HeroScene3D = () => {
     const px = (e.clientX - rect.left) / rect.width;
     const py = (e.clientY - rect.top) / rect.height;
     setRot({
-      x: 10 - (py - 0.5) * 18,
-      y: -10 + (px - 0.5) * 22,
+      x: 8 - (py - 0.5) * 16,
+      y: -8 + (px - 0.5) * 20,
     });
   };
 
   const handleMouseLeave = () => {
-    setRot({ x: 8, y: -12 });
+    setRot({ x: 6, y: -9 });
   };
 
   return (
@@ -326,12 +699,7 @@ export const HeroScene3D = () => {
       <div className="hero-3d-ring hero-3d-ring-1" aria-hidden="true" />
       <div className="hero-3d-ring hero-3d-ring-2" aria-hidden="true" />
 
-      {/* 3D Spinning Cube Accent */}
-      <div className="hero-3d-cube-anchor" aria-hidden="true">
-        <Cube3D size={56} />
-      </div>
-
-      {/* Main 3D tilted stack */}
+      {/* Main 3D tilted stack with rotating conic metallic light beam */}
       <div
         className="hero-3d-stack"
         style={{
@@ -353,91 +721,53 @@ export const HeroScene3D = () => {
           </div>
         </div>
 
-        {/* Main Front Glass Dashboard Card */}
-        <div className="hero-3d-main-card">
-          <div className="hero-3d-card-header">
-            <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-              <div className="hero-3d-icon-box">
-                <Layers size={18} />
-              </div>
+        {/* Animated Conic Beam Border Shell */}
+        <div className="beam-border-shell">
+          <div className="hero-3d-main-card beam-border-inner">
+            <div className="hero-3d-card-header">
               <div>
-                <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.66rem', color: '#A7DCE2', fontWeight: 500, letterSpacing: '0.1em', textTransform: 'uppercase' }}>
-                  Austrix Systems
+                <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.64rem', color: '#A7DCE2', fontWeight: 500, letterSpacing: '0.1em', textTransform: 'uppercase' }}>
+                  Austrix Systems // Core
                 </div>
-                <div style={{ fontFamily: 'var(--font-display)', fontSize: '1.02rem', fontWeight: 700, color: '#FFFFFF' }}>
-                  Product Engineering Suite
+                <div style={{ fontFamily: 'var(--font-display)', fontSize: '1.06rem', fontWeight: 700, color: '#FFFFFF', marginTop: '2px' }}>
+                  Global Product Architecture
                 </div>
+              </div>
+              <span className="hero-3d-live-pill">
+                <span className="hero-3d-live-dot" /> Live
+              </span>
+            </div>
+
+            {/* REAL 60FPS INTERACTIVE 3D ORBITAL GLOBE */}
+            <div className="hero-globe-frame">
+              <OrbitalGlobeCanvas size={236} />
+              <div className="hero-globe-telemetry">
+                <span>NAGPUR · IN</span>
+                <span>WEB · APP · SAAS</span>
+                <span>24/7 OPS</span>
               </div>
             </div>
-            <span className="hero-3d-live-pill">
-              <span className="hero-3d-live-dot" /> Live
-            </span>
-          </div>
 
-          {/* Animated Wave Graph SVG */}
-          <div className="hero-3d-chart">
-            <svg viewBox="0 0 320 88" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <defs>
-                <linearGradient id="austrixAreaGrad" x1="0" y1="0" x2="0" y2="88" gradientUnits="userSpaceOnUse">
-                  <stop offset="0%" stopColor="#1F7A86" stopOpacity="0.45" />
-                  <stop offset="100%" stopColor="#1F7A86" stopOpacity="0" />
-                </linearGradient>
-                <linearGradient id="austrixLineGrad" x1="0" y1="0" x2="320" y2="0" gradientUnits="userSpaceOnUse">
-                  <stop offset="0%" stopColor="#5AAAB5" />
-                  <stop offset="50%" stopColor="#A7DCE2" />
-                  <stop offset="100%" stopColor="#E2ECEE" />
-                </linearGradient>
-              </defs>
-              <path
-                d="M0 68 C42 66, 56 42, 96 46 C136 50, 150 28, 196 34 C242 40, 258 14, 320 18 L320 88 L0 88 Z"
-                fill="url(#austrixAreaGrad)"
-              />
-              <path
-                d="M0 68 C42 66, 56 42, 96 46 C136 50, 150 28, 196 34 C242 40, 258 14, 320 18"
-                stroke="url(#austrixLineGrad)"
-                strokeWidth="2.5"
-                strokeLinecap="round"
-                className="hero-3d-line-anim"
-              />
-              <circle cx="96" cy="46" r="3.5" fill="#7BC4CE" />
-              <circle cx="196" cy="34" r="3.5" fill="#C4D6D9" />
-              <circle cx="312" cy="18" r="4.5" fill="#FFFFFF" className="hero-3d-pulse-dot" />
-            </svg>
-          </div>
-
-          {/* 3D Module Grid */}
-          <div className="hero-3d-modules">
-            {[
-              { icon: <Globe size={15} />, label: 'Web Apps' },
-              { icon: <Smartphone size={15} />, label: 'Mobile Apps' },
-              { icon: <Cpu size={15} />, label: 'CRM Systems' },
-              { icon: <Code2 size={15} />, label: 'Cloud APIs' },
-            ].map((m) => (
-              <div key={m.label} className="hero-3d-module-item">
-                <span style={{ color: '#A7DCE2' }}>{m.icon}</span>
-                <span>{m.label}</span>
+            {/* Flagship Product Footer */}
+            <div className="hero-3d-card-footer">
+              <div>
+                <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.62rem', color: '#A7DCE2', textTransform: 'uppercase', letterSpacing: '0.08em' }}>
+                  Flagship SaaS Product
+                </div>
+                <div style={{ fontSize: '0.88rem', color: 'white', fontWeight: 600 }}>
+                  EduTechno — AI School OS
+                </div>
               </div>
-            ))}
-          </div>
-
-          {/* Flagship Product Footer */}
-          <div className="hero-3d-card-footer">
-            <div>
-              <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.64rem', color: '#A7DCE2', textTransform: 'uppercase', letterSpacing: '0.08em' }}>
-                Flagship SaaS Product
-              </div>
-              <div style={{ fontSize: '0.88rem', color: 'white', fontWeight: 600 }}>
-                EduTechno — AI School OS
-              </div>
+              <a
+                href="https://www.edutechno.in/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hero-3d-portal-btn"
+                style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}
+              >
+                Explore <ArrowUpRight size={13} />
+              </a>
             </div>
-            <a
-              href="https://www.edutechno.in/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hero-3d-portal-btn"
-            >
-              Visit Site
-            </a>
           </div>
         </div>
 

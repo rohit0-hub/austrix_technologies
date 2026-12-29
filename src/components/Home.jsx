@@ -21,7 +21,7 @@ import {
 } from 'lucide-react';
 import Hero from './Hero';
 import SEO from './SEO';
-import { TiltCard3D, ScrollReveal3D, ParticleMeshBg, Cube3D } from './Effects3D';
+import { TiltCard3D, ScrollReveal3D, ParticleMeshBg, Cube3D, InfiniteMarquee } from './Effects3D';
 import { clients, testimonials, divisions, bfsiPartners, saasProduct } from '../data/companyData';
 
 const Home = () => {
@@ -120,6 +120,20 @@ const Home = () => {
                     </div>
                 </div>
             </section>
+
+            {/* Kinetic Architectural Marquee Band */}
+            <InfiniteMarquee
+                items={[
+                    'Custom Web Platforms',
+                    'Mobile Applications',
+                    'EduTechno AI School OS',
+                    'Business CRMs',
+                    'Cloud Architecture',
+                    'UI/UX Engineering',
+                    'Austrix BFSI Academy',
+                    'On-Time Delivery',
+                ]}
+            />
 
             {/* 3. About Preview Section (IT Focus) */}
             <section className="section-padding" style={{ backgroundColor: 'var(--bg-white)' }}>
@@ -301,14 +315,14 @@ const Home = () => {
                     </ScrollReveal3D>
 
                     <ScrollReveal3D delay={120}>
+                        <div className="beam-border-shell-light">
                         <TiltCard3D
                             maxTilt={6}
                             style={{
                                 background: 'linear-gradient(155deg, #FFFFFF 0%, #EBF2F3 100%)',
-                                border: '1px solid var(--primary-border)',
+                                border: 'none',
                                 borderRadius: '14px',
                                 padding: '32px',
-                                boxShadow: 'var(--shadow-lg)'
                             }}
                         >
                             <div style={{
@@ -390,6 +404,7 @@ const Home = () => {
                                 ))}
                             </div>
                         </TiltCard3D>
+                        </div>
                     </ScrollReveal3D>
                 </div>
             </section>
