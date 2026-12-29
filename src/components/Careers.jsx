@@ -67,7 +67,7 @@ const Careers = () => {
                                     <li key={i} style={{ marginBottom: '24px', display: 'flex', gap: '16px' }}>
                                         <div style={{
                                             minWidth: '24px', height: '24px', borderRadius: '50%',
-                                            background: 'rgba(37, 99, 235, 0.1)', color: 'var(--primary)',
+                                            background: 'var(--primary-soft)', color: 'var(--primary)',
                                             display: 'flex', alignItems: 'center', justifyContent: 'center',
                                             fontSize: '0.8rem', fontWeight: 800
                                         }}>✓</div>
@@ -90,9 +90,8 @@ const Careers = () => {
                     <TiltCard3D maxTilt={4} style={{
                         background: 'white',
                         padding: '56px 32px',
-                        borderRadius: '20px',
+                        borderRadius: '14px',
                         border: '1px solid var(--border)',
-                        borderTop: '4px solid var(--primary)',
                         maxWidth: '800px',
                         margin: '0 auto',
                         boxShadow: 'var(--shadow-md)'

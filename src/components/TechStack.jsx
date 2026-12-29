@@ -113,9 +113,8 @@ const TechStack = () => {
                                 style={{
                                     padding: '36px',
                                     backgroundColor: 'white',
-                                    borderRadius: '18px',
+                                    borderRadius: '12px',
                                     border: '1px solid var(--border)',
-                                    borderTop: '4px solid var(--primary)',
                                     position: 'relative',
                                     overflow: 'hidden',
                                     height: '100%'
@@ -140,12 +139,13 @@ const TechStack = () => {
                                     {category.technologies.map((tech, i) => (
                                         <span key={i} style={{
                                             padding: '6px 14px',
-                                            backgroundColor: 'rgba(37, 99, 235, 0.05)',
+                                            backgroundColor: 'var(--primary-soft)',
                                             color: 'var(--primary)',
-                                            borderRadius: '6px',
-                                            fontSize: '0.85rem',
+                                            borderRadius: '4px',
+                                            fontFamily: 'var(--font-mono)',
+                                            fontSize: '0.78rem',
                                             fontWeight: 500,
-                                            border: '1px solid rgba(37, 99, 235, 0.1)'
+                                            border: '1px solid var(--primary-border)'
                                         }}>
                                             {tech}
                                         </span>
@@ -161,7 +161,7 @@ const TechStack = () => {
             {/* Simple CTA */}
             <section style={{ marginTop: '100px', textAlign: 'center' }}>
                 <div className="container">
-                    <div style={{ background: 'linear-gradient(135deg, #0F172A 0%, #1E3A8A 65%, #0F172A 100%)', borderRadius: '22px', padding: '60px 32px', color: 'white', position: 'relative', overflow: 'hidden' }}>
+                    <div className="obsidian-grid-surface" style={{ borderRadius: '14px', padding: '60px 32px', color: 'white', position: 'relative', overflow: 'hidden' }}>
                         <ParticleMeshBg dark density={24} />
                         <div style={{ position: 'relative', zIndex: 2 }}>
                         <h2 style={{ fontSize: '2.3rem', fontWeight: 800, marginBottom: '20px' }}>Have a specific tech requirement?</h2>

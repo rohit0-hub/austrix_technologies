@@ -17,8 +17,6 @@ import {
     MapPin,
     Globe,
     Code2,
-    Layers,
-    Sparkles,
     BookOpen,
     CalendarCheck,
     CreditCard,
@@ -150,8 +148,8 @@ const Home = () => {
                             />
                         </div>
                         <div className="about-stats-badge">
-                            <div style={{ fontSize: '2.2rem', fontWeight: 800, color: 'var(--primary)', lineHeight: 1 }}>100%</div>
-                            <div style={{ fontSize: '0.86rem', color: 'var(--text-body)', marginTop: '6px', lineHeight: 1.4 }}>
+                                        <div style={{ fontSize: '2.2rem', fontWeight: 700, color: '#A7DCE2', fontFamily: 'var(--font-display)', lineHeight: 1 }}>100%</div>
+                            <div style={{ fontSize: '0.84rem', color: 'rgba(255,255,255,0.78)', marginTop: '6px', lineHeight: 1.4 }}>
                                 Commitment to On-Time Delivery &amp; Support
                             </div>
                         </div>
@@ -250,8 +248,8 @@ const Home = () => {
                 <div className="container grid-2" style={{ gap: '56px', alignItems: 'center', position: 'relative', zIndex: 2 }}>
                     <ScrollReveal3D>
                         <div>
-                            <span className="section-eyebrow-pill">
-                                <Sparkles size={14} /> {saasProduct.badge}
+                            <span className="section-eyebrow">
+                                {saasProduct.badge}
                             </span>
                             <h2 className="section-title">
                                 <span className="gradient-heading">{saasProduct.name}</span> — {saasProduct.tagline}
@@ -289,10 +287,9 @@ const Home = () => {
                         <TiltCard3D
                             maxTilt={6}
                             style={{
-                                background: 'linear-gradient(155deg, #F8FAFC 0%, #EFF6FF 100%)',
-                                border: '1.5px solid var(--primary-border)',
-                                borderTop: '4px solid var(--primary)',
-                                borderRadius: '22px',
+                                background: 'linear-gradient(155deg, #FFFFFF 0%, #EBF2F3 100%)',
+                                border: '1px solid var(--primary-border)',
+                                borderRadius: '14px',
                                 padding: '32px',
                                 boxShadow: 'var(--shadow-lg)'
                             }}
@@ -316,13 +313,16 @@ const Home = () => {
                                     </div>
                                 </div>
                                 <span style={{
-                                    fontSize: '0.74rem',
-                                    fontWeight: 700,
-                                    color: '#047857',
-                                    background: '#D1FAE5',
-                                    border: '1px solid #A7F3D0',
-                                    padding: '5px 12px',
-                                    borderRadius: '999px'
+                                    fontFamily: 'var(--font-mono)',
+                                    fontSize: '0.68rem',
+                                    fontWeight: 500,
+                                    color: 'var(--primary)',
+                                    background: 'var(--bg-surface)',
+                                    border: '1px solid var(--primary-border)',
+                                    padding: '5px 10px',
+                                    borderRadius: '4px',
+                                    textTransform: 'uppercase',
+                                    letterSpacing: '0.06em'
                                 }}>
                                     AI-Powered Cloud OS
                                 </span>
@@ -354,13 +354,14 @@ const Home = () => {
                             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', alignItems: 'center' }}>
                                 {saasProduct.portals.map((portal) => (
                                     <span key={portal} style={{
-                                        fontSize: '0.76rem',
-                                        fontWeight: 600,
-                                        color: 'var(--primary)',
-                                        background: 'white',
-                                        border: '1px solid var(--primary-border)',
-                                        padding: '5px 11px',
-                                        borderRadius: '999px'
+                                        fontFamily: 'var(--font-mono)',
+                                        fontSize: '0.7rem',
+                                        fontWeight: 500,
+                                        color: 'var(--text-dark)',
+                                        background: 'var(--bg-surface)',
+                                        border: '1px solid var(--border)',
+                                        padding: '5px 10px',
+                                        borderRadius: '4px'
                                     }}>
                                         {portal}
                                     </span>
@@ -372,13 +373,12 @@ const Home = () => {
             </section>
 
             {/* 6. Featured Case Study — Sunsy Solar Field Sales CRM & Mobile App */}
-            <section className="section-padding" style={{
-                background: 'linear-gradient(135deg, #0F172A 0%, #172554 55%, #0F172A 100%)',
+            <section className="section-padding obsidian-grid-surface" style={{
                 color: 'white',
                 position: 'relative',
                 overflow: 'hidden'
             }}>
-                <ParticleMeshBg dark density={36} />
+                <ParticleMeshBg dark density={32} />
                 <div className="aurora-orb aurora-orb-blue" style={{ width: '420px', height: '420px', top: '-160px', right: '-100px' }} aria-hidden="true" />
                 <div style={{ position: 'absolute', bottom: '28px', left: '28px', opacity: 0.45, zIndex: 1 }} aria-hidden="true">
                     <Cube3D size={68} dark />
@@ -386,21 +386,19 @@ const Home = () => {
                 <div className="container grid-2" style={{ gap: '56px', alignItems: 'center', position: 'relative', zIndex: 2 }}>
                     <div>
                         <span style={{
+                            fontFamily: 'var(--font-mono)',
                             display: 'inline-flex',
                             alignItems: 'center',
-                            gap: '8px',
-                            background: 'rgba(37, 99, 235, 0.25)',
-                            color: '#93C5FD',
-                            border: '1px solid rgba(147, 197, 253, 0.25)',
-                            padding: '6px 14px',
-                            borderRadius: '999px',
-                            fontSize: '0.78rem',
-                            fontWeight: 600,
-                            letterSpacing: '0.5px',
+                            gap: '10px',
+                            color: '#A7DCE2',
+                            fontSize: '0.74rem',
+                            fontWeight: 500,
+                            letterSpacing: '0.12em',
                             textTransform: 'uppercase',
-                            marginBottom: '20px'
+                            marginBottom: '18px'
                         }}>
-                            <Layers size={14} /> Featured IT Case Study
+                            <span style={{ width: '24px', height: '1.5px', background: '#A7DCE2', display: 'inline-block' }} />
+                            Featured Case Study
                         </span>
 
                         <h2 style={{
@@ -435,7 +433,7 @@ const Home = () => {
                                 'On-Time Delivery & 100% Support'
                             ].map((point) => (
                                 <div key={point} style={{ display: 'flex', alignItems: 'center', gap: '10px', fontSize: '0.95rem', color: 'rgba(255,255,255,0.92)' }}>
-                                    <CheckCircle size={17} color="#60A5FA" style={{ flexShrink: 0 }} />
+                                    <CheckCircle size={17} color="#7BC4CE" style={{ flexShrink: 0 }} />
                                     {point}
                                 </div>
                             ))}
@@ -478,23 +476,26 @@ const Home = () => {
                             borderBottom: '1px solid rgba(255, 255, 255, 0.1)'
                         }}>
                             <div>
-                                <div style={{ fontSize: '0.78rem', color: '#93C5FD', fontWeight: 600, letterSpacing: '0.6px', textTransform: 'uppercase' }}>
+                                <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.7rem', color: '#A7DCE2', fontWeight: 500, letterSpacing: '0.08em', textTransform: 'uppercase' }}>
                                     Live Product Ecosystem
                                 </div>
-                                <div style={{ fontSize: '1.2rem', fontWeight: 700, marginTop: '4px' }}>
+                                <div style={{ fontFamily: 'var(--font-display)', fontSize: '1.2rem', fontWeight: 700, marginTop: '4px' }}>
                                     sunsysolar.in/login
                                 </div>
                             </div>
                             <span style={{
-                                fontSize: '0.75rem',
-                                fontWeight: 600,
-                                color: '#86EFAC',
-                                background: 'rgba(34, 197, 94, 0.14)',
-                                border: '1px solid rgba(134, 239, 172, 0.25)',
-                                padding: '5px 12px',
-                                borderRadius: '999px'
+                                fontFamily: 'var(--font-mono)',
+                                fontSize: '0.68rem',
+                                fontWeight: 500,
+                                color: '#B7F0D2',
+                                background: 'rgba(16, 185, 129, 0.12)',
+                                border: '1px solid rgba(110, 231, 183, 0.28)',
+                                padding: '5px 10px',
+                                borderRadius: '4px',
+                                textTransform: 'uppercase',
+                                letterSpacing: '0.08em'
                             }}>
-                                Live &amp; Active
+                                Active
                             </span>
                         </div>
 
@@ -506,12 +507,12 @@ const Home = () => {
                                 { icon: <Users size={20} />, label: 'Team Sync', sub: 'Reliable daily tracking' }
                             ].map((mod) => (
                                 <div key={mod.label} style={{
-                                    background: 'rgba(15, 23, 42, 0.65)',
-                                    border: '1px solid rgba(255, 255, 255, 0.08)',
-                                    borderRadius: '12px',
+                                    background: 'rgba(7, 11, 12, 0.6)',
+                                    border: '1px solid rgba(196, 214, 217, 0.12)',
+                                    borderRadius: '10px',
                                     padding: '18px'
                                 }}>
-                                    <div style={{ color: '#60A5FA', marginBottom: '10px' }}>{mod.icon}</div>
+                                    <div style={{ color: '#A7DCE2', marginBottom: '10px' }}>{mod.icon}</div>
                                     <div style={{ fontSize: '0.94rem', fontWeight: 600, color: 'white' }}>{mod.label}</div>
                                     <div style={{ fontSize: '0.8rem', color: 'rgba(255,255,255,0.6)', marginTop: '2px' }}>{mod.sub}</div>
                                 </div>
@@ -519,16 +520,16 @@ const Home = () => {
                         </div>
 
                         <div style={{
-                            background: 'rgba(37, 99, 235, 0.15)',
-                            border: '1px solid rgba(96, 165, 250, 0.25)',
-                            borderRadius: '12px',
+                            background: 'rgba(31, 122, 134, 0.14)',
+                            border: '1px solid rgba(167, 220, 226, 0.22)',
+                            borderRadius: '10px',
                             padding: '16px 18px',
                             fontSize: '0.9rem',
                             color: 'rgba(255,255,255,0.9)',
                             lineHeight: 1.55
                         }}>
                             &ldquo;On-time work, 100% support, and our sales team is very happy with the CRM &amp; mobile app.&rdquo;
-                            <div style={{ marginTop: '8px', fontSize: '0.8rem', color: '#93C5FD', fontWeight: 600 }}>
+                            <div style={{ marginTop: '8px', fontFamily: 'var(--font-mono)', fontSize: '0.74rem', color: '#A7DCE2', fontWeight: 500 }}>
                                 — Vinit Waghmare, Owner, Sunsy Solar
                             </div>
                         </div>
@@ -553,9 +554,8 @@ const Home = () => {
                             <TiltCard3D
                                 style={{
                                     backgroundColor: 'white',
-                                    borderRadius: '18px',
-                                    border: client.featured ? '1.5px solid var(--primary-border)' : '1px solid var(--border)',
-                                    borderTop: '4px solid var(--primary)',
+                                    borderRadius: '12px',
+                                    border: client.featured ? '1px solid var(--primary-border)' : '1px solid var(--border)',
                                     padding: '32px',
                                     display: 'flex',
                                     flexDirection: 'column',
@@ -584,14 +584,15 @@ const Home = () => {
                                         <Globe size={22} />
                                     </div>
                                     <span style={{
-                                        fontSize: '0.72rem',
-                                        fontWeight: 600,
+                                        fontFamily: 'var(--font-mono)',
+                                        fontSize: '0.68rem',
+                                        fontWeight: 500,
                                         color: 'var(--primary)',
                                         background: 'var(--primary-soft)',
-                                        padding: '4px 10px',
-                                        borderRadius: '999px',
+                                        padding: '4px 9px',
+                                        borderRadius: '4px',
                                         textTransform: 'uppercase',
-                                        letterSpacing: '0.4px'
+                                        letterSpacing: '0.06em'
                                     }}>
                                         {client.category}
                                     </span>
@@ -701,19 +702,22 @@ const Home = () => {
                                         ))}
                                     </div>
                                     <span style={{
-                                        fontSize: '0.72rem',
-                                        fontWeight: 600,
+                                        fontFamily: 'var(--font-mono)',
+                                        fontSize: '0.68rem',
+                                        fontWeight: 500,
                                         color: 'var(--primary)',
                                         background: 'var(--primary-soft)',
-                                        padding: '4px 10px',
-                                        borderRadius: '999px'
+                                        padding: '4px 9px',
+                                        borderRadius: '4px',
+                                        textTransform: 'uppercase',
+                                        letterSpacing: '0.06em'
                                     }}>
                                         {item.highlight}
                                     </span>
                                 </div>
 
                                 <div style={{ position: 'relative', flex: 1, marginBottom: '24px' }}>
-                                    <Quote size={20} color="rgba(37, 99, 235, 0.22)" style={{ marginBottom: '8px' }} />
+                                    <Quote size={20} color="rgba(15, 76, 84, 0.28)" style={{ marginBottom: '8px' }} />
                                     <p style={{ fontSize: '0.97rem', color: 'var(--text-body)', lineHeight: 1.7 }}>
                                         &ldquo;{item.quote}&rdquo;
                                     </p>
@@ -768,9 +772,8 @@ const Home = () => {
                                 maxTilt={6}
                                 style={{
                                     backgroundColor: division.isCurrent ? 'var(--bg-light)' : 'white',
-                                    borderRadius: '20px',
-                                    border: division.isCurrent ? '1px solid var(--border)' : '1.5px solid var(--primary-border)',
-                                    borderTop: '4px solid var(--primary)',
+                                    borderRadius: '12px',
+                                    border: division.isCurrent ? '1px solid var(--border)' : '1px solid var(--primary-border)',
                                     padding: '38px',
                                     display: 'flex',
                                     flexDirection: 'column',
@@ -799,15 +802,16 @@ const Home = () => {
                                         {division.id === 'it' ? <Code2 size={24} /> : <GraduationCap size={26} />}
                                     </div>
                                     <span style={{
-                                        fontSize: '0.75rem',
-                                        fontWeight: 700,
+                                        fontFamily: 'var(--font-mono)',
+                                        fontSize: '0.68rem',
+                                        fontWeight: 500,
                                         color: 'var(--primary)',
                                         background: 'var(--primary-soft)',
                                         border: '1px solid var(--primary-border)',
-                                        padding: '5px 12px',
-                                        borderRadius: '999px',
+                                        padding: '4px 10px',
+                                        borderRadius: '4px',
                                         textTransform: 'uppercase',
-                                        letterSpacing: '0.5px'
+                                        letterSpacing: '0.06em'
                                     }}>
                                         {division.badge}
                                     </span>
@@ -1011,8 +1015,7 @@ const Home = () => {
             </section>
 
             {/* 11. CTA Section */}
-            <section className="section-padding" style={{
-                background: 'linear-gradient(135deg, #0F172A 0%, #1E3A8A 60%, #0F172A 100%)',
+            <section className="section-padding obsidian-grid-surface" style={{
                 color: 'white',
                 textAlign: 'center',
                 position: 'relative',

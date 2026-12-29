@@ -66,10 +66,9 @@ const About = () => {
                             <ScrollReveal3D key={index} delay={index * 120}>
                             <TiltCard3D maxTilt={6} style={{
                                 backgroundColor: 'white',
-                                borderRadius: '20px',
+                                borderRadius: '14px',
                                 overflow: 'hidden',
                                 border: '1px solid var(--border)',
-                                borderTop: '4px solid var(--primary)',
                                 boxShadow: 'var(--shadow-sm)',
                                 display: 'flex',
                                 flexDirection: 'column',
@@ -90,7 +89,7 @@ const About = () => {
                                     </p>
 
                                     <div style={{ position: 'relative', paddingLeft: '26px', fontStyle: 'italic', color: 'var(--text-dark)', lineHeight: 1.6 }}>
-                                        <div style={{ position: 'absolute', left: 0, top: 2, color: 'rgba(37, 99, 235, 0.25)' }}>
+                                        <div style={{ position: 'absolute', left: 0, top: 2, color: 'rgba(15, 76, 84, 0.3)' }}>
                                             <Quote size={18} />
                                         </div>
                                         &ldquo;{leader.quote}&rdquo;
@@ -120,9 +119,8 @@ const About = () => {
                             <TiltCard3D
                                 style={{
                                     backgroundColor: 'white',
-                                    borderRadius: '18px',
+                                    borderRadius: '12px',
                                     border: '1px solid var(--border)',
-                                    borderTop: '4px solid var(--primary)',
                                     padding: '32px',
                                     boxShadow: 'var(--shadow-sm)',
                                     display: 'flex',
@@ -163,9 +161,8 @@ const About = () => {
                                 maxTilt={6}
                                 style={{
                                     backgroundColor: division.isCurrent ? 'var(--bg-light)' : 'white',
-                                    borderRadius: '20px',
+                                    borderRadius: '14px',
                                     border: '1px solid var(--border)',
-                                    borderTop: '4px solid var(--primary)',
                                     padding: '36px',
                                     display: 'flex',
                                     flexDirection: 'column',
@@ -243,11 +240,10 @@ const About = () => {
                         <TiltCard3D
                             maxTilt={4}
                             style={{
-                                marginTop: '32px',
-                                background: 'linear-gradient(135deg, #EFF6FF 0%, #FFFFFF 100%)',
-                                border: '1.5px solid var(--primary-border)',
-                                borderLeft: '5px solid var(--primary)',
-                                borderRadius: '18px',
+                                marginTop: '28px',
+                                background: 'linear-gradient(135deg, var(--primary-soft) 0%, #FFFFFF 100%)',
+                                border: '1px solid var(--primary-border)',
+                                borderRadius: '14px',
                                 padding: '32px',
                                 boxShadow: 'var(--shadow-sm)'
                             }}

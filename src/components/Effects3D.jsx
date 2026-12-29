@@ -7,7 +7,6 @@ import {
   Layers,
   ShieldCheck,
   Smartphone,
-  Sparkles,
 } from 'lucide-react';
 
 /**
@@ -19,7 +18,7 @@ export const TiltCard3D = ({
   style = {},
   maxTilt = 8,
   glare = true,
-  glareColor = 'rgba(37, 99, 235, 0.14)',
+  glareColor = 'rgba(15, 76, 84, 0.12)',
 }) => {
   const cardRef = useRef(null);
   const [transform, setTransform] = useState('perspective(1000px) rotateX(0deg) rotateY(0deg) translateZ(0px)');
@@ -207,8 +206,8 @@ export const ParticleMeshBg = ({ dark = false, density = 42, className = '' }) =
         };
       });
 
-      const lineColor = dark ? '96, 165, 250' : '37, 99, 235';
-      const dotColor = dark ? '147, 197, 253' : '37, 99, 235';
+      const lineColor = dark ? '167, 220, 226' : '15, 76, 84';
+      const dotColor = dark ? '226, 236, 238' : '15, 76, 84';
 
       // Connecting lines
       ctx.lineWidth = 0.8;
@@ -268,10 +267,10 @@ export const Cube3D = ({ size = 84, dark = false, className = '', style = {} }) 
   const faceStyle = {
     width: `${size}px`,
     height: `${size}px`,
-    borderColor: dark ? 'rgba(96, 165, 250, 0.45)' : 'rgba(37, 99, 235, 0.28)',
+    borderColor: dark ? 'rgba(167, 220, 226, 0.35)' : 'rgba(15, 76, 84, 0.28)',
     background: dark
-      ? 'linear-gradient(135deg, rgba(59, 130, 246, 0.16), rgba(15, 23, 42, 0.08))'
-      : 'linear-gradient(135deg, rgba(37, 99, 235, 0.10), rgba(255, 255, 255, 0.35))',
+      ? 'linear-gradient(135deg, rgba(31, 122, 134, 0.16), rgba(11, 17, 18, 0.08))'
+      : 'linear-gradient(135deg, rgba(15, 76, 84, 0.08), rgba(250, 250, 248, 0.32))',
   };
 
   return (
@@ -362,11 +361,11 @@ export const HeroScene3D = () => {
                 <Layers size={18} />
               </div>
               <div>
-                <div style={{ fontSize: '0.72rem', color: '#93C5FD', fontWeight: 600, letterSpacing: '0.7px', textTransform: 'uppercase' }}>
-                  Austrix IT Engine
+                <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.66rem', color: '#A7DCE2', fontWeight: 500, letterSpacing: '0.1em', textTransform: 'uppercase' }}>
+                  Austrix Systems
                 </div>
-                <div style={{ fontSize: '1.02rem', fontWeight: 700, color: '#FFFFFF' }}>
-                  Digital Product Suite
+                <div style={{ fontFamily: 'var(--font-display)', fontSize: '1.02rem', fontWeight: 700, color: '#FFFFFF' }}>
+                  Product Engineering Suite
                 </div>
               </div>
             </div>
@@ -380,13 +379,13 @@ export const HeroScene3D = () => {
             <svg viewBox="0 0 320 88" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
               <defs>
                 <linearGradient id="austrixAreaGrad" x1="0" y1="0" x2="0" y2="88" gradientUnits="userSpaceOnUse">
-                  <stop offset="0%" stopColor="#3B82F6" stopOpacity="0.45" />
-                  <stop offset="100%" stopColor="#3B82F6" stopOpacity="0" />
+                  <stop offset="0%" stopColor="#1F7A86" stopOpacity="0.45" />
+                  <stop offset="100%" stopColor="#1F7A86" stopOpacity="0" />
                 </linearGradient>
                 <linearGradient id="austrixLineGrad" x1="0" y1="0" x2="320" y2="0" gradientUnits="userSpaceOnUse">
-                  <stop offset="0%" stopColor="#60A5FA" />
-                  <stop offset="50%" stopColor="#93C5FD" />
-                  <stop offset="100%" stopColor="#38BDF8" />
+                  <stop offset="0%" stopColor="#5AAAB5" />
+                  <stop offset="50%" stopColor="#A7DCE2" />
+                  <stop offset="100%" stopColor="#E2ECEE" />
                 </linearGradient>
               </defs>
               <path
@@ -396,13 +395,13 @@ export const HeroScene3D = () => {
               <path
                 d="M0 68 C42 66, 56 42, 96 46 C136 50, 150 28, 196 34 C242 40, 258 14, 320 18"
                 stroke="url(#austrixLineGrad)"
-                strokeWidth="3"
+                strokeWidth="2.5"
                 strokeLinecap="round"
                 className="hero-3d-line-anim"
               />
-              <circle cx="96" cy="46" r="4" fill="#60A5FA" />
-              <circle cx="196" cy="34" r="4" fill="#93C5FD" />
-              <circle cx="312" cy="18" r="5" fill="#38BDF8" className="hero-3d-pulse-dot" />
+              <circle cx="96" cy="46" r="3.5" fill="#7BC4CE" />
+              <circle cx="196" cy="34" r="3.5" fill="#C4D6D9" />
+              <circle cx="312" cy="18" r="4.5" fill="#FFFFFF" className="hero-3d-pulse-dot" />
             </svg>
           </div>
 
@@ -415,7 +414,7 @@ export const HeroScene3D = () => {
               { icon: <Code2 size={15} />, label: 'Cloud APIs' },
             ].map((m) => (
               <div key={m.label} className="hero-3d-module-item">
-                <span style={{ color: '#60A5FA' }}>{m.icon}</span>
+                <span style={{ color: '#A7DCE2' }}>{m.icon}</span>
                 <span>{m.label}</span>
               </div>
             ))}
@@ -442,20 +441,15 @@ export const HeroScene3D = () => {
           </div>
         </div>
 
-        {/* Floating Satellite 3D Badges */}
+        {/* Floating Satellite Tags */}
         <div className="hero-3d-float-badge hero-3d-badge-top">
-          <CheckCircle2 size={16} color="#10B981" />
+          <CheckCircle2 size={14} color="#0F4C54" />
           <span>On-Time Delivery</span>
         </div>
 
         <div className="hero-3d-float-badge hero-3d-badge-bottom">
-          <ShieldCheck size={16} color="#2563EB" />
+          <ShieldCheck size={14} color="#0F4C54" />
           <span>100% Dedicated Support</span>
-        </div>
-
-        <div className="hero-3d-float-chip" aria-hidden="true">
-          <Sparkles size={14} color="#60A5FA" />
-          <span>Modern Tech Stack</span>
         </div>
       </div>
     </div>

@@ -20,11 +20,10 @@ const Navbar = () => {
       top: 0,
       width: '100%',
       zIndex: 1000,
-      backgroundColor: 'rgba(255, 255, 255, 0.96)',
-      backdropFilter: 'blur(10px)',
-      WebkitBackdropFilter: 'blur(10px)',
+      backgroundColor: 'rgba(250, 250, 248, 0.94)',
+      backdropFilter: 'blur(12px)',
+      WebkitBackdropFilter: 'blur(12px)',
       borderBottom: '1px solid var(--border)',
-      boxShadow: 'var(--shadow-sm)'
     }}>
       <div className="container" style={{
         height: '80px',

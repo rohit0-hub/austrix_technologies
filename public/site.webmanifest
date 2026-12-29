@@ -4,8 +4,8 @@
   "description": "IT solutions, custom CRMs, field sales automation, and web & mobile app development by Austrix Innovations.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#FFFFFF",
-  "theme_color": "#2563EB",
+  "background_color": "#FAFAF8",
+  "theme_color": "#0F4C54",
   "icons": [
     {
       "src": "/ausatlogo.jpeg",

@@ -149,9 +149,8 @@ const Contact = () => {
                     <div style={{
                         background: 'white',
                         padding: '40px',
-                        borderRadius: '24px',
+                        borderRadius: '14px',
                         border: '1px solid var(--border)',
-                        borderTop: '4px solid var(--primary)',
                         boxShadow: 'var(--shadow-lg)'
                     }}>
                         <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
