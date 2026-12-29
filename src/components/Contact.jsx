@@ -59,7 +59,7 @@ const Contact = () => {
             <div className="aurora-orb aurora-orb-cyan" style={{ width: '300px', height: '300px', bottom: '0', left: '-100px' }} aria-hidden="true" />
             <SEO
                 title="Contact Us"
-                description="Get in touch with Austrix Innovations in Nagpur for custom web apps, mobile apps, and field sales automation CRMs. Call +91 9970070314 or send us your project inquiry."
+                description="Get in touch with Austrix Innovations in Nagpur for all types of software development — web, mobile, SaaS, ERP, CRM, cloud, and automation solutions. Call +91 9970070314 or send us your project inquiry."
                 keywords="contact Austrix Innovations, software company Nagpur contact, hire web developer Nagpur, custom CRM quote"
                 path="/contact"
                 breadcrumbs={[

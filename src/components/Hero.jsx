@@ -40,7 +40,7 @@ const Hero = () => {
                         maxWidth: '520px',
                         lineHeight: 1.75
                     }}>
-                        We engineer custom web platforms, mobile apps, field sales CRMs, and our own AI-powered School ERP (EduTechno) — shipped on time with 100% dedicated support.
+                        We engineer all types of software — custom web &amp; mobile apps, SaaS, ERP, CRM, automation, and our own AI-powered School OS (EduTechno) — shipped on time with 100% dedicated support.
                     </p>
 
                     <div className="hero-actions">

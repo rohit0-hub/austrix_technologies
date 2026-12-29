@@ -441,7 +441,7 @@ const Home = () => {
                             Businesses Powered by Austrix Innovations
                         </h2>
                         <p style={{ fontSize: '1.03rem', color: 'rgba(255,255,255,0.72)', lineHeight: 1.7 }}>
-                            We partner directly with business owners and teams to deliver reliable websites, custom CRMs, and mobile applications.
+                            We partner directly with business owners and organizations to build all types of software — from web and mobile apps to SaaS, ERP, CRM, automation, and enterprise platforms.
                         </p>
                     </div>
 
@@ -956,7 +956,7 @@ const Home = () => {
                         Ready to Build Your Next Digital Product?
                     </h2>
                     <p style={{ fontSize: '1.1rem', color: 'rgba(255,255,255,0.78)', marginBottom: '36px', lineHeight: 1.7 }}>
-                        Whether you need a business website, custom CRM, or field sales mobile app — let&apos;s turn your idea into a dependable solution.
+                        From websites and mobile apps to SaaS, ERP, CRM, and enterprise automation — we build all types of software tailored to your business.
                     </p>
                     <div style={{ display: 'flex', justifyContent: 'center', gap: '16px', flexWrap: 'wrap' }}>
                         <Link to="/contact" className="btn-white">
