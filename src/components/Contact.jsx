@@ -120,7 +120,7 @@ const Contact = () => {
                                 </div>
                                 <div>
                                     <h3 style={{ fontSize: '1.1rem', fontWeight: 600, color: 'var(--text-dark)', marginBottom: '4px' }}>Email Us</h3>
-                                    <a href="mailto:contact@austrixinnovations.com" style={{ color: 'var(--primary)', textDecoration: 'none', fontWeight: 500 }}>contact@austrixinnovations.com</a>
+                                    <a href="mailto:info@austrixinnovations.com" style={{ color: 'var(--primary)', textDecoration: 'none', fontWeight: 500 }}>info@austrixinnovations.com</a>
                                 </div>
                             </div>
 
@@ -140,7 +140,7 @@ const Contact = () => {
                                 </div>
                                 <div>
                                     <h3 style={{ fontSize: '1.1rem', fontWeight: 600, color: 'var(--text-dark)', marginBottom: '4px' }}>Visit Us</h3>
-                                    <p style={{ color: 'var(--text-body)' }}>Plot 88, Post Kadbi Square, Kamptee Road, Nagpur, Maharashtra 440014</p>
+                                    <p style={{ color: 'var(--text-body)' }}>Lal Godam, in front of RTO Office, Teka Naka, Nagpur, Maharashtra 440026</p>
                                 </div>
                             </div>
                         </div>

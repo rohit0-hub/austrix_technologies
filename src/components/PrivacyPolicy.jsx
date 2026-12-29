@@ -21,7 +21,7 @@ const PrivacyPolicy = () => {
 
                     <h2 style={{ fontSize: '1.5rem', fontWeight: 600, color: 'var(--text-dark)', marginTop: '30px', marginBottom: '16px' }}>1. Introduction</h2>
                     <p style={{ marginBottom: '20px' }}>
-                        Welcome to Austrix Innovations ("we," "our," or "us"). We are committed to protecting your personal information and your right to privacy. If you have any questions or concerns about our policy or our practices with regards to your personal information, please contact us at contact@austrixinnovations.com.
+                        Welcome to Austrix Innovations ("we," "our," or "us"). We are committed to protecting your personal information and your right to privacy. If you have any questions or concerns about our policy or our practices with regards to your personal information, please contact us at info@austrixinnovations.com.
                     </p>
 
                     <h2 style={{ fontSize: '1.5rem', fontWeight: 600, color: 'var(--text-dark)', marginTop: '30px', marginBottom: '16px' }}>2. Information We Collect</h2>
@@ -36,7 +36,7 @@ const PrivacyPolicy = () => {
 
                     <h2 style={{ fontSize: '1.5rem', fontWeight: 600, color: 'var(--text-dark)', marginTop: '30px', marginBottom: '16px' }}>4. Contact Us</h2>
                     <p style={{ marginBottom: '20px' }}>
-                        If you have questions or comments about this policy, you may email us at contact@austrixinnovations.com.
+                        If you have questions or comments about this policy, you may email us at info@austrixinnovations.com.
                     </p>
                 </div>
             </div>

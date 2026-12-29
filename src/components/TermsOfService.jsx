@@ -36,7 +36,7 @@ const TermsOfService = () => {
 
                     <h2 style={{ fontSize: '1.5rem', fontWeight: 600, color: 'var(--text-dark)', marginTop: '30px', marginBottom: '16px' }}>4. Contact Us</h2>
                     <p style={{ marginBottom: '20px' }}>
-                        In order to resolve a complaint regarding the Site or to receive further information regarding use of the Site, please contact us at: contact@austrixinnovations.com
+                        In order to resolve a complaint regarding the Site or to receive further information regarding use of the Site, please contact us at: info@austrixinnovations.com
                     </p>
                 </div>
             </div>

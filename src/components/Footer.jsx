@@ -34,9 +34,9 @@ const Footer = () => {
                             Parent technology group building all types of custom software, our flagship EduTechno School OS, and BFSI talent programs through Austrix BFSI Academy.
                         </p>
                         <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', fontSize: '0.84rem', color: 'var(--text-light)' }}>
-                            <span>Plot 88, Kadbi Square, Kamptee Rd, Nagpur 440014</span>
+                            <span>Lal Godam, in front of RTO Office, Teka Naka, Nagpur, Maharashtra 440026</span>
                             <a href="tel:+919970070314" style={{ color: 'var(--text-dark)', textDecoration: 'none', fontWeight: 500 }}>+91 9970070314</a>
-                            <a href="mailto:contact@austrixinnovations.com" style={{ color: 'var(--primary)', textDecoration: 'none', fontWeight: 500 }}>contact@austrixinnovations.com</a>
+                            <a href="mailto:info@austrixinnovations.com" style={{ color: 'var(--primary)', textDecoration: 'none', fontWeight: 500 }}>info@austrixinnovations.com</a>
                         </div>
                     </div>
 

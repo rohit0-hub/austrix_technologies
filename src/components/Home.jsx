@@ -39,7 +39,7 @@ const faqs = [
     },
     {
         q: 'Where is Austrix Innovations located and how can we start a project?',
-        a: 'Our office is at Plot 88, Post Kadbi Square, Kamptee Road, Nagpur, Maharashtra 440014. You can reach us at +91 9970070314, email contact@austrixinnovations.com, or submit your requirement on the Contact page.'
+        a: 'Our office is at Lal Godam, in front of RTO Office, Teka Naka, Nagpur, Maharashtra 440026. You can reach us at +91 9970070314, email info@austrixinnovations.com, or submit your requirement on the Contact page.'
     }
 ];
 
