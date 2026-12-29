@@ -134,14 +134,14 @@ export const divisions = [
     logo: '/ausatlogo.jpeg',
     isSquareLogo: true,
     description:
-      'Our core IT division helping businesses grow with custom web applications, mobile apps, field sales automation CRMs, UI/UX design, and scalable cloud systems.',
+      'Our core IT division building all types of custom software — web & mobile apps, SaaS, ERP, HRMS, CRM, Java & Python backends, AI automation, DevOps, Kubernetes, and cybersecurity.',
     url: 'https://www.austrixinnovations.com/',
     displayUrl: 'austrixinnovations.com',
     isCurrent: true,
     highlights: [
-      'Custom Web & Mobile App Development',
-      'Field Sales Automation & Business CRMs',
-      'Dedicated End-to-End Technical Support',
+      'Full-Stack Web, Mobile, SaaS, ERP & HRMS',
+      'Java, Python, AI, Cloud, Docker & Kubernetes',
+      'Cybersecurity, QA & Dedicated Post-Launch Support',
     ],
   },
   {
