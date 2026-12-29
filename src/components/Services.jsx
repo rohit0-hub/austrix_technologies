@@ -1,5 +1,6 @@
 import React from 'react';
 import { Palette, Rocket, Code, Database, Globe, Smartphone } from 'lucide-react';
+import SEO from './SEO';
 
 const Services = () => {
     const services = [
@@ -43,6 +44,16 @@ const Services = () => {
 
     return (
         <section style={{ paddingTop: '100px', paddingBottom: '100px', backgroundColor: 'var(--bg-white)', minHeight: '100vh' }}>
+            <SEO
+                title="IT Services & Software Development"
+                description="Explore custom web development, mobile app development, field sales automation CRM, UI/UX design, cloud & DevOps, and API integration services by Austrix Innovations."
+                keywords="web development services, mobile app development Nagpur, custom CRM software, field sales automation, UI UX design, cloud DevOps, API integration, Austrix Innovations services"
+                path="/services"
+                breadcrumbs={[
+                    { name: 'Home', path: '/' },
+                    { name: 'Services', path: '/services' }
+                ]}
+            />
             <div className="container">
                 <div style={{ textAlign: 'center', marginBottom: '80px', maxWidth: '800px', margin: '0 auto 80px auto' }}>
                     <span style={{
@@ -56,14 +67,14 @@ const Services = () => {
                     }}>
                         Our Expertise
                     </span>
-                    <h2 style={{
+                    <h1 style={{
                         fontSize: 'clamp(2.5rem, 5vw, 3.5rem)',
                         fontWeight: 700,
                         color: 'var(--text-dark)',
                         marginBottom: '24px'
                     }}>
                         Comprehensive Technology Solutions
-                    </h2>
+                    </h1>
                     <p style={{ fontSize: '1.125rem', color: 'var(--text-body)', lineHeight: 1.6 }}>
                         From initial concept to final deployment, we provide end-to-end software development services designed to help you succeed in the digital age.
                     </p>
@@ -108,6 +119,8 @@ const Services = () => {
                                 <img
                                     src={service.image}
                                     alt={service.title}
+                                    loading="lazy"
+                                    decoding="async"
                                     style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                                 />
                             </div>

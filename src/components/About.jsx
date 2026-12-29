@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Quote, Code2, GraduationCap, ExternalLink, CheckCircle, Building2, ArrowRight } from 'lucide-react';
+import SEO from './SEO';
 import { divisions, bfsiPartners } from '../data/companyData';
 
 const About = () => {
@@ -21,6 +22,16 @@ const About = () => {
 
     return (
         <div style={{ paddingTop: '112px', minHeight: '100vh', backgroundColor: 'var(--bg-white)' }}>
+            <SEO
+                title="About Us"
+                description="Meet the leadership behind Austrix Innovations — Anita Tembhurne (Founder & Director) and Ayush Tembhurne (Co-Founder & CTO) — driving our IT Solutions division and Austrix BFSI Academy."
+                keywords="About Austrix Innovations, Anita Tembhurne, Ayush Tembhurne, Austrix BFSI Academy, Nagpur IT company leadership"
+                path="/about"
+                breadcrumbs={[
+                    { name: 'Home', path: '/' },
+                    { name: 'About', path: '/about' }
+                ]}
+            />
             {/* Hero Section of About Page */}
             <div className="container" style={{ paddingBottom: '80px' }}>
                 <div style={{ maxWidth: '800px', margin: '0 auto', textAlign: 'center', marginBottom: '72px' }}>
@@ -198,6 +209,8 @@ const About = () => {
                             <img
                                 src="https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&q=80&w=900"
                                 alt="Austrix Innovations Workspace"
+                                loading="lazy"
+                                decoding="async"
                                 style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                             />
                         </div>

@@ -1,6 +1,7 @@
 import React from 'react';
 import { Database, Layout, Server, Smartphone, Cloud, Shield, Zap, Cpu } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import SEO from './SEO';
 
 const TechStack = () => {
     const categories = [
@@ -50,6 +51,16 @@ const TechStack = () => {
 
     return (
         <div style={{ backgroundColor: 'var(--bg-white)', paddingBottom: '100px' }}>
+            <SEO
+                title="Tech Stack"
+                description="Modern engineering stack powering Austrix Innovations: React, Next.js, Node.js, Python, React Native, Flutter, PostgreSQL, MongoDB, AWS, and Docker."
+                keywords="React Next.js development, Node.js API, Flutter React Native, AWS Docker DevOps, Austrix Innovations tech stack"
+                path="/tech-stack"
+                breadcrumbs={[
+                    { name: 'Home', path: '/' },
+                    { name: 'Tech Stack', path: '/tech-stack' }
+                ]}
+            />
             {/* Hero Section */}
             <section style={{
                 padding: '120px 0 80px 0',

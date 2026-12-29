@@ -68,7 +68,9 @@ const Hero = () => {
                     }}>
                         <img
                             src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80&w=900"
-                            alt="Austrix Innovations Software Engineering"
+                            alt="Austrix Innovations Software Engineering Dashboard"
+                            fetchPriority="high"
+                            decoding="async"
                             style={{
                                 width: '100%',
                                 height: '100%',

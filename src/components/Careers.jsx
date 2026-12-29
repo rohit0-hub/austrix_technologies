@@ -1,9 +1,20 @@
 import React from 'react';
 import { Mail, Briefcase } from 'lucide-react';
+import SEO from './SEO';
 
 const Careers = () => {
     return (
         <div style={{ backgroundColor: 'var(--bg-white)', paddingBottom: '100px' }}>
+            <SEO
+                title="Careers"
+                description="Build your career with Austrix Innovations. Explore our engineering culture and share your resume with hr@austrixinnovations.com for future opportunities."
+                keywords="Austrix Innovations careers, software developer jobs Nagpur, IT jobs Nagpur"
+                path="/careers"
+                breadcrumbs={[
+                    { name: 'Home', path: '/' },
+                    { name: 'Careers', path: '/careers' }
+                ]}
+            />
             {/* Hero Section */}
             <section style={{
                 padding: '120px 0 80px 0',
@@ -27,7 +38,9 @@ const Careers = () => {
                         <div style={{ borderRadius: '20px', overflow: 'hidden', boxShadow: '0 20px 40px rgba(0,0,0,0.1)' }}>
                             <img
                                 src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&q=80&w=800"
-                                alt="Team Collaboration"
+                                alt="Team Collaboration at Austrix Innovations"
+                                loading="lazy"
+                                decoding="async"
                                 style={{ width: '100%', display: 'block' }}
                             />
                         </div>

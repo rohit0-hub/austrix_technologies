@@ -1,8 +1,18 @@
 import React from 'react';
+import SEO from './SEO';
 
 const TermsOfService = () => {
     return (
         <div style={{ backgroundColor: 'var(--bg-white)', padding: '120px 0' }}>
+            <SEO
+                title="Terms of Service"
+                description="Terms of Service governing access and use of the Austrix Innovations website and digital services."
+                path="/terms-of-service"
+                breadcrumbs={[
+                    { name: 'Home', path: '/' },
+                    { name: 'Terms of Service', path: '/terms-of-service' }
+                ]}
+            />
             <div className="container" style={{ maxWidth: '800px' }}>
                 <h1 style={{ fontSize: '2.5rem', fontWeight: 700, marginBottom: '40px' }}>Terms of Service</h1>
 

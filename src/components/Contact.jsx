@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Mail, Phone, MapPin, Send, Loader2 } from 'lucide-react';
+import SEO from './SEO';
 
 const Contact = () => {
     const [formData, setFormData] = useState({
@@ -51,6 +52,16 @@ const Contact = () => {
             minHeight: '100vh',
             backgroundColor: 'var(--bg-white)'
         }}>
+            <SEO
+                title="Contact Us"
+                description="Get in touch with Austrix Innovations in Nagpur for custom web apps, mobile apps, and field sales automation CRMs. Call +91 9970070314 or send us your project inquiry."
+                keywords="contact Austrix Innovations, software company Nagpur contact, hire web developer Nagpur, custom CRM quote"
+                path="/contact"
+                breadcrumbs={[
+                    { name: 'Home', path: '/' },
+                    { name: 'Contact', path: '/contact' }
+                ]}
+            />
             <div className="container" style={{ maxWidth: '1000px' }}>
                 <div style={{ textAlign: 'center', marginBottom: '80px' }}>
                     <span style={{
@@ -64,14 +75,14 @@ const Contact = () => {
                     }}>
                         Get In Touch
                     </span>
-                    <h2 style={{
+                    <h1 style={{
                         fontSize: 'clamp(2.5rem, 5vw, 3.5rem)',
                         fontWeight: 700,
                         color: 'var(--text-dark)',
                         marginBottom: '24px'
                     }}>
                         Let's Build Something Great
-                    </h2>
+                    </h1>
                     <p style={{ fontSize: '1.125rem', color: 'var(--text-body)', maxWidth: '600px', margin: '0 auto' }}>
                         Have a project in mind? We'd love to hear from you. Send us a message and we'll get back to you shortly.
                     </p>
@@ -88,7 +99,9 @@ const Contact = () => {
                         <div style={{ borderRadius: '12px', overflow: 'hidden', height: '300px', boxShadow: '0 10px 30px rgba(0,0,0,0.05)' }}>
                             <img
                                 src="https://images.unsplash.com/photo-1516387938699-a93567ec168e?auto=format&fit=crop&q=80&w=600"
-                                alt="Modern Workspace"
+                                alt="Austrix Innovations Modern Workspace"
+                                loading="lazy"
+                                decoding="async"
                                 style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                             />
                         </div>

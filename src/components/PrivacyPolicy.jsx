@@ -1,8 +1,18 @@
 import React from 'react';
+import SEO from './SEO';
 
 const PrivacyPolicy = () => {
     return (
         <div style={{ backgroundColor: 'var(--bg-white)', padding: '120px 0' }}>
+            <SEO
+                title="Privacy Policy"
+                description="Privacy Policy for Austrix Innovations detailing how we collect, use, and safeguard your personal information."
+                path="/privacy-policy"
+                breadcrumbs={[
+                    { name: 'Home', path: '/' },
+                    { name: 'Privacy Policy', path: '/privacy-policy' }
+                ]}
+            />
             <div className="container" style={{ maxWidth: '800px' }}>
                 <h1 style={{ fontSize: '2.5rem', fontWeight: 700, marginBottom: '40px' }}>Privacy Policy</h1>
 

@@ -20,11 +20,18 @@ import {
     Layers
 } from 'lucide-react';
 import Hero from './Hero';
+import SEO from './SEO';
 import { clients, testimonials, divisions, bfsiPartners } from '../data/companyData';
 
 const Home = () => {
     return (
         <div style={{ backgroundColor: 'var(--bg-white)' }}>
+            <SEO
+                description="Austrix Innovations is a Nagpur-based IT solutions company building custom web apps, mobile apps, and field sales automation CRMs — trusted by Sunsy Solar, Karna Digit IT Services, and Digital 14U. Parent company of Austrix BFSI Academy."
+                keywords="Austrix Innovations, IT company Nagpur, custom CRM development, field sales automation CRM, mobile app development, web development company India, Sunsy Solar CRM, Austrix BFSI Academy"
+                path="/"
+                breadcrumbs={[{ name: 'Home', path: '/' }]}
+            />
             {/* 1. Hero Section — 100% IT Focus */}
             <Hero />
 
@@ -120,7 +127,9 @@ const Home = () => {
                         }}>
                             <img
                                 src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&q=80&w=900"
-                                alt="Austrix Innovations IT Team"
+                                alt="Austrix Innovations IT Team Collaborating"
+                                loading="lazy"
+                                decoding="async"
                                 style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                             />
                         </div>
@@ -186,7 +195,7 @@ const Home = () => {
                                 }}
                             >
                                 <div style={{ height: '210px', overflow: 'hidden' }}>
-                                    <img src={item.image} alt={item.title} className="service-card-image" />
+                                    <img src={item.image} alt={item.title} loading="lazy" decoding="async" className="service-card-image" />
                                 </div>
                                 <div style={{ padding: '24px' }}>
                                     <h3 style={{ color: 'var(--text-dark)', fontSize: '1.18rem', fontWeight: 700, marginBottom: '8px' }}>

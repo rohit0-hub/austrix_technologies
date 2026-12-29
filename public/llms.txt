@@ -1,0 +1,30 @@
+# Austrix Innovations
+
+> Parent technology company based in Nagpur, Maharashtra, India, delivering custom IT solutions, web & mobile applications, and field sales automation CRMs — and operating Austrix BFSI Academy as its BFSI division.
+
+## Divisions
+- **IT Division (Parent Company):** https://www.austrixinnovations.com/ — Custom web development, mobile apps, CRM & field sales automation, UI/UX design, cloud & DevOps, API integration, digital transformation.
+- **BFSI Division (Own Venture):** https://austrixbfsiacademy.in/ — Banking, Financial Services & Insurance training and talent development partnering with Manipal, ITM, NIIT, and Adda247.
+
+## Featured Work & Clients
+- **Sunsy Solar** (https://www.sunsysolar.com/) — Owner: Vinit Waghmare. Built website, custom Field Sales Automation CRM (https://www.sunsysolar.in/login), and dedicated sales team mobile app.
+- **Karna Digit IT Services** (https://karnadigititservices.in) — Owner: Ranjeet Singh. Web platform and ongoing technical support.
+- **Digital 14U** (https://digital14u.com/) — Owner: Hitesh. Digital media platform engineering and ongoing support.
+
+## Leadership
+- **Anita Tembhurne** — Founder & Director
+- **Ayush Tembhurne** — Co-Founder & CTO
+
+## Key Pages
+- [Home](https://www.austrixinnovations.com/)
+- [About](https://www.austrixinnovations.com/about)
+- [Services](https://www.austrixinnovations.com/services)
+- [Tech Stack](https://www.austrixinnovations.com/tech-stack)
+- [Careers](https://www.austrixinnovations.com/careers)
+- [Contact](https://www.austrixinnovations.com/contact)
+
+## Contact
+- Address: Plot 88, Post Kadbi Square, Kamptee Road, Nagpur, Maharashtra 440014, India
+- Phone: +91 9970070314
+- Email: contact@austrixinnovations.com
+- HR: hr@austrixinnovations.com
