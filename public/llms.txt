@@ -6,6 +6,9 @@
 - **IT Division (Parent Company):** https://www.austrixinnovations.com/ — Custom web development, mobile apps, CRM & field sales automation, UI/UX design, cloud & DevOps, API integration, digital transformation.
 - **BFSI Division (Own Venture):** https://austrixbfsiacademy.in/ — Banking, Financial Services & Insurance training and talent development partnering with Manipal, ITM, NIIT, and Adda247.
 
+## Flagship SaaS Product
+- **EduTechno** (https://www.edutechno.in/) — AI-powered, cloud-based, white-labeled School Operating System & School ERP built by Austrix Innovations. Covers student admissions, fee collection & ledger, one-tap attendance with parent alerts, academic scheduling & report cards, staff HR & payroll, transport management, AI analytics (EVA AI), and dedicated portals for directors, teachers, parents, and students.
+
 ## Featured Work & Clients
 - **Sunsy Solar** (https://www.sunsysolar.com/) — Owner: Vinit Waghmare. Built website, custom Field Sales Automation CRM (https://www.sunsysolar.in/login), and dedicated sales team mobile app.
 - **Karna Digit IT Services** (https://karnadigititservices.in) — Owner: Ranjeet Singh. Web platform and ongoing technical support.

@@ -68,6 +68,31 @@ export const testimonials = [
 
 export const bfsiPartners = ['Manipal', 'ITM', 'NIIT', 'Adda247'];
 
+export const saasProduct = {
+  badge: 'Our Flagship SaaS Product',
+  name: 'EduTechno',
+  tagline: 'AI-Powered Cloud School OS & ERP Platform',
+  url: 'https://www.edutechno.in/',
+  displayUrl: 'edutechno.in',
+  description:
+    'Built in-house by Austrix Innovations, EduTechno is a cloud-based, white-labeled School Operating System that automates daily operations for schools and academies — connecting directors, teachers, parents, and students in one unified platform.',
+  highlights: [
+    'Admissions, Student Directory & CBSE-Compliant Forms',
+    'Fee Collection, Digital Receipts & Defaulter Ledger',
+    'One-Tap Attendance with Instant Parent App Alerts',
+    'White-Label Branding, Custom Domains & Role Portals',
+  ],
+  modules: [
+    { title: 'Admin & Director OS', sub: 'Real-time school command center' },
+    { title: 'Fee & Ledger Engine', sub: 'Receipts, slabs & tracking' },
+    { title: 'Smart Attendance', sub: 'One-tap web & mobile sync' },
+    { title: 'Exams & Timetables', sub: 'Auto scheduling & report cards' },
+    { title: 'HR, Payroll & Transport', sub: 'Staff leaves & bus routes' },
+    { title: 'AI Analytics (EVA AI)', sub: 'Operational insights & trends' },
+  ],
+  portals: ['Director OS', 'Teacher App', 'Parent & Student App', 'Admin Desk'],
+};
+
 export const teamMembers = [
   {
     name: 'Rohit Dekate',

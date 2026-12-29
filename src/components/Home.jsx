@@ -17,19 +17,25 @@ import {
     MapPin,
     Globe,
     Code2,
-    Layers
+    Layers,
+    Sparkles,
+    BookOpen,
+    CalendarCheck,
+    CreditCard,
+    Bus,
+    BarChart3
 } from 'lucide-react';
 import Hero from './Hero';
 import SEO from './SEO';
 import { TiltCard3D, ScrollReveal3D, ParticleMeshBg, Cube3D } from './Effects3D';
-import { clients, testimonials, divisions, bfsiPartners } from '../data/companyData';
+import { clients, testimonials, divisions, bfsiPartners, saasProduct } from '../data/companyData';
 
 const Home = () => {
     return (
         <div style={{ backgroundColor: 'var(--bg-white)' }}>
             <SEO
-                description="Austrix Innovations is a Nagpur-based IT solutions company building custom web apps, mobile apps, and field sales automation CRMs — trusted by Sunsy Solar, Karna Digit IT Services, and Digital 14U. Parent company of Austrix BFSI Academy."
-                keywords="Austrix Innovations, IT company Nagpur, custom CRM development, field sales automation CRM, mobile app development, web development company India, Sunsy Solar CRM, Austrix BFSI Academy"
+                description="Austrix Innovations is a Nagpur-based IT solutions & SaaS company — creator of EduTechno (AI-powered School ERP), custom web & mobile apps, and field sales automation CRMs. Parent company of Austrix BFSI Academy."
+                keywords="Austrix Innovations, EduTechno, school management software India, AI school ERP SaaS, IT company Nagpur, custom CRM development, field sales automation CRM, mobile app development, Sunsy Solar CRM, Austrix BFSI Academy"
                 path="/"
                 breadcrumbs={[{ name: 'Home', path: '/' }]}
             />
@@ -78,14 +84,23 @@ const Home = () => {
                             </a>
                         ))}
                         <a
-                            href="https://austrixbfsiacademy.in/"
+                            href={saasProduct.url}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="client-strip-link"
                             style={{ color: 'var(--primary)' }}
                         >
-                            Austrix BFSI Academy
+                            {saasProduct.name} (SaaS)
                             <ExternalLink size={13} opacity={0.75} />
+                        </a>
+                        <a
+                            href="https://austrixbfsiacademy.in/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="client-strip-link"
+                        >
+                            Austrix BFSI Academy
+                            <ExternalLink size={13} opacity={0.6} />
                         </a>
                     </div>
                 </div>
@@ -222,7 +237,141 @@ const Home = () => {
                 </div>
             </section>
 
-            {/* 5. Featured Case Study — Sunsy Solar Field Sales CRM & Mobile App */}
+            {/* 5. Flagship SaaS Product Spotlight — EduTechno */}
+            <section id="edutechno" className="section-padding" style={{
+                backgroundColor: 'var(--bg-white)',
+                position: 'relative',
+                overflow: 'hidden'
+            }}>
+                <div className="aurora-orb aurora-orb-cyan" style={{ width: '380px', height: '380px', top: '-80px', right: '-110px' }} aria-hidden="true" />
+                <div style={{ position: 'absolute', top: '42px', left: '4%', opacity: 0.6 }} aria-hidden="true">
+                    <Cube3D size={52} />
+                </div>
+                <div className="container grid-2" style={{ gap: '56px', alignItems: 'center', position: 'relative', zIndex: 2 }}>
+                    <ScrollReveal3D>
+                        <div>
+                            <span className="section-eyebrow-pill">
+                                <Sparkles size={14} /> {saasProduct.badge}
+                            </span>
+                            <h2 className="section-title">
+                                <span className="gradient-heading">{saasProduct.name}</span> — {saasProduct.tagline}
+                            </h2>
+                            <p style={{ fontSize: '1.05rem', color: 'var(--text-body)', lineHeight: 1.75, marginBottom: '26px' }}>
+                                {saasProduct.description}
+                            </p>
+
+                            <ul style={{ listStyle: 'none', padding: 0, marginBottom: '28px', display: 'flex', flexDirection: 'column', gap: '12px' }}>
+                                {saasProduct.highlights.map((item) => (
+                                    <li key={item} style={{ display: 'flex', alignItems: 'center', gap: '12px', color: 'var(--text-dark)', fontWeight: 500, fontSize: '0.96rem' }}>
+                                        <CheckCircle size={19} color="var(--primary)" style={{ flexShrink: 0 }} />
+                                        {item}
+                                    </li>
+                                ))}
+                            </ul>
+
+                            <div style={{ display: 'flex', gap: '14px', flexWrap: 'wrap', alignItems: 'center' }}>
+                                <a
+                                    href={saasProduct.url}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="btn-primary"
+                                >
+                                    Explore {saasProduct.name} <ExternalLink size={16} />
+                                </a>
+                                <Link to="/contact" className="btn-secondary">
+                                    Request a Demo
+                                </Link>
+                            </div>
+                        </div>
+                    </ScrollReveal3D>
+
+                    <ScrollReveal3D delay={120}>
+                        <TiltCard3D
+                            maxTilt={6}
+                            style={{
+                                background: 'linear-gradient(155deg, #F8FAFC 0%, #EFF6FF 100%)',
+                                border: '1.5px solid var(--primary-border)',
+                                borderTop: '4px solid var(--primary)',
+                                borderRadius: '22px',
+                                padding: '32px',
+                                boxShadow: 'var(--shadow-lg)'
+                            }}
+                        >
+                            <div style={{
+                                display: 'flex',
+                                justifyContent: 'space-between',
+                                alignItems: 'center',
+                                flexWrap: 'wrap',
+                                gap: '10px',
+                                paddingBottom: '18px',
+                                marginBottom: '22px',
+                                borderBottom: '1px solid var(--primary-border)'
+                            }}>
+                                <div>
+                                    <div style={{ fontSize: '0.72rem', fontWeight: 700, color: 'var(--primary)', letterSpacing: '0.9px', textTransform: 'uppercase' }}>
+                                        In-House SaaS Platform
+                                    </div>
+                                    <div style={{ fontSize: '1.35rem', fontWeight: 800, color: 'var(--text-dark)', marginTop: '2px' }}>
+                                        {saasProduct.displayUrl}
+                                    </div>
+                                </div>
+                                <span style={{
+                                    fontSize: '0.74rem',
+                                    fontWeight: 700,
+                                    color: '#047857',
+                                    background: '#D1FAE5',
+                                    border: '1px solid #A7F3D0',
+                                    padding: '5px 12px',
+                                    borderRadius: '999px'
+                                }}>
+                                    AI-Powered Cloud OS
+                                </span>
+                            </div>
+
+                            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '12px', marginBottom: '20px' }}>
+                                {[
+                                    { icon: <LayoutDashboard size={18} />, ...saasProduct.modules[0] },
+                                    { icon: <CreditCard size={18} />, ...saasProduct.modules[1] },
+                                    { icon: <CalendarCheck size={18} />, ...saasProduct.modules[2] },
+                                    { icon: <BookOpen size={18} />, ...saasProduct.modules[3] },
+                                    { icon: <Bus size={18} />, ...saasProduct.modules[4] },
+                                    { icon: <BarChart3 size={18} />, ...saasProduct.modules[5] }
+                                ].map((mod) => (
+                                    <div key={mod.title} style={{
+                                        background: 'white',
+                                        border: '1px solid var(--border)',
+                                        borderRadius: '12px',
+                                        padding: '14px',
+                                        boxShadow: 'var(--shadow-sm)'
+                                    }}>
+                                        <div style={{ color: 'var(--primary)', marginBottom: '8px' }}>{mod.icon}</div>
+                                        <div style={{ fontSize: '0.88rem', fontWeight: 700, color: 'var(--text-dark)' }}>{mod.title}</div>
+                                        <div style={{ fontSize: '0.76rem', color: 'var(--text-light)', marginTop: '2px' }}>{mod.sub}</div>
+                                    </div>
+                                ))}
+                            </div>
+
+                            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', alignItems: 'center' }}>
+                                {saasProduct.portals.map((portal) => (
+                                    <span key={portal} style={{
+                                        fontSize: '0.76rem',
+                                        fontWeight: 600,
+                                        color: 'var(--primary)',
+                                        background: 'white',
+                                        border: '1px solid var(--primary-border)',
+                                        padding: '5px 11px',
+                                        borderRadius: '999px'
+                                    }}>
+                                        {portal}
+                                    </span>
+                                ))}
+                            </div>
+                        </TiltCard3D>
+                    </ScrollReveal3D>
+                </div>
+            </section>
+
+            {/* 6. Featured Case Study — Sunsy Solar Field Sales CRM & Mobile App */}
             <section className="section-padding" style={{
                 background: 'linear-gradient(135deg, #0F172A 0%, #172554 55%, #0F172A 100%)',
                 color: 'white',

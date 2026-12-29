@@ -1,9 +1,9 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Quote, Code2, GraduationCap, ExternalLink, CheckCircle, Building2, ArrowRight } from 'lucide-react';
+import { Quote, Code2, GraduationCap, ExternalLink, CheckCircle, Building2, ArrowRight, Sparkles } from 'lucide-react';
 import SEO from './SEO';
 import { TiltCard3D, ScrollReveal3D, Cube3D } from './Effects3D';
-import { divisions, bfsiPartners, teamMembers } from '../data/companyData';
+import { divisions, bfsiPartners, teamMembers, saasProduct } from '../data/companyData';
 
 const About = () => {
     const leaders = [
@@ -239,6 +239,37 @@ const About = () => {
                             </ScrollReveal3D>
                         ))}
                     </div>
+                    <ScrollReveal3D delay={160}>
+                        <TiltCard3D
+                            maxTilt={4}
+                            style={{
+                                marginTop: '32px',
+                                background: 'linear-gradient(135deg, #EFF6FF 0%, #FFFFFF 100%)',
+                                border: '1.5px solid var(--primary-border)',
+                                borderLeft: '5px solid var(--primary)',
+                                borderRadius: '18px',
+                                padding: '32px',
+                                boxShadow: 'var(--shadow-sm)'
+                            }}
+                        >
+                            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '20px' }}>
+                                <div style={{ maxWidth: '680px' }}>
+                                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '0.75rem', fontWeight: 700, color: 'var(--primary)', textTransform: 'uppercase', letterSpacing: '0.8px', marginBottom: '8px' }}>
+                                        <Sparkles size={14} /> {saasProduct.badge}
+                                    </span>
+                                    <h3 style={{ fontSize: '1.45rem', fontWeight: 800, color: 'var(--text-dark)', marginBottom: '6px' }}>
+                                        {saasProduct.name} — {saasProduct.tagline}
+                                    </h3>
+                                    <p style={{ color: 'var(--text-body)', fontSize: '0.95rem', lineHeight: 1.65 }}>
+                                        {saasProduct.description}
+                                    </p>
+                                </div>
+                                <a href={saasProduct.url} target="_blank" rel="noopener noreferrer" className="btn-primary">
+                                    Visit {saasProduct.displayUrl} <ExternalLink size={16} />
+                                </a>
+                            </div>
+                        </TiltCard3D>
+                    </ScrollReveal3D>
                 </section>
 
                 {/* Company Story / Journey */}

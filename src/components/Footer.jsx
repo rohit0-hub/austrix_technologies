@@ -48,8 +48,11 @@ const Footer = () => {
                     </div>
 
                     <div>
-                        <h4 style={{ fontWeight: 700, fontSize: '0.95rem', marginBottom: '18px', color: 'var(--text-dark)' }}>Division &amp; Clients</h4>
+                        <h4 style={{ fontWeight: 700, fontSize: '0.95rem', marginBottom: '18px', color: 'var(--text-dark)' }}>Products &amp; Clients</h4>
                         <div style={{ display: 'flex', flexDirection: 'column', gap: '11px' }}>
+                            <a href="https://www.edutechno.in/" target="_blank" rel="noopener noreferrer" style={linkStyle}>
+                                EduTechno (SaaS) <ExternalLink size={13} />
+                            </a>
                             <a href="https://austrixbfsiacademy.in/" target="_blank" rel="noopener noreferrer" style={linkStyle}>
                                 Austrix BFSI Academy <ExternalLink size={13} />
                             </a>
