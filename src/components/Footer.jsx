@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ExternalLink } from 'lucide-react';
+import { ExternalLink, Linkedin, Instagram } from 'lucide-react';
 import logo from '../assets/images/ausatlogo.jpeg';
 
 const Footer = () => {
@@ -37,6 +37,48 @@ const Footer = () => {
                             <span>Lal Godam, in front of RTO Office, Teka Naka, Nagpur, Maharashtra 440026</span>
                             <a href="tel:+919970070314" style={{ color: 'var(--text-dark)', textDecoration: 'none', fontWeight: 500 }}>+91 9970070314</a>
                             <a href="mailto:info@austrixinnovations.com" style={{ color: 'var(--primary)', textDecoration: 'none', fontWeight: 500 }}>info@austrixinnovations.com</a>
+                        </div>
+                        <div style={{ display: 'flex', gap: '10px', marginTop: '14px' }}>
+                            <a
+                                href="https://in.linkedin.com/company/austrix-innovations"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                aria-label="Austrix Innovations on LinkedIn"
+                                style={{
+                                    width: '34px',
+                                    height: '34px',
+                                    borderRadius: '7px',
+                                    border: '1px solid var(--border)',
+                                    background: 'var(--bg-surface)',
+                                    color: 'var(--text-dark)',
+                                    display: 'inline-flex',
+                                    alignItems: 'center',
+                                    justifyContent: 'center',
+                                    transition: 'var(--transition)'
+                                }}
+                            >
+                                <Linkedin size={16} />
+                            </a>
+                            <a
+                                href="https://www.instagram.com/austrixinnovations"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                aria-label="Austrix Innovations on Instagram"
+                                style={{
+                                    width: '34px',
+                                    height: '34px',
+                                    borderRadius: '7px',
+                                    border: '1px solid var(--border)',
+                                    background: 'var(--bg-surface)',
+                                    color: 'var(--text-dark)',
+                                    display: 'inline-flex',
+                                    alignItems: 'center',
+                                    justifyContent: 'center',
+                                    transition: 'var(--transition)'
+                                }}
+                            >
+                                <Instagram size={16} />
+                            </a>
                         </div>
                     </div>
 
