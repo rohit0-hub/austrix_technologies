@@ -1239,8 +1239,158 @@ body::after {
   inset: 0;
   pointer-events: none;
   z-index: 9998;
-  opacity: 0.026;
+  opacity: 0.03;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* =========================================================
+   LIVING AMBIENT BACKGROUND TEXTURE FOR LIGHT SECTIONS
+   ========================================================= */
+
+.ambient-backdrop {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+  background-color: var(--bg-white);
+  background-image:
+    radial-gradient(rgba(15, 76, 84, 0.085) 1px, transparent 1px),
+    linear-gradient(to right, rgba(15, 76, 84, 0.028) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 76, 84, 0.028) 1px, transparent 1px);
+  background-size: 36px 36px, 144px 144px, 144px 144px;
+}
+
+.ambient-glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(90px);
+  will-change: transform;
+  opacity: 0.9;
+}
+
+.ambient-glow-1 {
+  width: 560px;
+  height: 560px;
+  top: -120px;
+  left: -140px;
+  background: radial-gradient(circle, rgba(15, 76, 84, 0.13) 0%, rgba(31, 122, 134, 0.05) 45%, transparent 72%);
+  animation: ambientFloatA 22s ease-in-out infinite alternate;
+}
+
+.ambient-glow-2 {
+  width: 620px;
+  height: 620px;
+  top: 28%;
+  right: -180px;
+  background: radial-gradient(circle, rgba(31, 122, 134, 0.12) 0%, rgba(167, 220, 226, 0.08) 42%, transparent 70%);
+  animation: ambientFloatB 26s ease-in-out infinite alternate;
+}
+
+.ambient-glow-3 {
+  width: 520px;
+  height: 520px;
+  bottom: -140px;
+  left: 24%;
+  background: radial-gradient(circle, rgba(15, 76, 84, 0.1) 0%, rgba(196, 214, 217, 0.08) 48%, transparent 72%);
+  animation: ambientFloatC 24s ease-in-out infinite alternate;
+}
+
+/* Slow silky diagonal brushed-light sweep */
+.ambient-beam-sweep {
+  position: absolute;
+  inset: -40%;
+  background: linear-gradient(
+    115deg,
+    transparent 38%,
+    rgba(255, 255, 255, 0.55) 47%,
+    rgba(167, 220, 226, 0.14) 50%,
+    rgba(255, 255, 255, 0.45) 53%,
+    transparent 62%
+  );
+  transform: translate3d(-45%, 0, 0);
+  animation: ambientSweep 18s ease-in-out infinite;
+}
+
+@keyframes ambientFloatA {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(120px, 90px, 0) scale(1.12); }
+  100% { transform: translate3d(40px, 180px, 0) scale(0.96); }
+}
+
+@keyframes ambientFloatB {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(-140px, -80px, 0) scale(1.1); }
+  100% { transform: translate3d(-70px, 110px, 0) scale(0.94); }
+}
+
+@keyframes ambientFloatC {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(90px, -110px, 0) scale(1.14); }
+  100% { transform: translate3d(-100px, -50px, 0) scale(0.95); }
+}
+
+@keyframes ambientSweep {
+  0% { transform: translate3d(-45%, 0, 0); }
+  50% { transform: translate3d(45%, 0, 0); }
+  100% { transform: translate3d(-45%, 0, 0); }
+}
+
+/* Ensure main content & footer sit cleanly above the ambient backdrop */
+.app {
+  position: relative;
+}
+
+main,
+footer {
+  position: relative;
+  z-index: 1;
+}
+
+/* Make outer page wrappers & light sections gently translucent so the living texture & glow shine through */
+main > div[style*="var(--bg-white)"] {
+  background-color: transparent !important;
+}
+
+main section[style*="var(--bg-white)"],
+main section[style*="var(--bg-white)"] > div {
+  background-color: transparent;
+}
+
+main section[style*="var(--bg-white)"] {
+  background-color: rgba(250, 250, 248, 0.46) !important;
+}
+
+main section[style*="var(--bg-light)"] {
+  background-color: rgba(232, 240, 240, 0.58) !important;
+  background-image: linear-gradient(
+    -45deg,
+    rgba(15, 76, 84, 0.03) 25%,
+    transparent 25%,
+    transparent 50%,
+    rgba(15, 76, 84, 0.03) 50%,
+    rgba(15, 76, 84, 0.03) 75%,
+    transparent 75%,
+    transparent
+  );
+  background-size: 28px 28px;
+}
+
+footer {
+  background-color: rgba(250, 250, 248, 0.88) !important;
+  backdrop-filter: blur(8px);
+}
+
+/* Keep Hero surface airy & textured */
+.hero-section {
+  background-color: rgba(250, 250, 248, 0.45);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ambient-glow,
+  .ambient-beam-sweep {
+    animation: none !important;
+  }
 }
 
 /* Scroll Progress Rail */

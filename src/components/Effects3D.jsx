@@ -7,6 +7,19 @@ import {
 import { Link } from 'react-router-dom';
 
 /**
+ * Subtle living architectural backdrop (blueprint dot/grid + drifting petrol-teal glow + light sweep)
+ * shown gently behind all light sections across the website.
+ */
+export const AmbientBackdrop = () => (
+  <div className="ambient-backdrop" aria-hidden="true">
+    <div className="ambient-glow ambient-glow-1" />
+    <div className="ambient-glow ambient-glow-2" />
+    <div className="ambient-glow ambient-glow-3" />
+    <div className="ambient-beam-sweep" />
+  </div>
+);
+
+/**
  * Ultra-thin scroll progress beam locked under the fixed Navbar.
  */
 export const ScrollProgressRail = () => {

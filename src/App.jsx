@@ -8,7 +8,7 @@ import TechStack from './components/TechStack';
 import Careers from './components/Careers';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
-import { ScrollProgressRail, CursorSpotlight } from './components/Effects3D';
+import { ScrollProgressRail, CursorSpotlight, AmbientBackdrop } from './components/Effects3D';
 
 // Scroll to top component
 import { useEffect } from 'react';
@@ -30,6 +30,7 @@ function App() {
     <Router>
       <ScrollToTop />
       <div className="app">
+        <AmbientBackdrop />
         <CursorSpotlight />
         <Navbar />
         <ScrollProgressRail />
