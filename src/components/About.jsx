@@ -6,15 +6,13 @@ const About = () => {
         {
             name: "Anita Tembhurne",
             role: "Founder & Director",
-            image: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=400", // Professional female
             bio: "With over two decades of experience in business leadership, Anita founded Austrix Innovations with a singular vision: to create a technology company that prioritizes people and purpose. Her journey from a visionary entrepreneur to leading a successful tech firm is a testament to resilience and strategic foresight.",
             quote: "Innovation is not just about technology; it's about solving real human problems with empathy and precision."
         },
         {
-            name: "Kavita Dekate",
+            name: "Ayush Tembhurne",
             role: "Co-Founder & CTO",
-            image: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=400", // Professional male
-            bio: "A technologist at heart, Rohit brings deep technical expertise and a passion for cutting-edge solutions. Having architected complex systems for global enterprises, he ensures that Austrix stays ahead of the curve. His technical leadership translates complex requirements into scalable, robust software.",
+            bio: "A technologist at heart, Ayush brings deep technical expertise and a passion for cutting-edge solutions. Having architected complex systems for global enterprises, he ensures that Austrix stays ahead of the curve. His technical leadership translates complex requirements into scalable, robust software.",
             quote: "We don't just write code; we engineer future-proof solutions that empower businesses to scale without limits."
         }
     ];
@@ -50,24 +48,20 @@ const About = () => {
                                 borderRadius: '20px',
                                 overflow: 'hidden',
                                 border: '1px solid var(--border)',
+                                borderTop: '4px solid var(--primary)',
                                 boxShadow: '0 10px 30px rgba(0,0,0,0.05)',
                                 display: 'flex',
                                 flexDirection: 'column'
                             }}>
-                                <div style={{ height: '300px', overflow: 'hidden' }}>
-                                    <img
-                                        src={leader.image}
-                                        alt={leader.name}
-                                        style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'top' }}
-                                    />
-                                </div>
                                 <div style={{ padding: '40px', flex: 1, display: 'flex', flexDirection: 'column' }}>
-                                    <h3 style={{ fontSize: '1.8rem', fontWeight: 700, color: 'var(--text-dark)', marginBottom: '4px' }}>
-                                        {leader.name}
-                                    </h3>
-                                    <p style={{ color: 'var(--primary)', fontWeight: 600, fontSize: '0.9rem', textTransform: 'uppercase', letterSpacing: '1px', marginBottom: '24px' }}>
-                                        {leader.role}
-                                    </p>
+                                    <div style={{ paddingBottom: '20px', marginBottom: '24px', borderBottom: '1px solid var(--border)' }}>
+                                        <h3 style={{ fontSize: '1.8rem', fontWeight: 700, color: 'var(--text-dark)', marginBottom: '6px' }}>
+                                            {leader.name}
+                                        </h3>
+                                        <p style={{ color: 'var(--primary)', fontWeight: 600, fontSize: '0.9rem', textTransform: 'uppercase', letterSpacing: '1px' }}>
+                                            {leader.role}
+                                        </p>
+                                    </div>
 
                                     <p style={{ color: 'var(--text-body)', lineHeight: 1.6, marginBottom: '30px', flex: 1 }}>
                                         {leader.bio}
@@ -99,7 +93,7 @@ const About = () => {
                     <div style={{ order: 1 }}>
                         <h2 style={{ fontSize: '2rem', marginBottom: '20px', color: 'var(--text-dark)' }}>Our Journey</h2>
                         <p style={{ fontSize: '1.1rem', color: 'var(--text-body)', marginBottom: '20px', lineHeight: 1.7 }}>
-                            <strong>From a Vision to Reality.</strong> Austrix began as a small team with a big idea: that technology should be an enabler, not a barrier. Under the leadership of Anita Tembhurne and Rohit Dekate, we have grown from a boutique agency into a full-service technology partner.
+                            <strong>From a Vision to Reality.</strong> Austrix began as a small team with a big idea: that technology should be an enabler, not a barrier. Under the leadership of Anita Tembhurne and Ayush Tembhurne, we have grown from a boutique agency into a full-service technology partner.
                         </p>
                         <p style={{ fontSize: '1.1rem', color: 'var(--text-body)', lineHeight: 1.7, marginBottom: '20px' }}>
                             Our journey is defined by the challenges we've solved and the businesses we've helped scale. Every line of code we write is a step towards a more efficient, digital future.
