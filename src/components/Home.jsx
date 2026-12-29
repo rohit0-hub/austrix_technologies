@@ -1,206 +1,843 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, CheckCircle, Clock, Shield, Zap } from 'lucide-react';
+import {
+    ArrowRight,
+    CheckCircle,
+    Clock,
+    Shield,
+    Zap,
+    ExternalLink,
+    Star,
+    Quote,
+    Building2,
+    GraduationCap,
+    Smartphone,
+    LayoutDashboard,
+    Users,
+    MapPin,
+    Globe,
+    Code2,
+    Layers
+} from 'lucide-react';
 import Hero from './Hero';
+import { clients, testimonials, divisions, bfsiPartners } from '../data/companyData';
 
 const Home = () => {
     return (
         <div style={{ backgroundColor: 'var(--bg-white)' }}>
-            {/* 1. Hero Section (Imported Component) */}
+            {/* 1. Hero Section — 100% IT Focus */}
             <Hero />
 
-            {/* 2. About Preview Section */}
-            <section style={{ padding: '80px 0', backgroundColor: 'var(--bg-white)' }}>
-                <div className="container" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(350px, 1fr))', gap: '60px', alignItems: 'center' }}>
+            {/* 2. Client Trust Strip */}
+            <section style={{
+                padding: '32px 0',
+                backgroundColor: 'var(--bg-light)',
+                borderTop: '1px solid var(--border)',
+                borderBottom: '1px solid var(--border)'
+            }}>
+                <div className="container" style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    flexWrap: 'wrap',
+                    gap: '16px 28px'
+                }}>
+                    <span style={{
+                        fontSize: '0.78rem',
+                        fontWeight: 700,
+                        textTransform: 'uppercase',
+                        letterSpacing: '1.2px',
+                        color: 'var(--text-light)'
+                    }}>
+                        Trusted by Growing Businesses
+                    </span>
+                    <div style={{
+                        display: 'flex',
+                        alignItems: 'center',
+                        flexWrap: 'wrap',
+                        gap: '8px 16px'
+                    }}>
+                        {clients.map((client) => (
+                            <a
+                                key={client.name}
+                                href={client.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="client-strip-link"
+                            >
+                                {client.name}
+                                <ExternalLink size={13} opacity={0.6} />
+                            </a>
+                        ))}
+                        <a
+                            href="https://austrixbfsiacademy.in/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="client-strip-link"
+                            style={{ color: 'var(--primary)' }}
+                        >
+                            Austrix BFSI Academy
+                            <ExternalLink size={13} opacity={0.75} />
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            {/* 3. About Preview Section (IT Focus) */}
+            <section className="section-padding" style={{ backgroundColor: 'var(--bg-white)' }}>
+                <div className="container grid-2" style={{ gap: '64px', alignItems: 'center' }}>
                     <div>
-                        <span style={{ color: 'var(--primary)', fontWeight: 600, letterSpacing: '1px', textTransform: 'uppercase', fontSize: '0.9rem', display: 'block', marginBottom: '16px' }}>
-                            Who We Are
-                        </span>
-                        <h2 style={{ fontSize: '2.5rem', fontWeight: 700, color: 'var(--text-dark)', marginBottom: '24px', lineHeight: 1.2 }}>
-                            We Architect Digital <br /> Excellence
+                        <span className="section-eyebrow">Who We Are</span>
+                        <h2 className="section-title">
+                            We Architect Digital Excellence for Modern Businesses
                         </h2>
-                        <p style={{ fontSize: '1.1rem', color: 'var(--text-body)', marginBottom: '24px', lineHeight: 1.6 }}>
-                            Austrix Innovations acts as your strategic partner in digital transformation. We don't just build software; we build solutions that drive efficiency, growth, and user engagement.
+                        <p style={{ fontSize: '1.05rem', color: 'var(--text-body)', marginBottom: '26px', lineHeight: 1.75 }}>
+                            Austrix Innovations is your strategic IT partner for digital transformation. From high-performance websites to custom CRM platforms and mobile apps, we build dependable software that drives efficiency and real business growth.
                         </p>
-                        <ul style={{ marginBottom: '32px', listStyle: 'none', padding: 0 }}>
+                        <ul style={{ marginBottom: '32px', listStyle: 'none', padding: 0, display: 'flex', flexDirection: 'column', gap: '12px' }}>
                             {[
-                                'Enterprise-grade Software Development',
-                                'User-Centric UI/UX Design',
-                                'Scalable Cloud Infrastructure'
+                                'Enterprise-grade Web & Mobile App Development',
+                                'Custom CRM & Field Sales Automation Systems',
+                                'On-Time Delivery with 100% Dedicated Support'
                             ].map((item, i) => (
-                                <li key={i} style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '12px', color: 'var(--text-dark)', fontWeight: 500 }}>
-                                    <CheckCircle size={20} color="var(--primary)" /> {item}
+                                <li key={i} style={{ display: 'flex', alignItems: 'center', gap: '12px', color: 'var(--text-dark)', fontWeight: 500 }}>
+                                    <CheckCircle size={20} color="var(--primary)" style={{ flexShrink: 0 }} /> {item}
                                 </li>
                             ))}
                         </ul>
-                        <Link to="/about" className="btn-primary" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
-                            More About Us <ArrowRight size={18} />
+                        <Link to="/about" className="btn-primary">
+                            More About Us <ArrowRight size={17} />
                         </Link>
                     </div>
+
                     <div style={{ position: 'relative' }}>
-                        <div style={{ borderRadius: '16px', overflow: 'hidden', height: '450px', boxShadow: '0 20px 40px rgba(0,0,0,0.1)' }}>
+                        <div style={{
+                            borderRadius: '18px',
+                            overflow: 'hidden',
+                            aspectRatio: '4 / 3',
+                            boxShadow: 'var(--shadow-lg)',
+                            border: '1px solid var(--border)'
+                        }}>
                             <img
-                                src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&q=80&w=800"
-                                alt="Team Meeting"
+                                src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&q=80&w=900"
+                                alt="Austrix Innovations IT Team"
                                 style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                             />
                         </div>
-                        {/* Floating Stats Card */}
-                        <div style={{
-                            position: 'absolute',
-                            bottom: '-30px',
-                            left: '-30px',
-                            background: 'white',
-                            padding: '24px',
-                            borderRadius: '12px',
-                            boxShadow: '0 10px 30px rgba(0,0,0,0.1)',
-                            border: '1px solid var(--border)',
-                            maxWidth: '200px'
-                        }}>
-                            <div style={{ fontSize: '2.5rem', fontWeight: 700, color: 'var(--primary)', lineHeight: 1 }}>5+</div>
-                            <div style={{ fontSize: '0.9rem', color: 'var(--text-body)', marginTop: '4px' }}>Years of Delivering Excellence</div>
+                        <div className="about-stats-badge">
+                            <div style={{ fontSize: '2.2rem', fontWeight: 800, color: 'var(--primary)', lineHeight: 1 }}>100%</div>
+                            <div style={{ fontSize: '0.86rem', color: 'var(--text-body)', marginTop: '6px', lineHeight: 1.4 }}>
+                                Commitment to On-Time Delivery &amp; Support
+                            </div>
                         </div>
                     </div>
                 </div>
             </section>
 
-            {/* 3. Why Choose Us / Features */}
-            <section style={{ padding: '100px 0', backgroundColor: 'var(--bg-light)' }}>
+            {/* 4. IT Services Highlight */}
+            <section className="section-padding" style={{ backgroundColor: 'var(--bg-light)' }}>
                 <div className="container">
-                    <div style={{ textAlign: 'center', maxWidth: '700px', margin: '0 auto 60px auto' }}>
-                        <h2 style={{ fontSize: '2.5rem', fontWeight: 700, color: 'var(--text-dark)', marginBottom: '16px' }}>Why Leading Companies Choose Us</h2>
-                        <p style={{ fontSize: '1.1rem', color: 'var(--text-body)' }}>We combine technical expertise with business acumen to deliver results that matter.</p>
+                    <div style={{
+                        display: 'flex',
+                        justifyContent: 'space-between',
+                        alignItems: 'flex-end',
+                        marginBottom: '48px',
+                        flexWrap: 'wrap',
+                        gap: '20px'
+                    }}>
+                        <div style={{ maxWidth: '600px' }}>
+                            <span className="section-eyebrow">Our IT Expertise</span>
+                            <h2 className="section-title" style={{ marginBottom: 0 }}>Solutions We Build</h2>
+                        </div>
+                        <Link to="/services" className="btn-primary" style={{ padding: '12px 24px', fontSize: '0.92rem' }}>
+                            View All Services <ArrowRight size={16} />
+                        </Link>
                     </div>
 
-                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '30px' }}>
+                    <div className="grid-3">
                         {[
-                            { icon: <Zap size={32} />, title: "Lightning Fast Delivery", desc: "Agile methodology ensures we deliver MVPs and full-scale products faster without compromising quality." },
-                            { icon: <Shield size={32} />, title: "Enterprise Security", desc: "Security is built-in, not added on. We follow best practices to ensure your data is safe." },
-                            { icon: <Clock size={32} />, title: "24/7 Support", desc: "Our dedicated support team ensures your critical systems are always up and running." }
-                        ].map((feature, index) => (
-                            <div key={index} style={{
-                                background: 'white',
-                                padding: '32px',
-                                borderRadius: '12px',
-                                border: '1px solid var(--border)',
-                                transition: 'transform 0.3s ease'
-                            }}
-                                onMouseEnter={(e) => e.currentTarget.style.transform = 'translateY(-5px)'}
-                                onMouseLeave={(e) => e.currentTarget.style.transform = 'translateY(0)'}
+                            {
+                                title: 'Web Application Development',
+                                desc: 'Fast, responsive websites and full-stack business portals built with modern frameworks.',
+                                image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80&w=700'
+                            },
+                            {
+                                title: 'Mobile App Solutions',
+                                desc: 'Dedicated Android & iOS apps built for customers and on-ground field sales teams.',
+                                image: 'https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&q=80&w=700'
+                            },
+                            {
+                                title: 'Custom CRM & Automation',
+                                desc: 'Tailored CRM portals, lead pipelines, and workflow automation built around your team.',
+                                image: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&q=80&w=700'
+                            }
+                        ].map((item, index) => (
+                            <Link
+                                key={index}
+                                to="/services"
+                                className="service-card card-hover"
+                                style={{
+                                    display: 'block',
+                                    textDecoration: 'none',
+                                    backgroundColor: 'white',
+                                    borderRadius: '16px',
+                                    overflow: 'hidden',
+                                    border: '1px solid var(--border)'
+                                }}
+                            >
+                                <div style={{ height: '210px', overflow: 'hidden' }}>
+                                    <img src={item.image} alt={item.title} className="service-card-image" />
+                                </div>
+                                <div style={{ padding: '24px' }}>
+                                    <h3 style={{ color: 'var(--text-dark)', fontSize: '1.18rem', fontWeight: 700, marginBottom: '8px' }}>
+                                        {item.title}
+                                    </h3>
+                                    <p style={{ color: 'var(--text-body)', fontSize: '0.94rem', lineHeight: 1.6 }}>
+                                        {item.desc}
+                                    </p>
+                                </div>
+                            </Link>
+                        ))}
+                    </div>
+                </div>
+            </section>
+
+            {/* 5. Featured Case Study — Sunsy Solar Field Sales CRM & Mobile App */}
+            <section className="section-padding" style={{
+                background: 'linear-gradient(135deg, #0F172A 0%, #1E293B 100%)',
+                color: 'white'
+            }}>
+                <div className="container grid-2" style={{ gap: '56px', alignItems: 'center' }}>
+                    <div>
+                        <span style={{
+                            display: 'inline-flex',
+                            alignItems: 'center',
+                            gap: '8px',
+                            background: 'rgba(37, 99, 235, 0.25)',
+                            color: '#93C5FD',
+                            border: '1px solid rgba(147, 197, 253, 0.25)',
+                            padding: '6px 14px',
+                            borderRadius: '999px',
+                            fontSize: '0.78rem',
+                            fontWeight: 600,
+                            letterSpacing: '0.5px',
+                            textTransform: 'uppercase',
+                            marginBottom: '20px'
+                        }}>
+                            <Layers size={14} /> Featured IT Case Study
+                        </span>
+
+                        <h2 style={{
+                            fontSize: 'clamp(1.9rem, 3.4vw, 2.55rem)',
+                            fontWeight: 800,
+                            lineHeight: 1.2,
+                            marginBottom: '18px',
+                            letterSpacing: '-0.02em'
+                        }}>
+                            Field Sales Automation CRM &amp; Mobile App for Sunsy Solar
+                        </h2>
+
+                        <p style={{
+                            fontSize: '1.05rem',
+                            color: 'rgba(255, 255, 255, 0.78)',
+                            lineHeight: 1.75,
+                            marginBottom: '26px'
+                        }}>
+                            For <strong style={{ color: 'white' }}>Sunsy Solar</strong> (led by Vinit Waghmare), we engineered both their web platform and a complete Field Sales Automation CRM paired with a dedicated mobile app for the sales team — streamlining daily operations smoothly in the field.
+                        </p>
+
+                        <div style={{
+                            display: 'grid',
+                            gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))',
+                            gap: '12px',
+                            marginBottom: '32px'
+                        }}>
+                            {[
+                                'Web CRM Login Portal',
+                                'Sales Team Mobile App',
+                                'Field Sales Automation',
+                                'On-Time Delivery & 100% Support'
+                            ].map((point) => (
+                                <div key={point} style={{ display: 'flex', alignItems: 'center', gap: '10px', fontSize: '0.95rem', color: 'rgba(255,255,255,0.92)' }}>
+                                    <CheckCircle size={17} color="#60A5FA" style={{ flexShrink: 0 }} />
+                                    {point}
+                                </div>
+                            ))}
+                        </div>
+
+                        <div style={{ display: 'flex', gap: '14px', flexWrap: 'wrap' }}>
+                            <a
+                                href="https://www.sunsysolar.in/login"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="btn-primary"
+                            >
+                                Open CRM Portal <ExternalLink size={16} />
+                            </a>
+                            <a
+                                href="https://www.sunsysolar.com/"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="btn-outline-light"
+                            >
+                                Visit Sunsy Solar <ExternalLink size={16} />
+                            </a>
+                        </div>
+                    </div>
+
+                    {/* Structured Feature Showcase Card */}
+                    <div style={{
+                        background: 'rgba(255, 255, 255, 0.05)',
+                        border: '1px solid rgba(255, 255, 255, 0.12)',
+                        borderRadius: '20px',
+                        padding: '32px',
+                        backdropFilter: 'blur(8px)'
+                    }}>
+                        <div style={{
+                            display: 'flex',
+                            justifyContent: 'space-between',
+                            alignItems: 'center',
+                            marginBottom: '24px',
+                            paddingBottom: '18px',
+                            borderBottom: '1px solid rgba(255, 255, 255, 0.1)'
+                        }}>
+                            <div>
+                                <div style={{ fontSize: '0.78rem', color: '#93C5FD', fontWeight: 600, letterSpacing: '0.6px', textTransform: 'uppercase' }}>
+                                    Live Product Ecosystem
+                                </div>
+                                <div style={{ fontSize: '1.2rem', fontWeight: 700, marginTop: '4px' }}>
+                                    sunsysolar.in/login
+                                </div>
+                            </div>
+                            <span style={{
+                                fontSize: '0.75rem',
+                                fontWeight: 600,
+                                color: '#86EFAC',
+                                background: 'rgba(34, 197, 94, 0.14)',
+                                border: '1px solid rgba(134, 239, 172, 0.25)',
+                                padding: '5px 12px',
+                                borderRadius: '999px'
+                            }}>
+                                Live &amp; Active
+                            </span>
+                        </div>
+
+                        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '16px', marginBottom: '22px' }}>
+                            {[
+                                { icon: <LayoutDashboard size={20} />, label: 'Web CRM Portal', sub: 'Centralized operations' },
+                                { icon: <Smartphone size={20} />, label: 'Mobile Sales App', sub: 'Built for field team' },
+                                { icon: <MapPin size={20} />, label: 'Field Automation', sub: 'Smooth ground workflow' },
+                                { icon: <Users size={20} />, label: 'Team Sync', sub: 'Reliable daily tracking' }
+                            ].map((mod) => (
+                                <div key={mod.label} style={{
+                                    background: 'rgba(15, 23, 42, 0.65)',
+                                    border: '1px solid rgba(255, 255, 255, 0.08)',
+                                    borderRadius: '12px',
+                                    padding: '18px'
+                                }}>
+                                    <div style={{ color: '#60A5FA', marginBottom: '10px' }}>{mod.icon}</div>
+                                    <div style={{ fontSize: '0.94rem', fontWeight: 600, color: 'white' }}>{mod.label}</div>
+                                    <div style={{ fontSize: '0.8rem', color: 'rgba(255,255,255,0.6)', marginTop: '2px' }}>{mod.sub}</div>
+                                </div>
+                            ))}
+                        </div>
+
+                        <div style={{
+                            background: 'rgba(37, 99, 235, 0.15)',
+                            border: '1px solid rgba(96, 165, 250, 0.25)',
+                            borderRadius: '12px',
+                            padding: '16px 18px',
+                            fontSize: '0.9rem',
+                            color: 'rgba(255,255,255,0.9)',
+                            lineHeight: 1.55
+                        }}>
+                            &ldquo;On-time work, 100% support, and our sales team is very happy with the CRM &amp; mobile app.&rdquo;
+                            <div style={{ marginTop: '8px', fontSize: '0.8rem', color: '#93C5FD', fontWeight: 600 }}>
+                                — Vinit Waghmare, Owner, Sunsy Solar
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            {/* 6. Our Clients */}
+            <section id="clients" className="section-padding" style={{ backgroundColor: 'var(--bg-white)' }}>
+                <div className="container">
+                    <div style={{ textAlign: 'center', maxWidth: '680px', margin: '0 auto 56px auto' }}>
+                        <span className="section-eyebrow">Our Clients</span>
+                        <h2 className="section-title">Businesses Powered by Austrix Innovations</h2>
+                        <p className="section-subtitle">
+                            We partner directly with business owners and teams to deliver reliable websites, custom CRMs, and mobile applications.
+                        </p>
+                    </div>
+
+                    <div className="grid-3">
+                        {clients.map((client) => (
+                            <div
+                                key={client.name}
+                                className="card-hover"
+                                style={{
+                                    backgroundColor: 'white',
+                                    borderRadius: '16px',
+                                    border: client.featured ? '1.5px solid var(--primary-border)' : '1px solid var(--border)',
+                                    borderTop: '4px solid var(--primary)',
+                                    padding: '32px',
+                                    display: 'flex',
+                                    flexDirection: 'column',
+                                    boxShadow: 'var(--shadow-sm)'
+                                }}
                             >
                                 <div style={{
-                                    width: '60px', height: '60px', borderRadius: '10px',
-                                    background: 'var(--bg-light)', color: 'var(--primary)',
-                                    display: 'flex', alignItems: 'center', justifyContent: 'center',
-                                    marginBottom: '24px'
+                                    display: 'flex',
+                                    justifyContent: 'space-between',
+                                    alignItems: 'flex-start',
+                                    gap: '12px',
+                                    marginBottom: '16px'
+                                }}>
+                                    <div style={{
+                                        width: '44px',
+                                        height: '44px',
+                                        borderRadius: '10px',
+                                        background: 'var(--primary-soft)',
+                                        color: 'var(--primary)',
+                                        display: 'flex',
+                                        alignItems: 'center',
+                                        justifyContent: 'center',
+                                        flexShrink: 0
+                                    }}>
+                                        <Globe size={22} />
+                                    </div>
+                                    <span style={{
+                                        fontSize: '0.72rem',
+                                        fontWeight: 600,
+                                        color: 'var(--primary)',
+                                        background: 'var(--primary-soft)',
+                                        padding: '4px 10px',
+                                        borderRadius: '999px',
+                                        textTransform: 'uppercase',
+                                        letterSpacing: '0.4px'
+                                    }}>
+                                        {client.category}
+                                    </span>
+                                </div>
+
+                                <h3 style={{ fontSize: '1.3rem', fontWeight: 700, color: 'var(--text-dark)', marginBottom: '4px' }}>
+                                    {client.name}
+                                </h3>
+                                <div style={{ fontSize: '0.86rem', color: 'var(--text-light)', marginBottom: '14px' }}>
+                                    Owner: <strong style={{ color: 'var(--text-dark)', fontWeight: 600 }}>{client.owner}</strong>
+                                </div>
+
+                                <p style={{ fontSize: '0.94rem', color: 'var(--text-body)', lineHeight: 1.65, marginBottom: '18px', flex: 1 }}>
+                                    {client.description}
+                                </p>
+
+                                <div style={{
+                                    fontSize: '0.82rem',
+                                    fontWeight: 600,
+                                    color: 'var(--text-dark)',
+                                    background: 'var(--bg-light)',
+                                    border: '1px solid var(--border)',
+                                    borderRadius: '8px',
+                                    padding: '10px 12px',
+                                    marginBottom: '20px'
+                                }}>
+                                    Delivered: {client.workDone}
+                                </div>
+
+                                <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', alignItems: 'center' }}>
+                                    <a
+                                        href={client.url}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        style={{
+                                            display: 'inline-flex',
+                                            alignItems: 'center',
+                                            gap: '6px',
+                                            color: 'var(--primary)',
+                                            fontWeight: 600,
+                                            fontSize: '0.9rem',
+                                            textDecoration: 'none'
+                                        }}
+                                    >
+                                        {client.displayUrl} <ExternalLink size={14} />
+                                    </a>
+                                    {client.extraLink && (
+                                        <a
+                                            href={client.extraLink.url}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            style={{
+                                                display: 'inline-flex',
+                                                alignItems: 'center',
+                                                gap: '5px',
+                                                color: 'white',
+                                                background: 'var(--primary)',
+                                                fontWeight: 600,
+                                                fontSize: '0.8rem',
+                                                padding: '6px 12px',
+                                                borderRadius: '6px',
+                                                textDecoration: 'none',
+                                                marginLeft: 'auto'
+                                            }}
+                                        >
+                                            {client.extraLink.label} <ExternalLink size={12} />
+                                        </a>
+                                    )}
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            </section>
+
+            {/* 7. Client Reviews / Testimonials */}
+            <section id="reviews" className="section-padding" style={{ backgroundColor: 'var(--bg-light)' }}>
+                <div className="container">
+                    <div style={{ textAlign: 'center', maxWidth: '680px', margin: '0 auto 56px auto' }}>
+                        <span className="section-eyebrow">Client Reviews</span>
+                        <h2 className="section-title">What Our Clients Say</h2>
+                        <p className="section-subtitle">
+                            Real feedback from business owners who trust Austrix Innovations for delivery quality and ongoing support.
+                        </p>
+                    </div>
+
+                    <div className="grid-3">
+                        {testimonials.map((item) => (
+                            <div
+                                key={item.author}
+                                className="card-hover"
+                                style={{
+                                    padding: '32px',
+                                    background: 'white',
+                                    borderRadius: '16px',
+                                    border: '1px solid var(--border)',
+                                    display: 'flex',
+                                    flexDirection: 'column',
+                                    boxShadow: 'var(--shadow-sm)'
+                                }}
+                            >
+                                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
+                                    <div style={{ display: 'flex', gap: '3px' }} aria-label="5 out of 5 stars">
+                                        {[...Array(5)].map((_, i) => (
+                                            <Star key={i} size={16} fill="#F59E0B" color="#F59E0B" />
+                                        ))}
+                                    </div>
+                                    <span style={{
+                                        fontSize: '0.72rem',
+                                        fontWeight: 600,
+                                        color: 'var(--primary)',
+                                        background: 'var(--primary-soft)',
+                                        padding: '4px 10px',
+                                        borderRadius: '999px'
+                                    }}>
+                                        {item.highlight}
+                                    </span>
+                                </div>
+
+                                <div style={{ position: 'relative', flex: 1, marginBottom: '24px' }}>
+                                    <Quote size={20} color="rgba(37, 99, 235, 0.22)" style={{ marginBottom: '8px' }} />
+                                    <p style={{ fontSize: '0.97rem', color: 'var(--text-body)', lineHeight: 1.7 }}>
+                                        &ldquo;{item.quote}&rdquo;
+                                    </p>
+                                </div>
+
+                                <div style={{ paddingTop: '18px', borderTop: '1px solid var(--border)' }}>
+                                    <strong style={{ display: 'block', color: 'var(--text-dark)', fontSize: '1.05rem', fontWeight: 700 }}>
+                                        {item.author}
+                                    </strong>
+                                    <span style={{ display: 'block', fontSize: '0.88rem', color: 'var(--text-light)', marginBottom: '6px' }}>
+                                        {item.role}
+                                    </span>
+                                    <a
+                                        href={item.website}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        style={{
+                                            display: 'inline-flex',
+                                            alignItems: 'center',
+                                            gap: '5px',
+                                            fontSize: '0.82rem',
+                                            fontWeight: 600,
+                                            color: 'var(--primary)',
+                                            textDecoration: 'none'
+                                        }}
+                                    >
+                                        {item.displayUrl} <ExternalLink size={12} />
+                                    </a>
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            </section>
+
+            {/* 8. Group Structure — Parent Company & 2 Divisions (IT + BFSI) */}
+            <section id="divisions" className="section-padding" style={{ backgroundColor: 'var(--bg-white)' }}>
+                <div className="container">
+                    <div style={{ textAlign: 'center', maxWidth: '720px', margin: '0 auto 56px auto' }}>
+                        <span className="section-eyebrow">Our Group Structure</span>
+                        <h2 className="section-title">One Parent Company, Two Specialized Divisions</h2>
+                        <p className="section-subtitle">
+                            Austrix Innovations operates across two focused verticals — delivering enterprise IT solutions right here and driving BFSI careers through our own partner venture, Austrix BFSI Academy.
+                        </p>
+                    </div>
+
+                    <div className="grid-2" style={{ gap: '32px' }}>
+                        {divisions.map((division) => (
+                            <div
+                                key={division.id}
+                                className="card-hover"
+                                style={{
+                                    backgroundColor: division.isCurrent ? 'var(--bg-light)' : 'white',
+                                    borderRadius: '20px',
+                                    border: division.isCurrent ? '1px solid var(--border)' : '1.5px solid var(--primary-border)',
+                                    borderTop: '4px solid var(--primary)',
+                                    padding: '38px',
+                                    display: 'flex',
+                                    flexDirection: 'column',
+                                    boxShadow: 'var(--shadow-sm)'
+                                }}
+                            >
+                                <div style={{
+                                    display: 'flex',
+                                    justifyContent: 'space-between',
+                                    alignItems: 'center',
+                                    flexWrap: 'wrap',
+                                    gap: '12px',
+                                    marginBottom: '20px'
+                                }}>
+                                    <div style={{
+                                        width: '50px',
+                                        height: '50px',
+                                        borderRadius: '12px',
+                                        background: 'var(--primary-soft)',
+                                        color: 'var(--primary)',
+                                        display: 'flex',
+                                        alignItems: 'center',
+                                        justifyContent: 'center'
+                                    }}>
+                                        {division.id === 'it' ? <Code2 size={24} /> : <GraduationCap size={26} />}
+                                    </div>
+                                    <span style={{
+                                        fontSize: '0.75rem',
+                                        fontWeight: 700,
+                                        color: 'var(--primary)',
+                                        background: 'var(--primary-soft)',
+                                        border: '1px solid var(--primary-border)',
+                                        padding: '5px 12px',
+                                        borderRadius: '999px',
+                                        textTransform: 'uppercase',
+                                        letterSpacing: '0.5px'
+                                    }}>
+                                        {division.badge}
+                                    </span>
+                                </div>
+
+                                <h3 style={{ fontSize: '1.55rem', fontWeight: 800, color: 'var(--text-dark)', marginBottom: '4px' }}>
+                                    {division.name}
+                                </h3>
+                                <div style={{ fontSize: '0.92rem', color: 'var(--primary)', fontWeight: 600, marginBottom: '14px' }}>
+                                    {division.tagline}
+                                </div>
+                                <p style={{ fontSize: '0.96rem', color: 'var(--text-body)', lineHeight: 1.7, marginBottom: '24px' }}>
+                                    {division.description}
+                                </p>
+
+                                {division.highlights && (
+                                    <ul style={{ listStyle: 'none', padding: 0, marginBottom: '28px', display: 'flex', flexDirection: 'column', gap: '10px', flex: 1 }}>
+                                        {division.highlights.map((item) => (
+                                            <li key={item} style={{ display: 'flex', alignItems: 'center', gap: '10px', color: 'var(--text-dark)', fontSize: '0.94rem', fontWeight: 500 }}>
+                                                <CheckCircle size={17} color="var(--primary)" style={{ flexShrink: 0 }} />
+                                                {item}
+                                            </li>
+                                        ))}
+                                    </ul>
+                                )}
+
+                                {division.partners && (
+                                    <div style={{
+                                        background: 'var(--bg-light)',
+                                        border: '1px solid var(--border)',
+                                        borderRadius: '14px',
+                                        padding: '20px',
+                                        marginBottom: '28px',
+                                        flex: 1
+                                    }}>
+                                        <div style={{
+                                            display: 'flex',
+                                            alignItems: 'center',
+                                            gap: '8px',
+                                            fontSize: '0.78rem',
+                                            fontWeight: 700,
+                                            textTransform: 'uppercase',
+                                            letterSpacing: '0.8px',
+                                            color: 'var(--text-light)',
+                                            marginBottom: '12px'
+                                        }}>
+                                            <Building2 size={14} color="var(--primary)" />
+                                            Institutional &amp; Channel Partners
+                                        </div>
+                                        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', marginBottom: '12px' }}>
+                                            {bfsiPartners.map((partner) => (
+                                                <span key={partner} className="partner-chip">
+                                                    {partner}
+                                                </span>
+                                            ))}
+                                        </div>
+                                        <p style={{ fontSize: '0.84rem', color: 'var(--text-body)', lineHeight: 1.55 }}>
+                                            {division.partnerNote}
+                                        </p>
+                                    </div>
+                                )}
+
+                                <div>
+                                    {division.isCurrent ? (
+                                        <Link to="/services" className="btn-secondary">
+                                            Explore IT Services <ArrowRight size={16} />
+                                        </Link>
+                                    ) : (
+                                        <a
+                                            href={division.url}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            className="btn-primary"
+                                        >
+                                            Visit {division.displayUrl} <ExternalLink size={16} />
+                                        </a>
+                                    )}
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            </section>
+
+            {/* 9. Why Leading Companies Choose Us */}
+            <section className="section-padding" style={{ backgroundColor: 'var(--bg-light)' }}>
+                <div className="container">
+                    <div style={{ textAlign: 'center', maxWidth: '680px', margin: '0 auto 56px auto' }}>
+                        <span className="section-eyebrow">Why Austrix</span>
+                        <h2 className="section-title">Why Businesses Choose Us</h2>
+                        <p className="section-subtitle">
+                            We combine engineering discipline with real business understanding to deliver software that lasts.
+                        </p>
+                    </div>
+
+                    <div className="grid-3">
+                        {[
+                            {
+                                icon: <Zap size={28} />,
+                                title: 'On-Time Delivery',
+                                desc: 'Structured sprints and clear communication keep every milestone and product launch right on schedule.'
+                            },
+                            {
+                                icon: <Shield size={28} />,
+                                title: 'Reliable Engineering',
+                                desc: 'Clean, maintainable architecture with security best practices built into every web and mobile product.'
+                            },
+                            {
+                                icon: <Clock size={28} />,
+                                title: '100% Dedicated Support',
+                                desc: 'We stay with you after launch — ensuring your CRM, website, and apps run smoothly every day.'
+                            }
+                        ].map((feature, index) => (
+                            <div
+                                key={index}
+                                className="card-hover"
+                                style={{
+                                    background: 'white',
+                                    padding: '32px',
+                                    borderRadius: '16px',
+                                    border: '1px solid var(--border)',
+                                    boxShadow: 'var(--shadow-sm)'
+                                }}
+                            >
+                                <div style={{
+                                    width: '56px',
+                                    height: '56px',
+                                    borderRadius: '12px',
+                                    background: 'var(--primary-soft)',
+                                    color: 'var(--primary)',
+                                    display: 'flex',
+                                    alignItems: 'center',
+                                    justifyContent: 'center',
+                                    marginBottom: '22px'
                                 }}>
                                     {feature.icon}
                                 </div>
-                                <h3 style={{ fontSize: '1.25rem', fontWeight: 600, color: 'var(--text-dark)', marginBottom: '12px' }}>{feature.title}</h3>
-                                <p style={{ color: 'var(--text-body)', lineHeight: 1.6 }}>{feature.desc}</p>
+                                <h3 style={{ fontSize: '1.22rem', fontWeight: 700, color: 'var(--text-dark)', marginBottom: '10px' }}>
+                                    {feature.title}
+                                </h3>
+                                <p style={{ color: 'var(--text-body)', lineHeight: 1.65, fontSize: '0.95rem' }}>
+                                    {feature.desc}
+                                </p>
                             </div>
                         ))}
                     </div>
                 </div>
             </section>
 
-            {/* 4. Services Highlight */}
-            <section style={{ padding: '100px 0', backgroundColor: 'var(--bg-white)' }}>
+            {/* 10. Our Proven Process */}
+            <section className="section-padding" style={{ backgroundColor: 'var(--bg-white)' }}>
                 <div className="container">
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'end', marginBottom: '60px', flexWrap: 'wrap', gap: '20px' }}>
-                        <div style={{ maxWidth: '600px' }}>
-                            <span style={{ color: 'var(--primary)', fontWeight: 600, letterSpacing: '1px', textTransform: 'uppercase', fontSize: '0.9rem', paddingBottom: '10px', display: 'block' }}>Our Expertise</span>
-                            <h2 style={{ fontSize: '2.5rem', fontWeight: 700, color: 'var(--text-dark)' }}>Solutions We Provide</h2>
-                        </div>
-                        <Link to="/services" className="btn-primary" style={{ padding: '12px 24px', fontSize: '0.95rem' }}>View All Services</Link>
+                    <div style={{ textAlign: 'center', maxWidth: '680px', margin: '0 auto 56px auto' }}>
+                        <span className="section-eyebrow">Workflow</span>
+                        <h2 className="section-title">How We Deliver Excellence</h2>
+                        <p className="section-subtitle">
+                            From discovery to deployment, we follow a transparent process designed for smooth launches.
+                        </p>
                     </div>
 
-                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '30px' }}>
+                    <div className="grid-4">
                         {[
-                            { title: "Web Application Development", image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80&w=600" },
-                            { title: "Mobile App Solutions", image: "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&q=80&w=600" },
-                            { title: "Cloud Infrastructure", image: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&q=80&w=600" }
-                        ].map((item, index) => (
-                            <div key={index} style={{ borderRadius: '16px', overflow: 'hidden', border: '1px solid var(--border)', position: 'relative', height: '300px', group: 'hover' }}>
-                                <img src={item.image} alt={item.title} style={{ width: '100%', height: '100%', objectFit: 'cover', transition: 'transform 0.5s ease' }} />
-                                <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, padding: '24px', background: 'linear-gradient(to top, rgba(0,0,0,0.8), transparent)' }}>
-                                    <h3 style={{ color: 'white', fontSize: '1.25rem', fontWeight: 600 }}>{item.title}</h3>
-                                </div>
-                            </div>
-                        ))}
-                    </div>
-                </div>
-            </section>
-
-            {/* 5. Client Stories */}
-            <section style={{ padding: '100px 0', backgroundColor: 'var(--bg-light)' }}>
-                <div className="container">
-                    <div style={{ textAlign: 'center', maxWidth: '800px', margin: '0 auto 60px auto' }}>
-                        <h2 style={{ fontSize: '2.5rem', fontWeight: 700, color: 'var(--text-dark)' }}>Client Stories</h2>
-                    </div>
-
-                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '30px' }}>
-                        {[
-                            { quote: "Austrix transformed our legacy system into a modern, scalable platform. Their attention to detail is unmatched.", author: "Sarah Johnson", role: "CTO, FinTech Co." },
-                            { quote: "The team delivered our mobile app ahead of schedule and it's been featured in the App Store. Highly recommended!", author: "Michael Chen", role: "Founder, HealthApp" },
-                            { quote: "Professional, skilled, and easy to work with. They truly understood our business needs.", author: "David Smith", role: "Director, RetailGiant" }
-                        ].map((item, index) => (
-                            <div key={index} style={{ padding: '32px', background: 'white', borderRadius: '16px', border: '1px solid var(--border)' }}>
-                                <p style={{ fontSize: '1.1rem', color: 'var(--text-body)', fontStyle: 'italic', marginBottom: '24px', lineHeight: 1.6 }}>"{item.quote}"</p>
-                                <div>
-                                    <strong style={{ display: 'block', color: 'var(--text-dark)', fontSize: '1.1rem' }}>{item.author}</strong>
-                                    <span style={{ fontSize: '0.9rem', color: 'var(--text-light)' }}>{item.role}</span>
-                                </div>
-                            </div>
-                        ))}
-                    </div>
-                </div>
-            </section>
-
-            {/* 6. Our Proven Process */}
-            <section style={{ padding: '100px 0', backgroundColor: 'var(--bg-white)' }}>
-                <div className="container">
-                    <div style={{ textAlign: 'center', maxWidth: '800px', margin: '0 auto 30px auto' }}>
-                        <span style={{ color: 'var(--primary)', fontWeight: 600, letterSpacing: '1px', textTransform: 'uppercase', fontSize: '0.9rem', display: 'block', marginBottom: '16px' }}>
-                            Workflow
-                        </span>
-                        <h2 style={{ fontSize: '2.5rem', fontWeight: 700, color: 'var(--text-dark)', marginBottom: '16px' }}>How We Deliver Excellence</h2>
-                        <p style={{ fontSize: '1.1rem', color: 'var(--text-body)' }}>From concept to launch, we follow a rigorous methodology to ensure success.</p>
-                    </div>
-
-                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: '30px', position: 'relative' }}>
-                        {[
-                            { step: '01', title: 'Discovery', desc: 'Understanding your vision, goals, and target audience.' },
-                            { step: '02', title: 'Design', desc: 'Crafting intuitive and engaging user experiences.' },
-                            { step: '03', title: 'Development', desc: 'Building robust, scalable solutions using modern tech.' },
-                            { step: '04', title: 'Launch', desc: 'Testing, deploying, and ensuring a smooth go-live.' }
-                        ].map((item, index) => (
-                            <div key={index} style={{ textAlign: 'center', padding: '0px' }}>
+                            { step: '01', title: 'Discovery', desc: 'Understanding your workflow, goals, and requirements.' },
+                            { step: '02', title: 'Design', desc: 'Crafting clean, practical, and easy-to-use interfaces.' },
+                            { step: '03', title: 'Development', desc: 'Building scalable web, mobile, and CRM solutions.' },
+                            { step: '04', title: 'Launch & Support', desc: 'Smooth go-live backed by reliable ongoing support.' }
+                        ].map((item) => (
+                            <div key={item.step} style={{ textAlign: 'center', padding: '16px 12px' }}>
                                 <div style={{
-                                    fontSize: '5rem', fontWeight: 800, color: 'rgba(37, 99, 235, 0.15)',
-                                    lineHeight: 1, marginBottom: '30px', position: 'relative', zIndex: 0,
-                                    fontFamily: 'sans-serif'
+                                    fontSize: '3.6rem',
+                                    fontWeight: 800,
+                                    color: 'rgba(37, 99, 235, 0.14)',
+                                    lineHeight: 1,
+                                    marginBottom: '12px'
                                 }}>
                                     {item.step}
                                 </div>
-                                <h3 style={{ fontSize: '1.5rem', fontWeight: 600, color: 'var(--text-dark)', marginBottom: '12px', position: 'relative', zIndex: 1, marginTop: '-40px' }}>{item.title}</h3>
-                                <p style={{ color: 'var(--text-body)', lineHeight: 1.6 }}>{item.desc}</p>
+                                <h3 style={{ fontSize: '1.25rem', fontWeight: 700, color: 'var(--text-dark)', marginBottom: '8px' }}>
+                                    {item.title}
+                                </h3>
+                                <p style={{ color: 'var(--text-body)', lineHeight: 1.6, fontSize: '0.94rem' }}>
+                                    {item.desc}
+                                </p>
                             </div>
                         ))}
                     </div>
                 </div>
             </section>
 
-            {/* 7. CTA Section */}
-            <section style={{ padding: '100px 0', backgroundColor: 'var(--text-dark)', color: 'white', textAlign: 'center' }}>
-                <div className="container">
-                    <h2 style={{ fontSize: '2.5rem', fontWeight: 700, marginBottom: '24px' }}>Ready to Transform Your Business?</h2>
-                    <p style={{ fontSize: '1.2rem', color: 'rgba(255,255,255,0.8)', marginBottom: '40px', maxWidth: '600px', margin: '0 auto 40px auto' }}>
-                        Let's discuss how we can help you achieve your goals with our cutting-edge software solutions.
+            {/* 11. CTA Section */}
+            <section className="section-padding" style={{
+                background: 'linear-gradient(135deg, #0F172A 0%, #1E293B 100%)',
+                color: 'white',
+                textAlign: 'center'
+            }}>
+                <div className="container" style={{ maxWidth: '720px' }}>
+                    <h2 style={{ fontSize: 'clamp(1.9rem, 3.6vw, 2.7rem)', fontWeight: 800, marginBottom: '18px', letterSpacing: '-0.02em' }}>
+                        Ready to Build Your Next Digital Product?
+                    </h2>
+                    <p style={{ fontSize: '1.1rem', color: 'rgba(255,255,255,0.78)', marginBottom: '36px', lineHeight: 1.7 }}>
+                        Whether you need a business website, custom CRM, or field sales mobile app — let&apos;s turn your idea into a dependable solution.
                     </p>
-                    <div style={{ display: 'flex', justifyContent: 'center', gap: '20px' }}>
-                        <Link to="/contact" className="btn-primary" style={{ backgroundColor: 'white', color: 'var(--text-dark)', border: 'none' }}>Get a Quote</Link>
-                        <Link to="/about" style={{ padding: '14px 32px', border: '1px solid rgba(255,255,255,0.3)', borderRadius: '6px', color: 'white', textDecoration: 'none', fontWeight: 600 }}>Learn More</Link>
+                    <div style={{ display: 'flex', justifyContent: 'center', gap: '16px', flexWrap: 'wrap' }}>
+                        <Link to="/contact" className="btn-white">
+                            Get a Free Quote <ArrowRight size={17} />
+                        </Link>
+                        <Link to="/services" className="btn-outline-light">
+                            Explore Services
+                        </Link>
                     </div>
                 </div>
             </section>

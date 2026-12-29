@@ -20,9 +20,11 @@ const Navbar = () => {
       top: 0,
       width: '100%',
       zIndex: 1000,
-      backgroundColor: 'var(--bg-white)',
+      backgroundColor: 'rgba(255, 255, 255, 0.96)',
+      backdropFilter: 'blur(10px)',
+      WebkitBackdropFilter: 'blur(10px)',
       borderBottom: '1px solid var(--border)',
-      boxShadow: '0 1px 2px rgba(0,0,0,0.05)'
+      boxShadow: 'var(--shadow-sm)'
     }}>
       <div className="container" style={{
         height: '80px',
@@ -31,7 +33,7 @@ const Navbar = () => {
         justifyContent: 'space-between'
       }}>
         {/* Logo */}
-        <Link to="/" className="logo-container" style={{ textDecoration: 'none' }}>
+        <Link to="/" className="logo-container" style={{ textDecoration: 'none' }} onClick={() => setIsOpen(false)}>
           <img
             src={logo}
             alt="Austrix Innovations"
@@ -48,7 +50,7 @@ const Navbar = () => {
         </Link>
 
         {/* Desktop Menu */}
-        <div style={{ display: 'none', gap: '32px', alignItems: 'center' }}>
+        <div className="nav-desktop">
           {navLinks.map((link) => (
             <NavLink
               key={link.name}
@@ -56,7 +58,7 @@ const Navbar = () => {
               style={({ isActive }) => ({
                 color: isActive ? 'var(--primary)' : 'var(--text-body)',
                 textDecoration: 'none',
-                fontWeight: 500,
+                fontWeight: isActive ? 600 : 500,
                 fontSize: '15px',
                 transition: 'color 0.2s ease'
               })}
@@ -64,18 +66,25 @@ const Navbar = () => {
               {link.name}
             </NavLink>
           ))}
-          <Link to="/contact" className="btn-primary">Get Started</Link>
+          <Link to="/contact" className="btn-primary" style={{ padding: '10px 22px', fontSize: '14px' }}>
+            Get Started
+          </Link>
         </div>
 
         {/* Mobile Toggle */}
-        <div style={{ display: 'block' }}>
+        <div className="nav-mobile-toggle">
           <button
             onClick={() => setIsOpen(!isOpen)}
+            aria-label={isOpen ? 'Close menu' : 'Open menu'}
             style={{
               background: 'none',
               border: 'none',
               color: 'var(--text-dark)',
-              cursor: 'pointer'
+              cursor: 'pointer',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              padding: '6px'
             }}
           >
             {isOpen ? <X size={24} /> : <Menu size={24} />}
@@ -91,13 +100,13 @@ const Navbar = () => {
             padding: '24px',
             display: 'flex',
             flexDirection: 'column',
-            gap: '24px',
+            gap: '18px',
             borderTop: '1px solid var(--border)',
             borderBottom: '1px solid var(--border)',
             position: 'absolute',
             width: '100%',
             left: 0,
-            boxShadow: '0 10px 30px rgba(0,0,0,0.05)'
+            boxShadow: 'var(--shadow-md)'
           }}
         >
           {navLinks.map((link) => (
@@ -108,24 +117,23 @@ const Navbar = () => {
               style={{
                 color: 'var(--text-dark)',
                 textDecoration: 'none',
-                fontSize: '1.1rem',
+                fontSize: '1.05rem',
                 fontWeight: 600
               }}
             >
               {link.name}
             </Link>
           ))}
-          <Link to="/contact" className="btn-primary" style={{ textAlign: 'center' }} onClick={() => setIsOpen(false)}>Get Started</Link>
+          <Link
+            to="/contact"
+            className="btn-primary"
+            style={{ width: '100%' }}
+            onClick={() => setIsOpen(false)}
+          >
+            Get Started
+          </Link>
         </div>
       )}
-
-      {/* Media query */}
-      <style>{`
-        @media (min-width: 900px) {
-          nav div:nth-child(2) { display: flex !important; }
-          nav div:nth-child(3) { display: none !important; }
-        }
-      `}</style>
     </nav>
   );
 };

@@ -1,55 +1,95 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
+import { ExternalLink } from 'lucide-react';
 import logo from '../assets/images/ausat.jpeg';
 
 const Footer = () => {
+    const linkStyle = {
+        color: 'var(--text-body)',
+        textDecoration: 'none',
+        fontSize: '0.92rem',
+        display: 'inline-flex',
+        alignItems: 'center',
+        gap: '6px',
+        transition: 'color 0.2s ease'
+    };
+
     return (
-        <footer style={{ padding: '60px 0 20px', borderTop: '1px solid rgba(0,0,0,0.05)', backgroundColor: 'var(--bg-white)' }}>
+        <footer style={{ padding: '72px 0 28px', borderTop: '1px solid var(--border)', backgroundColor: 'var(--bg-white)' }}>
             <div className="container">
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '40px', marginBottom: '40px' }}>
+                <div className="footer-grid">
                     <div>
-                        <motion.div
-                            className="logo-container"
-                            style={{ marginBottom: '20px' }}
-                            whileHover={{ scale: 1.05 }}
-                        >
-                            <img src={logo} alt="Austrix Innovations" className="logo-image" style={{ height: '50px' }} />
+                        <div className="logo-container" style={{ marginBottom: '18px' }}>
+                            <img src={logo} alt="Austrix Innovations" className="logo-image" style={{ height: '48px' }} />
                             <div className="logo-text-block">
                                 <div className="logo-company-name" style={{ color: 'var(--text-dark)' }}>
                                     Austrix Innovations
                                 </div>
-                                <div className="logo-tagline" style={{ color: 'var(--text-body)' }}>
+                                <div className="logo-tagline" style={{ color: 'var(--text-light)' }}>
                                     Brilliance in Every Build
                                 </div>
                             </div>
-                        </motion.div>
-                        <p style={{ color: 'var(--text-body)', fontSize: '0.9rem' }}>
-                            Providing cutting-edge digital solutions to empower businesses worldwide.
+                        </div>
+                        <p style={{ color: 'var(--text-body)', fontSize: '0.92rem', maxWidth: '300px', lineHeight: 1.65 }}>
+                            Parent technology group powering custom IT solutions, CRM automation, mobile apps, and specialized BFSI training through Austrix BFSI Academy.
                         </p>
                     </div>
 
                     <div>
-                        <h4 style={{ fontWeight: 700, marginBottom: '20px', color: 'var(--text-dark)' }}>Quick Links</h4>
-                        <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-                            <Link to="/" style={{ color: 'var(--text-body)', textDecoration: 'none', fontSize: '0.9rem' }}>Home</Link>
-                            <Link to="/about" style={{ color: 'var(--text-body)', textDecoration: 'none', fontSize: '0.9rem' }}>About Us</Link>
-                            <Link to="/services" style={{ color: 'var(--text-body)', textDecoration: 'none', fontSize: '0.9rem' }}>Services</Link>
-                            <Link to="/contact" style={{ color: 'var(--text-body)', textDecoration: 'none', fontSize: '0.9rem' }}>Contact</Link>
+                        <h4 style={{ fontWeight: 700, fontSize: '0.95rem', marginBottom: '18px', color: 'var(--text-dark)' }}>Quick Links</h4>
+                        <div style={{ display: 'flex', flexDirection: 'column', gap: '11px' }}>
+                            <Link to="/" style={linkStyle}>Home</Link>
+                            <Link to="/about" style={linkStyle}>About Us</Link>
+                            <Link to="/services" style={linkStyle}>IT Services</Link>
+                            <Link to="/tech-stack" style={linkStyle}>Tech Stack</Link>
+                            <Link to="/careers" style={linkStyle}>Careers</Link>
+                            <Link to="/contact" style={linkStyle}>Contact</Link>
                         </div>
                     </div>
 
                     <div>
-                        <h4 style={{ fontWeight: 700, marginBottom: '20px', color: 'var(--text-dark)' }}>Legal</h4>
-                        <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-                            <Link to="/privacy-policy" style={{ color: 'var(--text-body)', textDecoration: 'none', fontSize: '0.9rem' }}>Privacy Policy</Link>
-                            <Link to="/terms-of-service" style={{ color: 'var(--text-body)', textDecoration: 'none', fontSize: '0.9rem' }}>Terms of Service</Link>
+                        <h4 style={{ fontWeight: 700, fontSize: '0.95rem', marginBottom: '18px', color: 'var(--text-dark)' }}>Division &amp; Clients</h4>
+                        <div style={{ display: 'flex', flexDirection: 'column', gap: '11px' }}>
+                            <a href="https://austrixbfsiacademy.in/" target="_blank" rel="noopener noreferrer" style={linkStyle}>
+                                Austrix BFSI Academy <ExternalLink size={13} />
+                            </a>
+                            <a href="https://www.sunsysolar.com/" target="_blank" rel="noopener noreferrer" style={linkStyle}>
+                                Sunsy Solar <ExternalLink size={13} />
+                            </a>
+                            <a href="https://www.sunsysolar.in/login" target="_blank" rel="noopener noreferrer" style={linkStyle}>
+                                Sunsy Solar CRM <ExternalLink size={13} />
+                            </a>
+                            <a href="https://karnadigititservices.in" target="_blank" rel="noopener noreferrer" style={linkStyle}>
+                                Karna Digit IT Services <ExternalLink size={13} />
+                            </a>
+                            <a href="https://digital14u.com/" target="_blank" rel="noopener noreferrer" style={linkStyle}>
+                                Digital 14U <ExternalLink size={13} />
+                            </a>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h4 style={{ fontWeight: 700, fontSize: '0.95rem', marginBottom: '18px', color: 'var(--text-dark)' }}>Legal</h4>
+                        <div style={{ display: 'flex', flexDirection: 'column', gap: '11px' }}>
+                            <Link to="/privacy-policy" style={linkStyle}>Privacy Policy</Link>
+                            <Link to="/terms-of-service" style={linkStyle}>Terms of Service</Link>
                         </div>
                     </div>
                 </div>
 
-                <div style={{ textAlign: 'center', paddingTop: '40px', borderTop: '1px solid rgba(0,0,0,0.05)', color: 'var(--text-body)', fontSize: '0.85rem' }}>
-                    &copy; {new Date().getFullYear()} Austrix Innovations. All Rights Reserved.
+                <div style={{
+                    display: 'flex',
+                    justifyContent: 'space-between',
+                    alignItems: 'center',
+                    flexWrap: 'wrap',
+                    gap: '12px',
+                    paddingTop: '28px',
+                    borderTop: '1px solid var(--border)',
+                    color: 'var(--text-light)',
+                    fontSize: '0.85rem'
+                }}>
+                    <span>&copy; {new Date().getFullYear()} Austrix Innovations. All Rights Reserved.</span>
+                    <span>IT Solutions &amp; BFSI Ventures</span>
                 </div>
             </div>
         </footer>

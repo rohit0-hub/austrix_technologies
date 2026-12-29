@@ -1,0 +1,102 @@
+export const clients = [
+  {
+    name: 'Sunsy Solar',
+    url: 'https://www.sunsysolar.com/',
+    displayUrl: 'sunsysolar.com',
+    category: 'Solar Energy Solutions',
+    owner: 'Vinit Waghmare',
+    workDone: 'Website, Field Sales Automation CRM & Mobile App',
+    description:
+      'Built a complete digital presence along with a custom Field Sales Automation CRM and dedicated mobile app for their on-ground sales team.',
+    extraLink: {
+      label: 'CRM Portal',
+      url: 'https://www.sunsysolar.in/login',
+    },
+    featured: true,
+  },
+  {
+    name: 'Karna Digit IT Services',
+    url: 'https://karnadigititservices.in',
+    displayUrl: 'karnadigititservices.in',
+    category: 'Digital & IT Services',
+    owner: 'Ranjeet Singh',
+    workDone: 'Web Platform & Technical Support',
+    description:
+      'Engineered a reliable web platform backed by responsive technical support and timely delivery tailored to their business operations.',
+  },
+  {
+    name: 'Digital 14U',
+    url: 'https://digital14u.com/',
+    displayUrl: 'digital14u.com',
+    category: 'Digital Media Platform',
+    owner: 'Hitesh',
+    workDone: 'Web Engineering & Ongoing Support',
+    description:
+      'Delivered a fast, modern digital media platform with clean architecture, smooth performance, and dedicated post-launch support.',
+  },
+];
+
+export const testimonials = [
+  {
+    quote:
+      'Austrix Innovations delivers great work—always on time and backed by 100% support. The field sales automation CRM and mobile app they built for our sales team are running smoothly, and our entire team is very happy with the work.',
+    author: 'Vinit Waghmare',
+    role: 'Owner, Sunsy Solar',
+    website: 'https://www.sunsysolar.com/',
+    displayUrl: 'sunsysolar.com',
+    highlight: 'CRM & Mobile App',
+  },
+  {
+    quote:
+      'Working with Austrix Innovations has been a great experience. Their team is dependable, understands requirements quickly, delivers projects on schedule, and always stands behind their work with strong technical support.',
+    author: 'Ranjeet Singh',
+    role: 'Owner, Karna Digit IT Services',
+    website: 'https://karnadigititservices.in',
+    displayUrl: 'karnadigititservices.in',
+    highlight: 'IT & Web Solutions',
+  },
+  {
+    quote:
+      'Austrix Innovations brings professionalism, clean execution, and consistent support to every deliverable. They built a platform that matches our vision and continues to support us whenever we need updates.',
+    author: 'Hitesh',
+    role: 'Owner, Digital 14U',
+    website: 'https://digital14u.com/',
+    displayUrl: 'digital14u.com',
+    highlight: 'Digital Platform',
+  },
+];
+
+export const bfsiPartners = ['Manipal', 'ITM', 'NIIT', 'Adda247'];
+
+export const divisions = [
+  {
+    id: 'it',
+    badge: 'IT Division · Parent Company',
+    name: 'Austrix Innovations',
+    tagline: 'Software Engineering & Digital Solutions',
+    description:
+      'Our core IT division helping businesses grow with custom web applications, mobile apps, field sales automation CRMs, UI/UX design, and scalable cloud systems.',
+    url: 'https://www.austrixinnovations.com/',
+    displayUrl: 'austrixinnovations.com',
+    isCurrent: true,
+    highlights: [
+      'Custom Web & Mobile App Development',
+      'Field Sales Automation & Business CRMs',
+      'Dedicated End-to-End Technical Support',
+    ],
+  },
+  {
+    id: 'bfsi',
+    badge: 'BFSI Division · Our Own Venture',
+    name: 'Austrix BFSI Academy',
+    tagline: 'Banking, Financial Services & Insurance',
+    description:
+      'Our specialized BFSI branch focused on industry-ready talent development and strong channel partnerships with leading education and recruitment organizations.',
+    url: 'https://austrixbfsiacademy.in/',
+    displayUrl: 'austrixbfsiacademy.in',
+    isCurrent: false,
+    partners: bfsiPartners,
+    partnerNote:
+      'Trusted with strong, positive feedback across our leading institutional & channel partners.',
+  },
+];
