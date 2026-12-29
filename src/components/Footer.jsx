@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { ExternalLink } from 'lucide-react';
-import logo from '../assets/images/ausat.jpeg';
+import logo from '../assets/images/ausatlogo.jpeg';
 
 const Footer = () => {
     const linkStyle = {

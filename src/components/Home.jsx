@@ -11,16 +11,13 @@ import {
     Quote,
     Building2,
     GraduationCap,
-    Smartphone,
-    LayoutDashboard,
-    Users,
-    MapPin,
     Code2,
     BookOpen,
     CalendarCheck,
     CreditCard,
     Bus,
-    BarChart3
+    BarChart3,
+    LayoutDashboard
 } from 'lucide-react';
 import Hero from './Hero';
 import SEO from './SEO';
@@ -215,7 +212,7 @@ const Home = () => {
                             {
                                 title: 'Custom CRM & Automation',
                                 desc: 'Tailored CRM portals, lead pipelines, and workflow automation built around your team.',
-                                image: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&q=80&w=700'
+                                image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=80&w=700'
                             }
                         ].map((item, index) => (
                             <ScrollReveal3D key={index} delay={index * 100}>
@@ -397,19 +394,19 @@ const Home = () => {
                 </div>
             </section>
 
-            {/* 6. Featured Case Study — Sunsy Solar Field Sales CRM & Mobile App */}
-            <section className="section-padding obsidian-grid-surface" style={{
+            {/* 6. Our Clients — Balanced Obsidian Showcase (Equal spotlight for all 3 clients) */}
+            <section id="clients" className="section-padding obsidian-grid-surface" style={{
                 color: 'white',
                 position: 'relative',
                 overflow: 'hidden'
             }}>
-                <ParticleMeshBg dark density={32} />
+                <ParticleMeshBg dark density={30} />
                 <div className="aurora-orb aurora-orb-blue" style={{ width: '420px', height: '420px', top: '-160px', right: '-100px' }} aria-hidden="true" />
-                <div style={{ position: 'absolute', bottom: '28px', left: '28px', opacity: 0.45, zIndex: 1 }} aria-hidden="true">
-                    <Cube3D size={68} dark />
+                <div style={{ position: 'absolute', bottom: '28px', left: '28px', opacity: 0.4, zIndex: 1 }} aria-hidden="true">
+                    <Cube3D size={62} dark />
                 </div>
-                <div className="container grid-2" style={{ gap: '56px', alignItems: 'center', position: 'relative', zIndex: 2 }}>
-                    <div>
+                <div className="container" style={{ position: 'relative', zIndex: 2 }}>
+                    <div style={{ textAlign: 'center', maxWidth: '680px', margin: '0 auto 52px auto' }}>
                         <span style={{
                             fontFamily: 'var(--font-mono)',
                             display: 'inline-flex',
@@ -420,155 +417,15 @@ const Home = () => {
                             fontWeight: 500,
                             letterSpacing: '0.12em',
                             textTransform: 'uppercase',
-                            marginBottom: '18px'
+                            marginBottom: '14px'
                         }}>
                             <span style={{ width: '24px', height: '1.5px', background: '#A7DCE2', display: 'inline-block' }} />
-                            Featured Case Study
+                            Our Clients
                         </span>
-
-                        <h2 style={{
-                            fontSize: 'clamp(1.9rem, 3.4vw, 2.55rem)',
-                            fontWeight: 800,
-                            lineHeight: 1.2,
-                            marginBottom: '18px',
-                            letterSpacing: '-0.02em'
-                        }}>
-                            Field Sales Automation CRM &amp; Mobile App for Sunsy Solar
+                        <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(1.95rem, 3.5vw, 2.7rem)', fontWeight: 700, color: '#FFFFFF', lineHeight: 1.15, marginBottom: '14px' }}>
+                            Businesses Powered by Austrix Innovations
                         </h2>
-
-                        <p style={{
-                            fontSize: '1.05rem',
-                            color: 'rgba(255, 255, 255, 0.78)',
-                            lineHeight: 1.75,
-                            marginBottom: '26px'
-                        }}>
-                            For <strong style={{ color: 'white' }}>Sunsy Solar</strong> (led by Vinit Waghmare), we engineered both their web platform and a complete Field Sales Automation CRM paired with a dedicated mobile app for the sales team — streamlining daily operations smoothly in the field.
-                        </p>
-
-                        <div style={{
-                            display: 'grid',
-                            gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))',
-                            gap: '12px',
-                            marginBottom: '32px'
-                        }}>
-                            {[
-                                'Web CRM Login Portal',
-                                'Sales Team Mobile App',
-                                'Field Sales Automation',
-                                'On-Time Delivery & 100% Support'
-                            ].map((point) => (
-                                <div key={point} style={{ display: 'flex', alignItems: 'center', gap: '10px', fontSize: '0.95rem', color: 'rgba(255,255,255,0.92)' }}>
-                                    <CheckCircle size={17} color="#7BC4CE" style={{ flexShrink: 0 }} />
-                                    {point}
-                                </div>
-                            ))}
-                        </div>
-
-                        <div style={{ display: 'flex', gap: '14px', flexWrap: 'wrap' }}>
-                            <a
-                                href="https://www.sunsysolar.in/login"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="btn-primary"
-                            >
-                                Open CRM Portal <ExternalLink size={16} />
-                            </a>
-                            <a
-                                href="https://www.sunsysolar.com/"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="btn-outline-light"
-                            >
-                                Visit Sunsy Solar <ExternalLink size={16} />
-                            </a>
-                        </div>
-                    </div>
-
-                    {/* Structured Feature Showcase Card */}
-                    <div style={{
-                        background: 'rgba(255, 255, 255, 0.05)',
-                        border: '1px solid rgba(255, 255, 255, 0.12)',
-                        borderRadius: '20px',
-                        padding: '32px',
-                        backdropFilter: 'blur(8px)'
-                    }}>
-                        <div style={{
-                            display: 'flex',
-                            justifyContent: 'space-between',
-                            alignItems: 'center',
-                            marginBottom: '24px',
-                            paddingBottom: '18px',
-                            borderBottom: '1px solid rgba(255, 255, 255, 0.1)'
-                        }}>
-                            <div>
-                                <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.7rem', color: '#A7DCE2', fontWeight: 500, letterSpacing: '0.08em', textTransform: 'uppercase' }}>
-                                    Live Product Ecosystem
-                                </div>
-                                <div style={{ fontFamily: 'var(--font-display)', fontSize: '1.2rem', fontWeight: 700, marginTop: '4px' }}>
-                                    sunsysolar.in/login
-                                </div>
-                            </div>
-                            <span style={{
-                                fontFamily: 'var(--font-mono)',
-                                fontSize: '0.68rem',
-                                fontWeight: 500,
-                                color: '#B7F0D2',
-                                background: 'rgba(16, 185, 129, 0.12)',
-                                border: '1px solid rgba(110, 231, 183, 0.28)',
-                                padding: '5px 10px',
-                                borderRadius: '4px',
-                                textTransform: 'uppercase',
-                                letterSpacing: '0.08em'
-                            }}>
-                                Active
-                            </span>
-                        </div>
-
-                        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '16px', marginBottom: '22px' }}>
-                            {[
-                                { icon: <LayoutDashboard size={20} />, label: 'Web CRM Portal', sub: 'Centralized operations' },
-                                { icon: <Smartphone size={20} />, label: 'Mobile Sales App', sub: 'Built for field team' },
-                                { icon: <MapPin size={20} />, label: 'Field Automation', sub: 'Smooth ground workflow' },
-                                { icon: <Users size={20} />, label: 'Team Sync', sub: 'Reliable daily tracking' }
-                            ].map((mod) => (
-                                <div key={mod.label} style={{
-                                    background: 'rgba(7, 11, 12, 0.6)',
-                                    border: '1px solid rgba(196, 214, 217, 0.12)',
-                                    borderRadius: '10px',
-                                    padding: '18px'
-                                }}>
-                                    <div style={{ color: '#A7DCE2', marginBottom: '10px' }}>{mod.icon}</div>
-                                    <div style={{ fontSize: '0.94rem', fontWeight: 600, color: 'white' }}>{mod.label}</div>
-                                    <div style={{ fontSize: '0.8rem', color: 'rgba(255,255,255,0.6)', marginTop: '2px' }}>{mod.sub}</div>
-                                </div>
-                            ))}
-                        </div>
-
-                        <div style={{
-                            background: 'rgba(31, 122, 134, 0.14)',
-                            border: '1px solid rgba(167, 220, 226, 0.22)',
-                            borderRadius: '10px',
-                            padding: '16px 18px',
-                            fontSize: '0.9rem',
-                            color: 'rgba(255,255,255,0.9)',
-                            lineHeight: 1.55
-                        }}>
-                            &ldquo;On-time work, 100% support, and our sales team is very happy with the CRM &amp; mobile app.&rdquo;
-                            <div style={{ marginTop: '8px', fontFamily: 'var(--font-mono)', fontSize: '0.74rem', color: '#A7DCE2', fontWeight: 500 }}>
-                                — Vinit Waghmare, Owner, Sunsy Solar
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            {/* 6. Our Clients */}
-            <section id="clients" className="section-padding" style={{ backgroundColor: 'var(--bg-white)' }}>
-                <div className="container">
-                    <div style={{ textAlign: 'center', maxWidth: '680px', margin: '0 auto 56px auto' }}>
-                        <span className="section-eyebrow">Our Clients</span>
-                        <h2 className="section-title">Businesses Powered by Austrix Innovations</h2>
-                        <p className="section-subtitle">
+                        <p style={{ fontSize: '1.03rem', color: 'rgba(255,255,255,0.72)', lineHeight: 1.7 }}>
                             We partner directly with business owners and teams to deliver reliable websites, custom CRMs, and mobile applications.
                         </p>
                     </div>
@@ -577,15 +434,16 @@ const Home = () => {
                         {clients.map((client, idx) => (
                             <ScrollReveal3D key={client.name} delay={idx * 100}>
                             <TiltCard3D
+                                glareColor="rgba(167, 220, 226, 0.14)"
                                 style={{
-                                    backgroundColor: 'white',
+                                    backgroundColor: 'rgba(18, 27, 29, 0.88)',
                                     borderRadius: '12px',
-                                    border: client.featured ? '1px solid var(--primary-border)' : '1px solid var(--border)',
-                                    padding: '32px',
+                                    border: '1px solid rgba(196, 214, 217, 0.18)',
+                                    padding: '30px',
                                     display: 'flex',
                                     flexDirection: 'column',
-                                    boxShadow: 'var(--shadow-sm)',
-                                    height: '100%'
+                                    height: '100%',
+                                    backdropFilter: 'blur(8px)'
                                 }}
                             >
                                 <div style={{
@@ -593,22 +451,25 @@ const Home = () => {
                                     justifyContent: 'space-between',
                                     alignItems: 'flex-start',
                                     gap: '12px',
-                                    marginBottom: '16px'
+                                    marginBottom: '18px'
                                 }}>
-                                    <div className="card-logo-box">
+                                    <div className="card-logo-box" style={{ background: '#FFFFFF', borderColor: 'rgba(255,255,255,0.16)' }}>
                                         <img
                                             src={client.logo}
                                             alt={`${client.name} logo`}
+                                            width="38"
+                                            height="38"
                                             loading="lazy"
                                             decoding="async"
                                         />
                                     </div>
                                     <span style={{
                                         fontFamily: 'var(--font-mono)',
-                                        fontSize: '0.68rem',
+                                        fontSize: '0.64rem',
                                         fontWeight: 500,
-                                        color: 'var(--primary)',
-                                        background: 'var(--primary-soft)',
+                                        color: '#A7DCE2',
+                                        background: 'rgba(31, 122, 134, 0.2)',
+                                        border: '1px solid rgba(167, 220, 226, 0.22)',
                                         padding: '4px 9px',
                                         borderRadius: '4px',
                                         textTransform: 'uppercase',
@@ -618,31 +479,32 @@ const Home = () => {
                                     </span>
                                 </div>
 
-                                <h3 style={{ fontSize: '1.3rem', fontWeight: 700, color: 'var(--text-dark)', marginBottom: '4px' }}>
+                                <h3 style={{ fontSize: '1.28rem', fontWeight: 700, color: '#FFFFFF', marginBottom: '4px' }}>
                                     {client.name}
                                 </h3>
-                                <div style={{ fontSize: '0.86rem', color: 'var(--text-light)', marginBottom: '14px' }}>
-                                    Owner: <strong style={{ color: 'var(--text-dark)', fontWeight: 600 }}>{client.owner}</strong>
+                                <div style={{ fontSize: '0.84rem', color: 'rgba(255,255,255,0.58)', marginBottom: '14px' }}>
+                                    Owner: <strong style={{ color: 'rgba(255,255,255,0.9)', fontWeight: 600 }}>{client.owner}</strong>
                                 </div>
 
-                                <p style={{ fontSize: '0.94rem', color: 'var(--text-body)', lineHeight: 1.65, marginBottom: '18px', flex: 1 }}>
+                                <p style={{ fontSize: '0.93rem', color: 'rgba(255,255,255,0.74)', lineHeight: 1.65, marginBottom: '18px', flex: 1 }}>
                                     {client.description}
                                 </p>
 
                                 <div style={{
-                                    fontSize: '0.82rem',
-                                    fontWeight: 600,
-                                    color: 'var(--text-dark)',
-                                    background: 'var(--bg-light)',
-                                    border: '1px solid var(--border)',
-                                    borderRadius: '8px',
+                                    fontFamily: 'var(--font-mono)',
+                                    fontSize: '0.72rem',
+                                    color: '#DCE6E8',
+                                    background: 'rgba(7, 11, 12, 0.55)',
+                                    border: '1px solid rgba(196, 214, 217, 0.14)',
+                                    borderRadius: '6px',
                                     padding: '10px 12px',
-                                    marginBottom: '20px'
+                                    marginBottom: '20px',
+                                    lineHeight: 1.5
                                 }}>
-                                    Delivered: {client.workDone}
+                                    {client.workDone}
                                 </div>
 
-                                <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', alignItems: 'center' }}>
+                                <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap', alignItems: 'center' }}>
                                     <a
                                         href={client.url}
                                         target="_blank"
@@ -651,13 +513,13 @@ const Home = () => {
                                             display: 'inline-flex',
                                             alignItems: 'center',
                                             gap: '6px',
-                                            color: 'var(--primary)',
+                                            color: '#A7DCE2',
                                             fontWeight: 600,
-                                            fontSize: '0.9rem',
+                                            fontSize: '0.88rem',
                                             textDecoration: 'none'
                                         }}
                                     >
-                                        {client.displayUrl} <ExternalLink size={14} />
+                                        {client.displayUrl} <ExternalLink size={13} />
                                     </a>
                                     {client.extraLink && (
                                         <a
@@ -668,17 +530,19 @@ const Home = () => {
                                                 display: 'inline-flex',
                                                 alignItems: 'center',
                                                 gap: '5px',
-                                                color: 'white',
-                                                background: 'var(--primary)',
-                                                fontWeight: 600,
-                                                fontSize: '0.8rem',
-                                                padding: '6px 12px',
-                                                borderRadius: '6px',
+                                                color: '#0B1112',
+                                                background: '#FFFFFF',
+                                                fontFamily: 'var(--font-mono)',
+                                                fontWeight: 500,
+                                                fontSize: '0.72rem',
+                                                padding: '7px 12px',
+                                                borderRadius: '5px',
                                                 textDecoration: 'none',
-                                                marginLeft: 'auto'
+                                                marginLeft: 'auto',
+                                                letterSpacing: '0.03em'
                                             }}
                                         >
-                                            {client.extraLink.label} <ExternalLink size={12} />
+                                            {client.extraLink.label} <ExternalLink size={11} />
                                         </a>
                                     )}
                                 </div>
@@ -814,9 +678,15 @@ const Home = () => {
                                             <img
                                                 src={division.logo}
                                                 alt={`${division.name} logo`}
+                                                height="42"
                                                 loading="lazy"
                                                 decoding="async"
-                                                style={{ height: '42px', width: 'auto', objectFit: 'contain' }}
+                                                style={{
+                                                    height: '42px',
+                                                    width: 'auto',
+                                                    objectFit: 'contain',
+                                                    borderRadius: division.isSquareLogo ? '8px' : '0'
+                                                }}
                                             />
                                         </div>
                                     ) : (
@@ -893,11 +763,20 @@ const Home = () => {
                                             <Building2 size={14} color="var(--primary)" />
                                             Institutional &amp; Channel Partners
                                         </div>
-                                        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', marginBottom: '12px' }}>
+                                        <div className="partner-logo-grid">
                                             {bfsiPartners.map((partner) => (
-                                                <span key={partner} className="partner-chip">
-                                                    {partner}
-                                                </span>
+                                                <div
+                                                    key={partner.name}
+                                                    className={`partner-logo-tile ${partner.dark ? 'partner-logo-tile-dark' : ''}`}
+                                                    title={partner.name}
+                                                >
+                                                    <img
+                                                        src={partner.logo}
+                                                        alt={`${partner.name} logo`}
+                                                        loading="lazy"
+                                                        decoding="async"
+                                                    />
+                                                </div>
                                             ))}
                                         </div>
                                         <p style={{ fontSize: '0.84rem', color: 'var(--text-body)', lineHeight: 1.55 }}>

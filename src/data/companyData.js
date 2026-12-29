@@ -69,7 +69,12 @@ export const testimonials = [
   },
 ];
 
-export const bfsiPartners = ['Manipal', 'ITM', 'NIIT', 'Adda247'];
+export const bfsiPartners = [
+  { name: 'Manipal Academy of BFSI', logo: '/logos/partners/manipal.png', dark: true },
+  { name: 'ITM Skills Academy', logo: '/logos/partners/itm.png', dark: false },
+  { name: 'NIIT', logo: '/logos/partners/niit.png', dark: false },
+  { name: 'Adda247 Skills', logo: '/logos/partners/adda247.svg', dark: false },
+];
 
 export const saasProduct = {
   badge: 'Our Flagship SaaS Product',
@@ -130,6 +135,8 @@ export const divisions = [
     badge: 'IT Division · Parent Company',
     name: 'Austrix Innovations',
     tagline: 'Software Engineering & Digital Solutions',
+    logo: '/ausatlogo.jpeg',
+    isSquareLogo: true,
     description:
       'Our core IT division helping businesses grow with custom web applications, mobile apps, field sales automation CRMs, UI/UX design, and scalable cloud systems.',
     url: 'https://www.austrixinnovations.com/',

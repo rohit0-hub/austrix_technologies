@@ -467,9 +467,9 @@ h1, h2, h3, h4 {
 .trust-logo-card {
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 12px;
-  padding: 14px 16px;
+  justify-content: flex-start;
+  gap: 11px;
+  padding: 13px 14px;
   background: var(--bg-surface);
   border: 1px solid var(--border);
   border-radius: 10px;
@@ -477,6 +477,7 @@ h1, h2, h3, h4 {
   color: var(--text-dark);
   transition: var(--transition);
   min-height: 68px;
+  overflow: hidden;
 }
 
 .trust-logo-card:hover {
@@ -486,35 +487,74 @@ h1, h2, h3, h4 {
 }
 
 .trust-logo-img {
-  width: 38px;
-  height: 38px;
+  width: 36px;
+  height: 36px;
   object-fit: contain;
   border-radius: 7px;
   flex-shrink: 0;
 }
 
 .trust-logo-img-wide {
-  height: 36px;
+  height: 34px;
   width: auto;
-  max-width: 148px;
+  max-width: 150px;
   object-fit: contain;
+  margin: 0 auto;
 }
 
 .trust-logo-name {
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: 0.9rem;
+  font-size: 0.86rem;
   line-height: 1.2;
   color: var(--text-dark);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .trust-logo-meta {
   font-family: var(--font-mono);
-  font-size: 0.62rem;
+  font-size: 0.58rem;
   color: var(--text-light);
-  letter-spacing: 0.04em;
+  letter-spacing: 0.03em;
   text-transform: uppercase;
-  margin-top: 2px;
+  margin-top: 3px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Official BFSI Partner Logo Grid */
+.partner-logo-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.partner-logo-tile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 54px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  background: #FFFFFF;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+}
+
+.partner-logo-tile-dark {
+  background: #0B1112;
+  border-color: #1F2D30;
+}
+
+.partner-logo-tile img {
+  max-height: 32px;
+  max-width: 100%;
+  width: auto;
+  object-fit: contain;
 }
 
 .card-logo-box {
@@ -831,9 +871,10 @@ h1, h2, h3, h4 {
 
 .hero-3d-cube-anchor {
   position: absolute;
-  top: 6px;
-  right: 10px;
-  z-index: 4;
+  top: -12px;
+  left: -12px;
+  z-index: 1;
+  opacity: 0.72;
   animation: float3d 6s ease-in-out infinite;
 }
 
@@ -1057,15 +1098,15 @@ h1, h2, h3, h4 {
 }
 
 .hero-3d-badge-top {
-  top: -22px;
-  left: -20px;
+  top: -32px;
+  left: -12px;
   transform: translateZ(70px);
   animation: float3d 5.5s ease-in-out infinite;
 }
 
 .hero-3d-badge-bottom {
-  bottom: -22px;
-  right: -18px;
+  bottom: -36px;
+  right: -8px;
   transform: translateZ(76px);
   animation: float3dReverse 6.4s ease-in-out infinite;
 }

@@ -420,23 +420,23 @@ export const HeroScene3D = () => {
             ))}
           </div>
 
-          {/* Recent Delivery Footer */}
+          {/* Flagship Product Footer */}
           <div className="hero-3d-card-footer">
             <div>
-              <div style={{ fontSize: '0.7rem', color: '#94A3B8', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
-                Featured Delivery
+              <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.64rem', color: '#A7DCE2', textTransform: 'uppercase', letterSpacing: '0.08em' }}>
+                Flagship SaaS Product
               </div>
-              <div style={{ fontSize: '0.86rem', color: 'white', fontWeight: 600 }}>
-                Sunsy Solar CRM &amp; Sales App
+              <div style={{ fontSize: '0.88rem', color: 'white', fontWeight: 600 }}>
+                EduTechno — AI School OS
               </div>
             </div>
             <a
-              href="https://www.sunsysolar.in/login"
+              href="https://www.edutechno.in/"
               target="_blank"
               rel="noopener noreferrer"
               className="hero-3d-portal-btn"
             >
-              Open Portal
+              Visit Site
             </a>
           </div>
         </div>

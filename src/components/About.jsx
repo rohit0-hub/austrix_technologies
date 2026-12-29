@@ -176,9 +176,15 @@ const About = () => {
                                             <img
                                                 src={division.logo}
                                                 alt={`${division.name} logo`}
+                                                height="40"
                                                 loading="lazy"
                                                 decoding="async"
-                                                style={{ height: '40px', width: 'auto', objectFit: 'contain' }}
+                                                style={{
+                                                    height: '40px',
+                                                    width: 'auto',
+                                                    objectFit: 'contain',
+                                                    borderRadius: division.isSquareLogo ? '8px' : '0'
+                                                }}
                                             />
                                         </div>
                                     ) : (
@@ -225,9 +231,20 @@ const About = () => {
                                         <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.75rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.7px', color: 'var(--text-light)', marginBottom: '12px' }}>
                                             <Building2 size={14} color="var(--primary)" /> Institutional &amp; Channel Partners
                                         </div>
-                                        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
+                                        <div className="partner-logo-grid" style={{ marginBottom: 0 }}>
                                             {bfsiPartners.map((partner) => (
-                                                <span key={partner} className="partner-chip">{partner}</span>
+                                                <div
+                                                    key={partner.name}
+                                                    className={`partner-logo-tile ${partner.dark ? 'partner-logo-tile-dark' : ''}`}
+                                                    title={partner.name}
+                                                >
+                                                    <img
+                                                        src={partner.logo}
+                                                        alt={`${partner.name} logo`}
+                                                        loading="lazy"
+                                                        decoding="async"
+                                                    />
+                                                </div>
                                             ))}
                                         </div>
                                     </div>
