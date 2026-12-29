@@ -22,7 +22,7 @@ const Services = () => {
             icon: <Palette size={40} />,
             title: 'UI/UX Design',
             description: 'User-centric design that delights your customers. We create wireframes, prototypes, and high-fidelity interfaces that convert.',
-            image: "https://images.unsplash.com/photo-1586717791821-3f44a5638d48?auto=format&fit=crop&q=80&w=600"
+            image: "https://images.unsplash.com/photo-1561070791-2526d30994b5?auto=format&fit=crop&q=80&w=700"
         },
         {
             icon: <Database size={40} />,
