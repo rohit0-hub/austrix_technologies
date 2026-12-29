@@ -114,7 +114,7 @@ const About = () => {
                         </p>
                     </div>
 
-                    <div className="grid-3">
+                    <div className="grid-2" style={{ gap: '28px' }}>
                         {teamMembers.map((member, idx) => (
                             <ScrollReveal3D key={member.name} delay={idx * 100}>
                             <TiltCard3D

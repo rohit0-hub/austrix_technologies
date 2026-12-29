@@ -87,6 +87,12 @@ export const teamMembers = [
     description:
       'Leads engineering execution and builds high-performance mobile apps and full-stack solutions for web and field teams.',
   },
+  {
+    name: 'Digambar',
+    role: 'Java Full-Stack Developer',
+    description:
+      'Builds robust Java backend services and full-stack web applications focused on reliability, performance, and clean architecture.',
+  },
 ];
 
 export const divisions = [

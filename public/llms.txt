@@ -19,6 +19,7 @@
 - **Rohit Dekate** — Product Manager & Full-Stack Software Engineer
 - **Pranjali** — HR Head
 - **Ankit** — Team Lead & Mobile App Full-Stack Developer
+- **Digambar** — Java Full-Stack Developer
 
 ## Key Pages
 - [Home](https://www.austrixinnovations.com/)
