@@ -14,9 +14,9 @@ const TechStack = () => {
         },
         {
             title: 'Backend & API',
-            description: 'Robust server-side logic and scalable APIs.',
+            description: 'Robust server-side logic, microservices, and scalable APIs.',
             icon: <Server size={28} />,
-            technologies: ['Node.js', 'Express', 'Django', 'Python', 'GraphQL', 'REST API', 'Microservices']
+            technologies: ['Java', 'Spring Boot', 'Python', 'FastAPI', 'Django', 'Node.js', 'Express', 'GraphQL', 'REST API', 'Microservices']
         },
         {
             title: 'Database & Storage',
@@ -32,15 +32,15 @@ const TechStack = () => {
         },
         {
             title: 'Cloud & DevOps',
-            description: 'Automated deployment and scalable infrastructure.',
+            description: 'Automated deployment, orchestration, and scalable infrastructure.',
             icon: <Cloud size={28} />,
-            technologies: ['AWS', 'Google Cloud', 'Docker', 'Kubernetes', 'CI/CD', 'Terraform']
+            technologies: ['AWS', 'Google Cloud', 'Azure', 'Docker', 'Kubernetes', 'Terraform', 'GitHub Actions', 'CI/CD', 'Monitoring']
         },
         {
-            title: 'Security & Optimization',
-            description: 'Ensuring data protection and high performance.',
+            title: 'Cybersecurity & QA',
+            description: 'End-to-end application protection, auditing, and testing.',
             icon: <Shield size={28} />,
-            technologies: ['OAuth 2.0', 'JWT', 'SSL/TLS', 'Cloudflare', 'Performance Tuning']
+            technologies: ['OWASP', 'VAPT', 'OAuth 2.0', 'JWT', 'RBAC', 'SSL/TLS', 'Cloudflare', 'Playwright', 'Performance Tuning']
         }
     ];
 
