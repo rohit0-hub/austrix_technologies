@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Digital 14U">
+  <rect width="64" height="64" rx="12" fill="#0B1112"/>
+  <rect x="4" y="4" width="56" height="56" rx="9" fill="none" stroke="#1F7A86" stroke-width="1.5" stroke-opacity="0.65"/>
+  <text x="32" y="34" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="800" fill="#FFFFFF" letter-spacing="-0.5">14U</text>
+  <text x="32" y="48" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="7.5" font-weight="700" fill="#A7DCE2" letter-spacing="1.4">DIGITAL</text>
+</svg>

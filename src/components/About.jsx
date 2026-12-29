@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Quote, Code2, GraduationCap, ExternalLink, CheckCircle, Building2, ArrowRight, Sparkles } from 'lucide-react';
+import { Quote, Code2, GraduationCap, ExternalLink, CheckCircle, Building2, ArrowRight } from 'lucide-react';
 import SEO from './SEO';
 import { TiltCard3D, ScrollReveal3D, Cube3D } from './Effects3D';
 import { divisions, bfsiPartners, teamMembers, saasProduct } from '../data/companyData';
@@ -171,13 +171,25 @@ const About = () => {
                                 }}
                             >
                                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px', marginBottom: '18px' }}>
-                                    <div style={{
-                                        width: '48px', height: '48px', borderRadius: '12px',
-                                        background: 'var(--primary-soft)', color: 'var(--primary)',
-                                        display: 'flex', alignItems: 'center', justifyContent: 'center'
-                                    }}>
-                                        {division.id === 'it' ? <Code2 size={22} /> : <GraduationCap size={24} />}
-                                    </div>
+                                    {division.logo ? (
+                                        <div style={{ height: '44px', display: 'flex', alignItems: 'center' }}>
+                                            <img
+                                                src={division.logo}
+                                                alt={`${division.name} logo`}
+                                                loading="lazy"
+                                                decoding="async"
+                                                style={{ height: '40px', width: 'auto', objectFit: 'contain' }}
+                                            />
+                                        </div>
+                                    ) : (
+                                        <div style={{
+                                            width: '48px', height: '48px', borderRadius: '10px',
+                                            background: 'var(--primary-soft)', color: 'var(--primary)',
+                                            display: 'flex', alignItems: 'center', justifyContent: 'center'
+                                        }}>
+                                            {division.id === 'it' ? <Code2 size={22} /> : <GraduationCap size={24} />}
+                                        </div>
+                                    )}
                                     <span style={{
                                         fontSize: '0.72rem', fontWeight: 700, color: 'var(--primary)',
                                         background: 'var(--primary-soft)', padding: '5px 12px',
@@ -249,16 +261,21 @@ const About = () => {
                             }}
                         >
                             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '20px' }}>
-                                <div style={{ maxWidth: '680px' }}>
-                                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '0.75rem', fontWeight: 700, color: 'var(--primary)', textTransform: 'uppercase', letterSpacing: '0.8px', marginBottom: '8px' }}>
-                                        <Sparkles size={14} /> {saasProduct.badge}
-                                    </span>
-                                    <h3 style={{ fontSize: '1.45rem', fontWeight: 800, color: 'var(--text-dark)', marginBottom: '6px' }}>
-                                        {saasProduct.name} — {saasProduct.tagline}
-                                    </h3>
-                                    <p style={{ color: 'var(--text-body)', fontSize: '0.95rem', lineHeight: 1.65 }}>
-                                        {saasProduct.description}
-                                    </p>
+                                <div style={{ maxWidth: '680px', display: 'flex', gap: '18px', alignItems: 'flex-start', flexWrap: 'wrap' }}>
+                                    <div className="card-logo-box" style={{ width: '56px', height: '56px' }}>
+                                        <img src={saasProduct.logo} alt="EduTechno logo" loading="lazy" decoding="async" />
+                                    </div>
+                                    <div style={{ flex: 1, minWidth: '220px' }}>
+                                        <span className="section-eyebrow" style={{ marginBottom: '8px' }}>
+                                            {saasProduct.badge}
+                                        </span>
+                                        <h3 style={{ fontSize: '1.45rem', fontWeight: 700, color: 'var(--text-dark)', marginBottom: '6px' }}>
+                                            {saasProduct.name} — {saasProduct.tagline}
+                                        </h3>
+                                        <p style={{ color: 'var(--text-body)', fontSize: '0.95rem', lineHeight: 1.65 }}>
+                                            {saasProduct.description}
+                                        </p>
+                                    </div>
                                 </div>
                                 <a href={saasProduct.url} target="_blank" rel="noopener noreferrer" className="btn-primary">
                                     Visit {saasProduct.displayUrl} <ExternalLink size={16} />

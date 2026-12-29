@@ -15,7 +15,6 @@ import {
     LayoutDashboard,
     Users,
     MapPin,
-    Globe,
     Code2,
     BookOpen,
     CalendarCheck,
@@ -40,65 +39,86 @@ const Home = () => {
             {/* 1. Hero Section — 100% IT Focus */}
             <Hero />
 
-            {/* 2. Client Trust Strip */}
+            {/* 2. Client & Venture Logo Showcase Strip */}
             <section style={{
-                padding: '32px 0',
+                padding: '38px 0',
                 backgroundColor: 'var(--bg-light)',
                 borderTop: '1px solid var(--border)',
                 borderBottom: '1px solid var(--border)'
             }}>
-                <div className="container" style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'space-between',
-                    flexWrap: 'wrap',
-                    gap: '16px 28px'
-                }}>
-                    <span style={{
-                        fontSize: '0.78rem',
-                        fontWeight: 700,
-                        textTransform: 'uppercase',
-                        letterSpacing: '1.2px',
-                        color: 'var(--text-light)'
-                    }}>
-                        Trusted by Growing Businesses
-                    </span>
+                <div className="container">
                     <div style={{
                         display: 'flex',
                         alignItems: 'center',
+                        justifyContent: 'space-between',
                         flexWrap: 'wrap',
-                        gap: '8px 16px'
+                        gap: '12px',
+                        marginBottom: '20px'
                     }}>
+                        <span className="section-eyebrow" style={{ marginBottom: 0 }}>
+                            Trusted by Clients &amp; Our Group Ventures
+                        </span>
+                        <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.7rem', color: 'var(--text-light)', letterSpacing: '0.06em' }}>
+                            CLICK TO VISIT LIVE SITES
+                        </span>
+                    </div>
+
+                    <div className="trust-logo-grid">
                         {clients.map((client) => (
                             <a
                                 key={client.name}
                                 href={client.url}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="client-strip-link"
+                                className="trust-logo-card"
                             >
-                                {client.name}
-                                <ExternalLink size={13} opacity={0.6} />
+                                <img
+                                    src={client.logo}
+                                    alt={`${client.name} logo`}
+                                    className="trust-logo-img"
+                                    loading="lazy"
+                                    decoding="async"
+                                />
+                                <div style={{ minWidth: 0 }}>
+                                    <div className="trust-logo-name">{client.name}</div>
+                                    <div className="trust-logo-meta">{client.displayUrl}</div>
+                                </div>
                             </a>
                         ))}
+
                         <a
                             href={saasProduct.url}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="client-strip-link"
-                            style={{ color: 'var(--primary)' }}
+                            className="trust-logo-card"
                         >
-                            {saasProduct.name} (SaaS)
-                            <ExternalLink size={13} opacity={0.75} />
+                            <img
+                                src={saasProduct.logo}
+                                alt={`${saasProduct.name} logo`}
+                                className="trust-logo-img"
+                                loading="lazy"
+                                decoding="async"
+                            />
+                            <div style={{ minWidth: 0 }}>
+                                <div className="trust-logo-name">{saasProduct.name}</div>
+                                <div className="trust-logo-meta">Our SaaS Product</div>
+                            </div>
                         </a>
+
                         <a
                             href="https://austrixbfsiacademy.in/"
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="client-strip-link"
+                            className="trust-logo-card"
+                            title="Austrix BFSI Academy"
                         >
-                            Austrix BFSI Academy
-                            <ExternalLink size={13} opacity={0.6} />
+                            <img
+                                src="/logos/austrixbfsi.svg"
+                                alt="Austrix BFSI Academy logo"
+                                className="trust-logo-img-wide"
+                                loading="lazy"
+                                decoding="async"
+                            />
                         </a>
                     </div>
                 </div>
@@ -304,12 +324,17 @@ const Home = () => {
                                 marginBottom: '22px',
                                 borderBottom: '1px solid var(--primary-border)'
                             }}>
-                                <div>
-                                    <div style={{ fontSize: '0.72rem', fontWeight: 700, color: 'var(--primary)', letterSpacing: '0.9px', textTransform: 'uppercase' }}>
-                                        In-House SaaS Platform
+                                <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
+                                    <div className="card-logo-box">
+                                        <img src={saasProduct.logo} alt="EduTechno logo" loading="lazy" decoding="async" />
                                     </div>
-                                    <div style={{ fontSize: '1.35rem', fontWeight: 800, color: 'var(--text-dark)', marginTop: '2px' }}>
-                                        {saasProduct.displayUrl}
+                                    <div>
+                                        <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.68rem', fontWeight: 500, color: 'var(--primary)', letterSpacing: '0.09em', textTransform: 'uppercase' }}>
+                                            In-House SaaS Platform
+                                        </div>
+                                        <div style={{ fontFamily: 'var(--font-display)', fontSize: '1.3rem', fontWeight: 700, color: 'var(--text-dark)', marginTop: '2px' }}>
+                                            {saasProduct.displayUrl}
+                                        </div>
                                     </div>
                                 </div>
                                 <span style={{
@@ -570,18 +595,13 @@ const Home = () => {
                                     gap: '12px',
                                     marginBottom: '16px'
                                 }}>
-                                    <div style={{
-                                        width: '44px',
-                                        height: '44px',
-                                        borderRadius: '10px',
-                                        background: 'var(--primary-soft)',
-                                        color: 'var(--primary)',
-                                        display: 'flex',
-                                        alignItems: 'center',
-                                        justifyContent: 'center',
-                                        flexShrink: 0
-                                    }}>
-                                        <Globe size={22} />
+                                    <div className="card-logo-box">
+                                        <img
+                                            src={client.logo}
+                                            alt={`${client.name} logo`}
+                                            loading="lazy"
+                                            decoding="async"
+                                        />
                                     </div>
                                     <span style={{
                                         fontFamily: 'var(--font-mono)',
@@ -789,18 +809,30 @@ const Home = () => {
                                     gap: '12px',
                                     marginBottom: '20px'
                                 }}>
-                                    <div style={{
-                                        width: '50px',
-                                        height: '50px',
-                                        borderRadius: '12px',
-                                        background: 'var(--primary-soft)',
-                                        color: 'var(--primary)',
-                                        display: 'flex',
-                                        alignItems: 'center',
-                                        justifyContent: 'center'
-                                    }}>
-                                        {division.id === 'it' ? <Code2 size={24} /> : <GraduationCap size={26} />}
-                                    </div>
+                                    {division.logo ? (
+                                        <div style={{ height: '46px', display: 'flex', alignItems: 'center' }}>
+                                            <img
+                                                src={division.logo}
+                                                alt={`${division.name} logo`}
+                                                loading="lazy"
+                                                decoding="async"
+                                                style={{ height: '42px', width: 'auto', objectFit: 'contain' }}
+                                            />
+                                        </div>
+                                    ) : (
+                                        <div style={{
+                                            width: '50px',
+                                            height: '50px',
+                                            borderRadius: '10px',
+                                            background: 'var(--primary-soft)',
+                                            color: 'var(--primary)',
+                                            display: 'flex',
+                                            alignItems: 'center',
+                                            justifyContent: 'center'
+                                        }}>
+                                            {division.id === 'it' ? <Code2 size={24} /> : <GraduationCap size={26} />}
+                                        </div>
+                                    )}
                                     <span style={{
                                         fontFamily: 'var(--font-mono)',
                                         fontSize: '0.68rem',

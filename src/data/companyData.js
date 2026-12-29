@@ -3,6 +3,7 @@ export const clients = [
     name: 'Sunsy Solar',
     url: 'https://www.sunsysolar.com/',
     displayUrl: 'sunsysolar.com',
+    logo: '/logos/sunsysolar.jpg',
     category: 'Solar Energy Solutions',
     owner: 'Vinit Waghmare',
     workDone: 'Website, Field Sales Automation CRM & Mobile App',
@@ -18,6 +19,7 @@ export const clients = [
     name: 'Karna Digit IT Services',
     url: 'https://karnadigititservices.in',
     displayUrl: 'karnadigititservices.in',
+    logo: '/logos/karnadigit.png',
     category: 'Digital & IT Services',
     owner: 'Ranjeet Singh',
     workDone: 'Web Platform & Technical Support',
@@ -28,6 +30,7 @@ export const clients = [
     name: 'Digital 14U',
     url: 'https://digital14u.com/',
     displayUrl: 'digital14u.com',
+    logo: '/logos/digital14u.svg',
     category: 'Digital Media Platform',
     owner: 'Hitesh',
     workDone: 'Web Engineering & Ongoing Support',
@@ -74,6 +77,7 @@ export const saasProduct = {
   tagline: 'AI-Powered Cloud School OS & ERP Platform',
   url: 'https://www.edutechno.in/',
   displayUrl: 'edutechno.in',
+  logo: '/logos/edutechno.png',
   description:
     'Built in-house by Austrix Innovations, EduTechno is a cloud-based, white-labeled School Operating System that automates daily operations for schools and academies — connecting directors, teachers, parents, and students in one unified platform.',
   highlights: [
@@ -142,6 +146,7 @@ export const divisions = [
     badge: 'BFSI Division · Our Own Venture',
     name: 'Austrix BFSI Academy',
     tagline: 'Banking, Financial Services & Insurance',
+    logo: '/logos/austrixbfsi.svg',
     description:
       'Our specialized BFSI branch focused on industry-ready talent development and strong channel partnerships with leading education and recruitment organizations.',
     url: 'https://austrixbfsiacademy.in/',
