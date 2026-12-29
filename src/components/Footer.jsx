@@ -59,9 +59,6 @@ const Footer = () => {
                             <a href="https://www.sunsysolar.com/" target="_blank" rel="noopener noreferrer" style={linkStyle}>
                                 Sunsy Solar <ExternalLink size={13} />
                             </a>
-                            <a href="https://www.sunsysolar.in/login" target="_blank" rel="noopener noreferrer" style={linkStyle}>
-                                Sunsy Solar CRM <ExternalLink size={13} />
-                            </a>
                             <a href="https://karnadigititservices.in" target="_blank" rel="noopener noreferrer" style={linkStyle}>
                                 Karna Digit IT Services <ExternalLink size={13} />
                             </a>

@@ -9,10 +9,6 @@ export const clients = [
     workDone: 'Website, Field Sales Automation CRM & Mobile App',
     description:
       'Built a complete digital presence along with a custom Field Sales Automation CRM and dedicated mobile app for their on-ground sales team.',
-    extraLink: {
-      label: 'CRM Portal',
-      url: 'https://www.sunsysolar.in/login',
-    },
     featured: true,
   },
   {

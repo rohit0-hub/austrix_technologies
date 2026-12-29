@@ -10,7 +10,7 @@
 - **EduTechno** (https://www.edutechno.in/) — AI-powered, cloud-based, white-labeled School Operating System & School ERP built by Austrix Innovations. Covers student admissions, fee collection & ledger, one-tap attendance with parent alerts, academic scheduling & report cards, staff HR & payroll, transport management, AI analytics (EVA AI), and dedicated portals for directors, teachers, parents, and students.
 
 ## Featured Work & Clients
-- **Sunsy Solar** (https://www.sunsysolar.com/) — Owner: Vinit Waghmare. Built website, custom Field Sales Automation CRM (https://www.sunsysolar.in/login), and dedicated sales team mobile app.
+- **Sunsy Solar** (https://www.sunsysolar.com/) — Owner: Vinit Waghmare. Built website, custom Field Sales Automation CRM, and dedicated sales team mobile app.
 - **Karna Digit IT Services** (https://karnadigititservices.in) — Owner: Ranjeet Singh. Web platform and ongoing technical support.
 - **Digital 14U** (https://digital14u.com/) — Owner: Hitesh. Digital media platform engineering and ongoing support.
 
