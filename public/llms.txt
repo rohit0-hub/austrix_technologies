@@ -11,7 +11,7 @@
 
 ## Featured Work & Clients
 - **Sunsy Solar** (https://www.sunsysolar.com/) — Owner: Vinit Waghmare. Built website, custom Field Sales Automation CRM, and dedicated sales team mobile app.
-- **Karna Digit IT Services** (https://karnadigititservices.in) — Owner: Ranjeet Singh. Web platform and ongoing technical support.
+- **Karna Digit IT Services** (https://karnadigititservices.in) — Owner: Ranjeet Singh. Built a unified 3-portal platform: public corporate website, Admin HR & Payroll portal (employee records, attendance, leave management, PF/EPS & TDS payroll, salary revisions, PDF payslips, HR letters, Excel reports), and mobile-first Employee Self-Service portal.
 - **Digital 14U** (https://digital14u.com/) — Owner: Hitesh. Digital media platform engineering and ongoing support.
 
 ## Leadership

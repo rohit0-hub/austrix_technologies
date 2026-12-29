@@ -16,11 +16,11 @@ export const clients = [
     url: 'https://karnadigititservices.in',
     displayUrl: 'karnadigititservices.in',
     logo: '/logos/karnadigit.png',
-    category: 'Digital & IT Services',
+    category: 'HRMS, Payroll & Web',
     owner: 'Ranjeet Singh',
-    workDone: 'Web Platform & Technical Support',
+    workDone: 'Corporate Website, HRMS, Attendance, Payroll, Leave, PDF Payslips & Employee Portal',
     description:
-      'Engineered a reliable web platform backed by responsive technical support and timely delivery tailored to their business operations.',
+      'Built a unified 3-portal platform combining their corporate website, Admin HR & Payroll suite (attendance, leave, PF/TDS, salary revisions, PDF payslips & HR letters), and mobile-first Employee Self-Service Portal.',
   },
   {
     name: 'Digital 14U',
@@ -47,12 +47,12 @@ export const testimonials = [
   },
   {
     quote:
-      'Working with Austrix Innovations has been a great experience. Their team is dependable, understands requirements quickly, delivers projects on schedule, and always stands behind their work with strong technical support.',
+      'Austrix Innovations built our complete website along with our HRMS, attendance, leave, payroll, PDF payslips, and employee portal. Everything is reliable, delivered on time, and backed by solid technical support.',
     author: 'Ranjeet Singh',
     role: 'Owner, Karna Digit IT Services',
     website: 'https://karnadigititservices.in',
     displayUrl: 'karnadigititservices.in',
-    highlight: 'IT & Web Solutions',
+    highlight: 'HRMS, Payroll & Web',
   },
   {
     quote:
