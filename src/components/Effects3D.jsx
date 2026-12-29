@@ -3,7 +3,10 @@ import {
   CheckCircle2,
   ShieldCheck,
   ArrowUpRight,
+  ChevronLeft,
+  ChevronRight,
 } from 'lucide-react';
+import { Link } from 'react-router-dom';
 
 /**
  * Ultra-thin scroll progress beam locked under the fixed Navbar.
@@ -664,12 +667,102 @@ export const InfiniteMarquee = ({ items }) => {
   );
 };
 
+const HERO_SLIDES = [
+  {
+    id: 'architecture',
+    kicker: 'Austrix Systems // 01',
+    title: 'All-in-One Software Studio',
+    status: 'Live',
+    type: 'globe',
+    footerLabel: 'Built for Growth',
+    footerTitle: 'Web, App, SaaS, ERP & CRM',
+    ctaLabel: 'Start Project',
+    ctaTo: '/contact',
+  },
+  {
+    id: 'edutechno',
+    kicker: 'Flagship SaaS // 02',
+    title: 'EduTechno — AI School OS',
+    status: 'SaaS',
+    logo: '/logos/edutechno.png',
+    summary: 'Cloud-based white-labeled School ERP unifying directors, teachers, parents, and students.',
+    chips: ['Director OS', 'Fee & Ledger', 'One-Tap Attendance', 'EVA AI Insights'],
+    footerLabel: 'In-House Product',
+    footerTitle: 'edutechno.in',
+    ctaLabel: 'Explore',
+    ctaHref: 'https://www.edutechno.in/',
+  },
+  {
+    id: 'kdit',
+    kicker: 'Client System // 03',
+    title: 'Karna Digit — 3-Portal HRMS',
+    status: 'Live',
+    logo: '/logos/karnadigit.png',
+    summary: 'Corporate website paired with full Admin HR/Payroll and a phone-first Employee Self-Service portal.',
+    chips: ['Attendance', 'Leave & LWP', 'PF / TDS Payroll', 'PDF Payslips'],
+    footerLabel: 'Client Deliverable',
+    footerTitle: 'karnadigititservices.in',
+    ctaLabel: 'Visit Site',
+    ctaHref: 'https://karnadigititservices.in',
+  },
+  {
+    id: 'sunsy',
+    kicker: 'Client System // 04',
+    title: 'Sunsy Solar — Digital Suite',
+    status: 'Live',
+    logo: '/logos/sunsysolar.jpg',
+    summary: 'Solar brand website with field sales automation and a dedicated mobile app for on-ground teams.',
+    chips: ['Web Platform', 'Field Automation', 'Mobile Sales App', '100% Support'],
+    footerLabel: 'Client Deliverable',
+    footerTitle: 'sunsysolar.com',
+    ctaLabel: 'Visit Site',
+    ctaHref: 'https://www.sunsysolar.com/',
+  },
+  {
+    id: 'bfsi',
+    kicker: 'Group Venture // 05',
+    title: 'Austrix BFSI Academy',
+    status: 'Venture',
+    wideLogo: '/logos/austrixbfsi.svg',
+    summary: 'Our BFSI training & talent division partnering with India’s leading education organizations.',
+    chips: ['Manipal', 'ITM Skills', 'NIIT', 'Adda247'],
+    footerLabel: 'BFSI Division',
+    footerTitle: 'austrixbfsiacademy.in',
+    ctaLabel: 'Visit Site',
+    ctaHref: 'https://austrixbfsiacademy.in/',
+  },
+];
+
+const SLIDE_INTERVAL_MS = 4200;
+
 /**
- * Flagship interactive 3D Orbital Engine visual for the Hero section.
+ * Unique interactive 3D stacked card-deck slideshow for the Hero section.
+ * Features auto-play (pause on hover), mouse tilt, side-card depth fan,
+ * click-to-focus, prev/next arrows, and live progress bar.
  */
 export const HeroScene3D = () => {
   const sceneRef = useRef(null);
-  const [rot, setRot] = useState({ x: 6, y: -9 });
+  const [active, setActive] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const [rot, setRot] = useState({ x: 4, y: -6 });
+  const touchStartX = useRef(null);
+
+  const total = HERO_SLIDES.length;
+
+  const goTo = (index) => {
+    setActive(((index % total) + total) % total);
+  };
+
+  useEffect(() => {
+    if (paused) return;
+    if (typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return;
+    }
+    const timer = setInterval(() => {
+      setActive((prev) => (prev + 1) % total);
+    }, SLIDE_INTERVAL_MS);
+    return () => clearInterval(timer);
+  }, [paused, total, active]);
 
   const handleMouseMove = (e) => {
     const el = sceneRef.current;
@@ -679,13 +772,74 @@ export const HeroScene3D = () => {
     const px = (e.clientX - rect.left) / rect.width;
     const py = (e.clientY - rect.top) / rect.height;
     setRot({
-      x: 8 - (py - 0.5) * 16,
-      y: -8 + (px - 0.5) * 20,
+      x: 5 - (py - 0.5) * 12,
+      y: -5 + (px - 0.5) * 16,
     });
   };
 
   const handleMouseLeave = () => {
-    setRot({ x: 6, y: -9 });
+    setPaused(false);
+    setRot({ x: 4, y: -6 });
+  };
+
+  const handleTouchStart = (e) => {
+    touchStartX.current = e.touches[0].clientX;
+    setPaused(true);
+  };
+
+  const handleTouchEnd = (e) => {
+    if (touchStartX.current === null) return;
+    const dx = e.changedTouches[0].clientX - touchStartX.current;
+    if (Math.abs(dx) > 40) {
+      goTo(dx < 0 ? active + 1 : active - 1);
+    }
+    touchStartX.current = null;
+    setPaused(false);
+  };
+
+  const getOffset = (idx) => {
+    let diff = idx - active;
+    if (diff > total / 2) diff -= total;
+    if (diff < -total / 2) diff += total;
+    return diff;
+  };
+
+  const getCardStyle = (offset) => {
+    if (offset === 0) {
+      return {
+        transform: `translate3d(0, 0, 56px) rotateY(0deg) scale(1)`,
+        opacity: 1,
+        zIndex: 5,
+        filter: 'none',
+        pointerEvents: 'auto',
+      };
+    }
+    if (offset === 1) {
+      return {
+        transform: `translate3d(84px, 12px, -68px) rotateY(-22deg) scale(0.86)`,
+        opacity: 0.62,
+        zIndex: 3,
+        filter: 'brightness(0.76)',
+        pointerEvents: 'auto',
+        cursor: 'pointer',
+      };
+    }
+    if (offset === -1) {
+      return {
+        transform: `translate3d(-84px, 12px, -68px) rotateY(22deg) scale(0.86)`,
+        opacity: 0.62,
+        zIndex: 3,
+        filter: 'brightness(0.76)',
+        pointerEvents: 'auto',
+        cursor: 'pointer',
+      };
+    }
+    return {
+      transform: `translate3d(${offset > 0 ? 120 : -120}px, 24px, -160px) rotateY(${offset > 0 ? -30 : 30}deg) scale(0.72)`,
+      opacity: 0,
+      zIndex: 1,
+      pointerEvents: 'none',
+    };
   };
 
   return (
@@ -693,82 +847,140 @@ export const HeroScene3D = () => {
       ref={sceneRef}
       className="hero-3d-stage"
       onMouseMove={handleMouseMove}
+      onMouseEnter={() => setPaused(true)}
       onMouseLeave={handleMouseLeave}
+      onTouchStart={handleTouchStart}
+      onTouchEnd={handleTouchEnd}
     >
       {/* Orbital rings */}
       <div className="hero-3d-ring hero-3d-ring-1" aria-hidden="true" />
       <div className="hero-3d-ring hero-3d-ring-2" aria-hidden="true" />
 
-      {/* Main 3D tilted stack with rotating conic metallic light beam */}
+      {/* 3D Carousel Perspective Deck */}
       <div
-        className="hero-3d-stack"
+        className="hero-deck-wrapper"
         style={{
-          transform: `perspective(1200px) rotateX(${rot.x}deg) rotateY(${rot.y}deg)`,
+          transform: `perspective(1400px) rotateX(${rot.x}deg) rotateY(${rot.y}deg)`,
         }}
       >
-        {/* Back Architecture Layer */}
-        <div className="hero-3d-backplate" aria-hidden="true">
-          <div className="hero-3d-back-dots">
-            <span />
-            <span />
-            <span />
-          </div>
-          <div className="hero-3d-code-lines">
-            <div style={{ width: '62%' }} />
-            <div style={{ width: '84%' }} />
-            <div style={{ width: '48%' }} />
-            <div style={{ width: '74%' }} />
-          </div>
-        </div>
+        <div className="hero-deck-viewport">
+          {HERO_SLIDES.map((slide, idx) => {
+            const offset = getOffset(idx);
+            const isActive = offset === 0;
 
-        {/* Animated Conic Beam Border Shell */}
-        <div className="beam-border-shell">
-          <div className="hero-3d-main-card beam-border-inner">
-            <div className="hero-3d-card-header">
-              <div>
-                <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.64rem', color: '#A7DCE2', fontWeight: 500, letterSpacing: '0.1em', textTransform: 'uppercase' }}>
-                  Austrix Systems // Core
-                </div>
-                <div style={{ fontFamily: 'var(--font-display)', fontSize: '1.06rem', fontWeight: 700, color: '#FFFFFF', marginTop: '2px' }}>
-                  Global Product Architecture
-                </div>
-              </div>
-              <span className="hero-3d-live-pill">
-                <span className="hero-3d-live-dot" /> Live
-              </span>
-            </div>
-
-            {/* REAL 60FPS INTERACTIVE 3D ORBITAL GLOBE */}
-            <div className="hero-globe-frame">
-              <OrbitalGlobeCanvas size={236} />
-              <div className="hero-globe-telemetry">
-                <span>NAGPUR · IN</span>
-                <span>WEB · APP · SAAS</span>
-                <span>24/7 OPS</span>
-              </div>
-            </div>
-
-            {/* Flagship Product Footer */}
-            <div className="hero-3d-card-footer">
-              <div>
-                <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.62rem', color: '#A7DCE2', textTransform: 'uppercase', letterSpacing: '0.08em' }}>
-                  Flagship SaaS Product
-                </div>
-                <div style={{ fontSize: '0.88rem', color: 'white', fontWeight: 600 }}>
-                  EduTechno — AI School OS
-                </div>
-              </div>
-              <a
-                href="https://www.edutechno.in/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hero-3d-portal-btn"
-                style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}
+            return (
+              <div
+                key={slide.id}
+                className={`hero-deck-card ${isActive ? 'is-active' : ''}`}
+                style={getCardStyle(offset)}
+                onClick={!isActive ? () => goTo(idx) : undefined}
+                aria-hidden={!isActive}
               >
-                Explore <ArrowUpRight size={13} />
-              </a>
-            </div>
-          </div>
+                <div className={isActive ? 'beam-border-shell hero-deck-beam' : 'hero-deck-plain-shell'}>
+                  <div className="hero-3d-main-card hero-deck-inner">
+                    {/* Header */}
+                    <div className="hero-3d-card-header" style={{ marginBottom: '14px' }}>
+                      <div style={{ minWidth: 0 }}>
+                        <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.62rem', color: '#A7DCE2', fontWeight: 500, letterSpacing: '0.1em', textTransform: 'uppercase' }}>
+                          {slide.kicker}
+                        </div>
+                        <div style={{ fontFamily: 'var(--font-display)', fontSize: '1.04rem', fontWeight: 700, color: '#FFFFFF', marginTop: '2px' }}>
+                          {slide.title}
+                        </div>
+                      </div>
+                      <span className="hero-3d-live-pill">
+                        <span className="hero-3d-live-dot" /> {slide.status}
+                      </span>
+                    </div>
+
+                    {/* Body */}
+                    {slide.type === 'globe' ? (
+                      <div className="hero-globe-frame" style={{ marginBottom: '14px' }}>
+                        <OrbitalGlobeCanvas size={204} />
+                        <div className="hero-globe-telemetry">
+                          <span>NAGPUR · IN</span>
+                          <span>ALL SOFTWARE</span>
+                          <span>24/7 OPS</span>
+                        </div>
+                      </div>
+                    ) : (
+                      <div className="hero-slide-content-box">
+                        <div className="hero-slide-brand-row">
+                          {slide.wideLogo ? (
+                            <div className="hero-slide-wide-logo-box">
+                              <img src={slide.wideLogo} alt={`${slide.title} logo`} />
+                            </div>
+                          ) : (
+                            <div className="hero-slide-logo-box">
+                              <img src={slide.logo} alt={`${slide.title} logo`} />
+                            </div>
+                          )}
+                          <span className="hero-slide-index-tag">
+                            {String(idx + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}
+                          </span>
+                        </div>
+
+                        <p className="hero-slide-summary">{slide.summary}</p>
+
+                        <div className="hero-slide-chips">
+                          {slide.chips.map((chip) => (
+                            <span key={chip} className="hero-slide-chip">
+                              {chip}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+
+                    {/* Footer */}
+                    <div className="hero-3d-card-footer">
+                      <div style={{ minWidth: 0 }}>
+                        <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.6rem', color: '#A7DCE2', textTransform: 'uppercase', letterSpacing: '0.08em' }}>
+                          {slide.footerLabel}
+                        </div>
+                        <div style={{ fontSize: '0.84rem', color: 'white', fontWeight: 600, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                          {slide.footerTitle}
+                        </div>
+                      </div>
+                      {slide.ctaTo ? (
+                        <Link
+                          to={slide.ctaTo}
+                          className="hero-3d-portal-btn"
+                          style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}
+                        >
+                          {slide.ctaLabel} <ArrowUpRight size={13} />
+                        </Link>
+                      ) : (
+                        <a
+                          href={slide.ctaHref}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="hero-3d-portal-btn"
+                          style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}
+                        >
+                          {slide.ctaLabel} <ArrowUpRight size={13} />
+                        </a>
+                      )}
+                    </div>
+
+                    {/* Auto-advance progress bar */}
+                    {isActive && (
+                      <div className="hero-slide-progress-track" aria-hidden="true">
+                        <div
+                          key={`prog-${active}-${paused ? 'p' : 'r'}`}
+                          className="hero-slide-progress-bar"
+                          style={{
+                            animationDuration: `${SLIDE_INTERVAL_MS}ms`,
+                            animationPlayState: paused ? 'paused' : 'running',
+                          }}
+                        />
+                      </div>
+                    )}
+                  </div>
+                </div>
+              </div>
+            );
+          })}
         </div>
 
         {/* Floating Satellite Tags */}
@@ -781,6 +993,43 @@ export const HeroScene3D = () => {
           <ShieldCheck size={14} color="#0F4C54" />
           <span>100% Dedicated Support</span>
         </div>
+      </div>
+
+      {/* Interactive Slideshow Controls */}
+      <div className="hero-deck-controls" aria-label="3D slideshow controls">
+        <button
+          type="button"
+          className="hero-deck-arrow"
+          onClick={() => goTo(active - 1)}
+          aria-label="Previous slide"
+        >
+          <ChevronLeft size={16} />
+        </button>
+
+        <div className="hero-deck-dots">
+          {HERO_SLIDES.map((s, i) => (
+            <button
+              key={s.id}
+              type="button"
+              onClick={() => goTo(i)}
+              className={`hero-deck-dot ${i === active ? 'is-active' : ''}`}
+              aria-label={`Go to slide ${i + 1}: ${s.title}`}
+            />
+          ))}
+        </div>
+
+        <span className="hero-deck-counter">
+          {String(active + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}
+        </span>
+
+        <button
+          type="button"
+          className="hero-deck-arrow"
+          onClick={() => goTo(active + 1)}
+          aria-label="Next slide"
+        >
+          <ChevronRight size={16} />
+        </button>
       </div>
     </div>
   );
