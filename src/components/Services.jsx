@@ -1,6 +1,8 @@
 import React from 'react';
-import { Palette, Rocket, Code, Database, Globe, Smartphone } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { Palette, Rocket, Code, Database, Globe, Smartphone, ArrowRight } from 'lucide-react';
 import SEO from './SEO';
+import { TiltCard3D, ScrollReveal3D, Cube3D } from './Effects3D';
 
 const Services = () => {
     const services = [
@@ -43,7 +45,12 @@ const Services = () => {
     ];
 
     return (
-        <section style={{ paddingTop: '100px', paddingBottom: '100px', backgroundColor: 'var(--bg-white)', minHeight: '100vh' }}>
+        <section style={{ paddingTop: '112px', paddingBottom: '100px', backgroundColor: 'var(--bg-white)', minHeight: '100vh', position: 'relative', overflow: 'hidden' }}>
+            <div className="aurora-orb aurora-orb-blue" style={{ width: '400px', height: '400px', top: '0', right: '-120px' }} aria-hidden="true" />
+            <div className="aurora-orb aurora-orb-indigo" style={{ width: '340px', height: '340px', top: '420px', left: '-120px' }} aria-hidden="true" />
+            <div style={{ position: 'absolute', top: '124px', right: '6%', opacity: 0.7 }} aria-hidden="true">
+                <Cube3D size={58} />
+            </div>
             <SEO
                 title="IT Services & Software Development"
                 description="Explore custom web development, mobile app development, field sales automation CRM, UI/UX design, cloud & DevOps, and API integration services by Austrix Innovations."
@@ -112,18 +119,22 @@ const Services = () => {
                                     <li style={{ marginBottom: '10px' }}>Customized implementation</li>
                                     <li>Ongoing support and maintenance</li>
                                 </ul>
-                                <button className="btn-primary" style={{ padding: '12px 30px' }}>Learn More</button>
+                                <Link to="/contact" className="btn-primary" style={{ padding: '12px 28px' }}>
+                                    Start a Project <ArrowRight size={16} />
+                                </Link>
                             </div>
 
-                            <div style={{ borderRadius: '16px', overflow: 'hidden', height: '350px', boxShadow: '0 20px 40px rgba(0,0,0,0.08)' }}>
-                                <img
-                                    src={service.image}
-                                    alt={service.title}
-                                    loading="lazy"
-                                    decoding="async"
-                                    style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-                                />
-                            </div>
+                            <ScrollReveal3D delay={80}>
+                                <TiltCard3D maxTilt={6} style={{ borderRadius: '18px', overflow: 'hidden', height: '350px', boxShadow: 'var(--shadow-lg)', border: '1px solid var(--border)' }}>
+                                    <img
+                                        src={service.image}
+                                        alt={service.title}
+                                        loading="lazy"
+                                        decoding="async"
+                                        style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                                    />
+                                </TiltCard3D>
+                            </ScrollReveal3D>
                         </div>
                     ))}
                 </div>

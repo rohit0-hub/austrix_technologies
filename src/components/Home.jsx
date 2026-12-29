@@ -21,6 +21,7 @@ import {
 } from 'lucide-react';
 import Hero from './Hero';
 import SEO from './SEO';
+import { TiltCard3D, ScrollReveal3D, ParticleMeshBg, Cube3D } from './Effects3D';
 import { clients, testimonials, divisions, bfsiPartners } from '../data/companyData';
 
 const Home = () => {
@@ -144,24 +145,27 @@ const Home = () => {
             </section>
 
             {/* 4. IT Services Highlight */}
-            <section className="section-padding" style={{ backgroundColor: 'var(--bg-light)' }}>
-                <div className="container">
-                    <div style={{
-                        display: 'flex',
-                        justifyContent: 'space-between',
-                        alignItems: 'flex-end',
-                        marginBottom: '48px',
-                        flexWrap: 'wrap',
-                        gap: '20px'
-                    }}>
-                        <div style={{ maxWidth: '600px' }}>
-                            <span className="section-eyebrow">Our IT Expertise</span>
-                            <h2 className="section-title" style={{ marginBottom: 0 }}>Solutions We Build</h2>
+            <section className="section-padding" style={{ backgroundColor: 'var(--bg-light)', position: 'relative', overflow: 'hidden' }}>
+                <div className="aurora-orb aurora-orb-indigo" style={{ width: '360px', height: '360px', top: '-120px', left: '-100px' }} aria-hidden="true" />
+                <div className="container" style={{ position: 'relative', zIndex: 2 }}>
+                    <ScrollReveal3D>
+                        <div style={{
+                            display: 'flex',
+                            justifyContent: 'space-between',
+                            alignItems: 'flex-end',
+                            marginBottom: '48px',
+                            flexWrap: 'wrap',
+                            gap: '20px'
+                        }}>
+                            <div style={{ maxWidth: '600px' }}>
+                                <span className="section-eyebrow">Our IT Expertise</span>
+                                <h2 className="section-title" style={{ marginBottom: 0 }}>Solutions We Build</h2>
+                            </div>
+                            <Link to="/services" className="btn-primary" style={{ padding: '12px 24px', fontSize: '0.92rem' }}>
+                                View All Services <ArrowRight size={16} />
+                            </Link>
                         </div>
-                        <Link to="/services" className="btn-primary" style={{ padding: '12px 24px', fontSize: '0.92rem' }}>
-                            View All Services <ArrowRight size={16} />
-                        </Link>
-                    </div>
+                    </ScrollReveal3D>
 
                     <div className="grid-3">
                         {[
@@ -181,31 +185,38 @@ const Home = () => {
                                 image: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&q=80&w=700'
                             }
                         ].map((item, index) => (
-                            <Link
-                                key={index}
-                                to="/services"
-                                className="service-card card-hover"
-                                style={{
-                                    display: 'block',
-                                    textDecoration: 'none',
-                                    backgroundColor: 'white',
-                                    borderRadius: '16px',
-                                    overflow: 'hidden',
-                                    border: '1px solid var(--border)'
-                                }}
-                            >
-                                <div style={{ height: '210px', overflow: 'hidden' }}>
-                                    <img src={item.image} alt={item.title} loading="lazy" decoding="async" className="service-card-image" />
-                                </div>
-                                <div style={{ padding: '24px' }}>
-                                    <h3 style={{ color: 'var(--text-dark)', fontSize: '1.18rem', fontWeight: 700, marginBottom: '8px' }}>
-                                        {item.title}
-                                    </h3>
-                                    <p style={{ color: 'var(--text-body)', fontSize: '0.94rem', lineHeight: 1.6 }}>
-                                        {item.desc}
-                                    </p>
-                                </div>
-                            </Link>
+                            <ScrollReveal3D key={index} delay={index * 100}>
+                                <TiltCard3D
+                                    style={{
+                                        backgroundColor: 'white',
+                                        borderRadius: '18px',
+                                        border: '1px solid var(--border)',
+                                        height: '100%'
+                                    }}
+                                >
+                                    <Link
+                                        to="/services"
+                                        className="service-card"
+                                        style={{
+                                            display: 'block',
+                                            textDecoration: 'none',
+                                            height: '100%'
+                                        }}
+                                    >
+                                        <div style={{ height: '210px', overflow: 'hidden' }}>
+                                            <img src={item.image} alt={item.title} loading="lazy" decoding="async" className="service-card-image" />
+                                        </div>
+                                        <div style={{ padding: '24px' }}>
+                                            <h3 style={{ color: 'var(--text-dark)', fontSize: '1.18rem', fontWeight: 700, marginBottom: '8px' }}>
+                                                {item.title}
+                                            </h3>
+                                            <p style={{ color: 'var(--text-body)', fontSize: '0.94rem', lineHeight: 1.6 }}>
+                                                {item.desc}
+                                            </p>
+                                        </div>
+                                    </Link>
+                                </TiltCard3D>
+                            </ScrollReveal3D>
                         ))}
                     </div>
                 </div>
@@ -213,10 +224,17 @@ const Home = () => {
 
             {/* 5. Featured Case Study — Sunsy Solar Field Sales CRM & Mobile App */}
             <section className="section-padding" style={{
-                background: 'linear-gradient(135deg, #0F172A 0%, #1E293B 100%)',
-                color: 'white'
+                background: 'linear-gradient(135deg, #0F172A 0%, #172554 55%, #0F172A 100%)',
+                color: 'white',
+                position: 'relative',
+                overflow: 'hidden'
             }}>
-                <div className="container grid-2" style={{ gap: '56px', alignItems: 'center' }}>
+                <ParticleMeshBg dark density={36} />
+                <div className="aurora-orb aurora-orb-blue" style={{ width: '420px', height: '420px', top: '-160px', right: '-100px' }} aria-hidden="true" />
+                <div style={{ position: 'absolute', bottom: '28px', left: '28px', opacity: 0.45, zIndex: 1 }} aria-hidden="true">
+                    <Cube3D size={68} dark />
+                </div>
+                <div className="container grid-2" style={{ gap: '56px', alignItems: 'center', position: 'relative', zIndex: 2 }}>
                     <div>
                         <span style={{
                             display: 'inline-flex',
@@ -381,19 +399,19 @@ const Home = () => {
                     </div>
 
                     <div className="grid-3">
-                        {clients.map((client) => (
-                            <div
-                                key={client.name}
-                                className="card-hover"
+                        {clients.map((client, idx) => (
+                            <ScrollReveal3D key={client.name} delay={idx * 100}>
+                            <TiltCard3D
                                 style={{
                                     backgroundColor: 'white',
-                                    borderRadius: '16px',
+                                    borderRadius: '18px',
                                     border: client.featured ? '1.5px solid var(--primary-border)' : '1px solid var(--border)',
                                     borderTop: '4px solid var(--primary)',
                                     padding: '32px',
                                     display: 'flex',
                                     flexDirection: 'column',
-                                    boxShadow: 'var(--shadow-sm)'
+                                    boxShadow: 'var(--shadow-sm)',
+                                    height: '100%'
                                 }}
                             >
                                 <div style={{
@@ -494,7 +512,8 @@ const Home = () => {
                                         </a>
                                     )}
                                 </div>
-                            </div>
+                            </TiltCard3D>
+                            </ScrollReveal3D>
                         ))}
                     </div>
                 </div>
@@ -512,18 +531,18 @@ const Home = () => {
                     </div>
 
                     <div className="grid-3">
-                        {testimonials.map((item) => (
-                            <div
-                                key={item.author}
-                                className="card-hover"
+                        {testimonials.map((item, idx) => (
+                            <ScrollReveal3D key={item.author} delay={idx * 100}>
+                            <TiltCard3D
                                 style={{
                                     padding: '32px',
                                     background: 'white',
-                                    borderRadius: '16px',
+                                    borderRadius: '18px',
                                     border: '1px solid var(--border)',
                                     display: 'flex',
                                     flexDirection: 'column',
-                                    boxShadow: 'var(--shadow-sm)'
+                                    boxShadow: 'var(--shadow-sm)',
+                                    height: '100%'
                                 }}
                             >
                                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
@@ -575,7 +594,8 @@ const Home = () => {
                                         {item.displayUrl} <ExternalLink size={12} />
                                     </a>
                                 </div>
-                            </div>
+                            </TiltCard3D>
+                            </ScrollReveal3D>
                         ))}
                     </div>
                 </div>
@@ -593,10 +613,10 @@ const Home = () => {
                     </div>
 
                     <div className="grid-2" style={{ gap: '32px' }}>
-                        {divisions.map((division) => (
-                            <div
-                                key={division.id}
-                                className="card-hover"
+                        {divisions.map((division, idx) => (
+                            <ScrollReveal3D key={division.id} delay={idx * 120}>
+                            <TiltCard3D
+                                maxTilt={6}
                                 style={{
                                     backgroundColor: division.isCurrent ? 'var(--bg-light)' : 'white',
                                     borderRadius: '20px',
@@ -605,7 +625,8 @@ const Home = () => {
                                     padding: '38px',
                                     display: 'flex',
                                     flexDirection: 'column',
-                                    boxShadow: 'var(--shadow-sm)'
+                                    boxShadow: 'var(--shadow-sm)',
+                                    height: '100%'
                                 }}
                             >
                                 <div style={{
@@ -716,7 +737,8 @@ const Home = () => {
                                         </a>
                                     )}
                                 </div>
-                            </div>
+                            </TiltCard3D>
+                            </ScrollReveal3D>
                         ))}
                     </div>
                 </div>
@@ -751,15 +773,15 @@ const Home = () => {
                                 desc: 'We stay with you after launch — ensuring your CRM, website, and apps run smoothly every day.'
                             }
                         ].map((feature, index) => (
-                            <div
-                                key={index}
-                                className="card-hover"
+                            <ScrollReveal3D key={index} delay={index * 100}>
+                            <TiltCard3D
                                 style={{
                                     background: 'white',
                                     padding: '32px',
-                                    borderRadius: '16px',
+                                    borderRadius: '18px',
                                     border: '1px solid var(--border)',
-                                    boxShadow: 'var(--shadow-sm)'
+                                    boxShadow: 'var(--shadow-sm)',
+                                    height: '100%'
                                 }}
                             >
                                 <div style={{
@@ -781,7 +803,8 @@ const Home = () => {
                                 <p style={{ color: 'var(--text-body)', lineHeight: 1.65, fontSize: '0.95rem' }}>
                                     {feature.desc}
                                 </p>
-                            </div>
+                            </TiltCard3D>
+                            </ScrollReveal3D>
                         ))}
                     </div>
                 </div>
@@ -804,24 +827,35 @@ const Home = () => {
                             { step: '02', title: 'Design', desc: 'Crafting clean, practical, and easy-to-use interfaces.' },
                             { step: '03', title: 'Development', desc: 'Building scalable web, mobile, and CRM solutions.' },
                             { step: '04', title: 'Launch & Support', desc: 'Smooth go-live backed by reliable ongoing support.' }
-                        ].map((item) => (
-                            <div key={item.step} style={{ textAlign: 'center', padding: '16px 12px' }}>
+                        ].map((item, idx) => (
+                            <ScrollReveal3D key={item.step} delay={idx * 90}>
+                            <TiltCard3D
+                                maxTilt={7}
+                                style={{
+                                    textAlign: 'center',
+                                    padding: '28px 20px',
+                                    background: 'var(--bg-light)',
+                                    borderRadius: '18px',
+                                    border: '1px solid var(--border)',
+                                    height: '100%'
+                                }}
+                            >
                                 <div style={{
-                                    fontSize: '3.6rem',
+                                    fontSize: '3.2rem',
                                     fontWeight: 800,
-                                    color: 'rgba(37, 99, 235, 0.14)',
                                     lineHeight: 1,
-                                    marginBottom: '12px'
-                                }}>
+                                    marginBottom: '14px'
+                                }} className="gradient-heading">
                                     {item.step}
                                 </div>
-                                <h3 style={{ fontSize: '1.25rem', fontWeight: 700, color: 'var(--text-dark)', marginBottom: '8px' }}>
+                                <h3 style={{ fontSize: '1.2rem', fontWeight: 700, color: 'var(--text-dark)', marginBottom: '8px' }}>
                                     {item.title}
                                 </h3>
-                                <p style={{ color: 'var(--text-body)', lineHeight: 1.6, fontSize: '0.94rem' }}>
+                                <p style={{ color: 'var(--text-body)', lineHeight: 1.6, fontSize: '0.92rem' }}>
                                     {item.desc}
                                 </p>
-                            </div>
+                            </TiltCard3D>
+                            </ScrollReveal3D>
                         ))}
                     </div>
                 </div>
@@ -829,11 +863,17 @@ const Home = () => {
 
             {/* 11. CTA Section */}
             <section className="section-padding" style={{
-                background: 'linear-gradient(135deg, #0F172A 0%, #1E293B 100%)',
+                background: 'linear-gradient(135deg, #0F172A 0%, #1E3A8A 60%, #0F172A 100%)',
                 color: 'white',
-                textAlign: 'center'
+                textAlign: 'center',
+                position: 'relative',
+                overflow: 'hidden'
             }}>
-                <div className="container" style={{ maxWidth: '720px' }}>
+                <ParticleMeshBg dark density={28} />
+                <div style={{ position: 'absolute', top: '32px', right: '40px', opacity: 0.45, zIndex: 1 }} aria-hidden="true">
+                    <Cube3D size={64} dark />
+                </div>
+                <div className="container" style={{ maxWidth: '720px', position: 'relative', zIndex: 2 }}>
                     <h2 style={{ fontSize: 'clamp(1.9rem, 3.6vw, 2.7rem)', fontWeight: 800, marginBottom: '18px', letterSpacing: '-0.02em' }}>
                         Ready to Build Your Next Digital Product?
                     </h2>

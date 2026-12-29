@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Mail, Phone, MapPin, Send, Loader2 } from 'lucide-react';
 import SEO from './SEO';
+import { ScrollReveal3D } from './Effects3D';
 
 const Contact = () => {
     const [formData, setFormData] = useState({
@@ -50,8 +51,12 @@ const Contact = () => {
             paddingTop: '120px',
             paddingBottom: '100px',
             minHeight: '100vh',
-            backgroundColor: 'var(--bg-white)'
+            backgroundColor: 'var(--bg-white)',
+            position: 'relative',
+            overflow: 'hidden'
         }}>
+            <div className="aurora-orb aurora-orb-blue" style={{ width: '360px', height: '360px', top: '-40px', right: '-100px' }} aria-hidden="true" />
+            <div className="aurora-orb aurora-orb-cyan" style={{ width: '300px', height: '300px', bottom: '0', left: '-100px' }} aria-hidden="true" />
             <SEO
                 title="Contact Us"
                 description="Get in touch with Austrix Innovations in Nagpur for custom web apps, mobile apps, and field sales automation CRMs. Call +91 9970070314 or send us your project inquiry."
@@ -140,12 +145,14 @@ const Contact = () => {
                     </div>
 
                     {/* Form Side */}
+                    <ScrollReveal3D>
                     <div style={{
                         background: 'white',
                         padding: '40px',
                         borderRadius: '24px',
                         border: '1px solid var(--border)',
-                        boxShadow: '0 20px 40px -10px rgba(0, 0, 0, 0.05)'
+                        borderTop: '4px solid var(--primary)',
+                        boxShadow: 'var(--shadow-lg)'
                     }}>
                         <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
                             <div>
@@ -213,6 +220,7 @@ const Contact = () => {
                             )}
                         </form>
                     </div>
+                    </ScrollReveal3D>
                 </div>
             </div>
 

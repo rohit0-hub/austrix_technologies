@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { Quote, Code2, GraduationCap, ExternalLink, CheckCircle, Building2, ArrowRight } from 'lucide-react';
 import SEO from './SEO';
+import { TiltCard3D, ScrollReveal3D, Cube3D } from './Effects3D';
 import { divisions, bfsiPartners, teamMembers } from '../data/companyData';
 
 const About = () => {
@@ -21,7 +22,12 @@ const About = () => {
     ];
 
     return (
-        <div style={{ paddingTop: '112px', minHeight: '100vh', backgroundColor: 'var(--bg-white)' }}>
+        <div style={{ paddingTop: '112px', minHeight: '100vh', backgroundColor: 'var(--bg-white)', position: 'relative', overflow: 'hidden' }}>
+            <div className="aurora-orb aurora-orb-blue" style={{ width: '380px', height: '380px', top: '20px', right: '-120px' }} aria-hidden="true" />
+            <div className="aurora-orb aurora-orb-cyan" style={{ width: '320px', height: '320px', top: '340px', left: '-120px' }} aria-hidden="true" />
+            <div style={{ position: 'absolute', top: '128px', right: '6%', opacity: 0.7 }} aria-hidden="true">
+                <Cube3D size={56} />
+            </div>
             <SEO
                 title="About Us"
                 description="Meet the leadership behind Austrix Innovations — Anita Tembhurne (Founder & Director) and Ayush Tembhurne (Co-Founder & CTO) — driving our IT Solutions division and Austrix BFSI Academy."
@@ -57,7 +63,8 @@ const About = () => {
 
                     <div className="grid-2" style={{ gap: '36px' }}>
                         {leaders.map((leader, index) => (
-                            <div key={index} className="card-hover" style={{
+                            <ScrollReveal3D key={index} delay={index * 120}>
+                            <TiltCard3D maxTilt={6} style={{
                                 backgroundColor: 'white',
                                 borderRadius: '20px',
                                 overflow: 'hidden',
@@ -65,7 +72,8 @@ const About = () => {
                                 borderTop: '4px solid var(--primary)',
                                 boxShadow: 'var(--shadow-sm)',
                                 display: 'flex',
-                                flexDirection: 'column'
+                                flexDirection: 'column',
+                                height: '100%'
                             }}>
                                 <div style={{ padding: '40px', flex: 1, display: 'flex', flexDirection: 'column' }}>
                                     <div style={{ paddingBottom: '20px', marginBottom: '24px', borderBottom: '1px solid var(--border)' }}>
@@ -88,7 +96,8 @@ const About = () => {
                                         &ldquo;{leader.quote}&rdquo;
                                     </div>
                                 </div>
-                            </div>
+                            </TiltCard3D>
+                            </ScrollReveal3D>
                         ))}
                     </div>
                 </section>
@@ -106,19 +115,19 @@ const About = () => {
                     </div>
 
                     <div className="grid-3">
-                        {teamMembers.map((member) => (
-                            <div
-                                key={member.name}
-                                className="card-hover"
+                        {teamMembers.map((member, idx) => (
+                            <ScrollReveal3D key={member.name} delay={idx * 100}>
+                            <TiltCard3D
                                 style={{
                                     backgroundColor: 'white',
-                                    borderRadius: '16px',
+                                    borderRadius: '18px',
                                     border: '1px solid var(--border)',
                                     borderTop: '4px solid var(--primary)',
                                     padding: '32px',
                                     boxShadow: 'var(--shadow-sm)',
                                     display: 'flex',
-                                    flexDirection: 'column'
+                                    flexDirection: 'column',
+                                    height: '100%'
                                 }}
                             >
                                 <div style={{ paddingBottom: '16px', marginBottom: '16px', borderBottom: '1px solid var(--border)' }}>
@@ -132,7 +141,8 @@ const About = () => {
                                 <p style={{ color: 'var(--text-body)', fontSize: '0.94rem', lineHeight: 1.65 }}>
                                     {member.description}
                                 </p>
-                            </div>
+                            </TiltCard3D>
+                            </ScrollReveal3D>
                         ))}
                     </div>
                 </section>
@@ -147,10 +157,10 @@ const About = () => {
                     </div>
 
                     <div className="grid-2" style={{ gap: '32px' }}>
-                        {divisions.map((division) => (
-                            <div
-                                key={division.id}
-                                className="card-hover"
+                        {divisions.map((division, idx) => (
+                            <ScrollReveal3D key={division.id} delay={idx * 120}>
+                            <TiltCard3D
+                                maxTilt={6}
                                 style={{
                                     backgroundColor: division.isCurrent ? 'var(--bg-light)' : 'white',
                                     borderRadius: '20px',
@@ -159,7 +169,8 @@ const About = () => {
                                     padding: '36px',
                                     display: 'flex',
                                     flexDirection: 'column',
-                                    boxShadow: 'var(--shadow-sm)'
+                                    boxShadow: 'var(--shadow-sm)',
+                                    height: '100%'
                                 }}
                             >
                                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px', marginBottom: '18px' }}>
@@ -224,7 +235,8 @@ const About = () => {
                                         </a>
                                     )}
                                 </div>
-                            </div>
+                            </TiltCard3D>
+                            </ScrollReveal3D>
                         ))}
                     </div>
                 </section>

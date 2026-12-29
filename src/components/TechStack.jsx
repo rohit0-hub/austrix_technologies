@@ -2,6 +2,7 @@ import React from 'react';
 import { Database, Layout, Server, Smartphone, Cloud, Shield, Zap, Cpu } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import SEO from './SEO';
+import { TiltCard3D, ScrollReveal3D, Cube3D, ParticleMeshBg } from './Effects3D';
 
 const TechStack = () => {
     const categories = [
@@ -65,9 +66,15 @@ const TechStack = () => {
             <section style={{
                 padding: '120px 0 80px 0',
                 textAlign: 'center',
-                background: 'linear-gradient(to bottom, var(--bg-light), transparent)'
+                background: 'linear-gradient(to bottom, var(--bg-light), transparent)',
+                position: 'relative',
+                overflow: 'hidden'
             }}>
-                <div className="container">
+                <div className="aurora-orb aurora-orb-blue" style={{ width: '360px', height: '360px', top: '-100px', left: '-80px' }} aria-hidden="true" />
+                <div style={{ position: 'absolute', top: '120px', right: '7%', opacity: 0.7 }} aria-hidden="true">
+                    <Cube3D size={58} />
+                </div>
+                <div className="container" style={{ position: 'relative', zIndex: 2 }}>
                     <span style={{ color: 'var(--primary)', fontWeight: 600, letterSpacing: '1px', textTransform: 'uppercase', fontSize: '0.9rem', marginBottom: '16px', display: 'block' }}>
                         Technology
                     </span>
@@ -99,26 +106,19 @@ const TechStack = () => {
             {/* Tech Grid */}
             <section>
                 <div className="container">
-                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(350px, 1fr))', gap: '30px' }}>
+                    <div className="grid-3">
                         {categories.map((category, index) => (
-                            <div key={index} style={{
-                                padding: '40px',
-                                backgroundColor: 'white',
-                                borderRadius: '16px',
-                                border: '1px solid var(--border)',
-                                transition: 'transform 0.3s ease, box-shadow 0.3s ease',
-                                position: 'relative',
-                                overflow: 'hidden'
-                            }}
-                                onMouseEnter={(e) => {
-                                    e.currentTarget.style.transform = 'translateY(-5px)';
-                                    e.currentTarget.style.boxShadow = '0 20px 40px -5px rgba(0, 0, 0, 0.1)';
-                                    e.currentTarget.style.borderColor = 'var(--primary)';
-                                }}
-                                onMouseLeave={(e) => {
-                                    e.currentTarget.style.transform = 'translateY(0)';
-                                    e.currentTarget.style.boxShadow = 'none';
-                                    e.currentTarget.style.borderColor = 'var(--border)';
+                            <ScrollReveal3D key={index} delay={(index % 3) * 90}>
+                            <TiltCard3D
+                                style={{
+                                    padding: '36px',
+                                    backgroundColor: 'white',
+                                    borderRadius: '18px',
+                                    border: '1px solid var(--border)',
+                                    borderTop: '4px solid var(--primary)',
+                                    position: 'relative',
+                                    overflow: 'hidden',
+                                    height: '100%'
                                 }}
                             >
                                 <div style={{
@@ -151,7 +151,8 @@ const TechStack = () => {
                                         </span>
                                     ))}
                                 </div>
-                            </div>
+                            </TiltCard3D>
+                            </ScrollReveal3D>
                         ))}
                     </div>
                 </div>
@@ -160,14 +161,17 @@ const TechStack = () => {
             {/* Simple CTA */}
             <section style={{ marginTop: '100px', textAlign: 'center' }}>
                 <div className="container">
-                    <div style={{ background: 'var(--text-dark)', borderRadius: '20px', padding: '60px', color: 'white' }}>
-                        <h2 style={{ fontSize: '2.5rem', fontWeight: 700, marginBottom: '20px' }}>Have a specific tech requirement?</h2>
-                        <p style={{ fontSize: '1.1rem', color: 'rgba(255,255,255,0.7)', marginBottom: '30px' }}>
+                    <div style={{ background: 'linear-gradient(135deg, #0F172A 0%, #1E3A8A 65%, #0F172A 100%)', borderRadius: '22px', padding: '60px 32px', color: 'white', position: 'relative', overflow: 'hidden' }}>
+                        <ParticleMeshBg dark density={24} />
+                        <div style={{ position: 'relative', zIndex: 2 }}>
+                        <h2 style={{ fontSize: '2.3rem', fontWeight: 800, marginBottom: '20px' }}>Have a specific tech requirement?</h2>
+                        <p style={{ fontSize: '1.1rem', color: 'rgba(255,255,255,0.78)', marginBottom: '30px' }}>
                             Our engineers are adaptable and can work with your existing stack.
                         </p>
-                        <Link to="/contact" className="btn-primary" style={{ backgroundColor: 'white', color: 'var(--text-dark)', border: 'none' }}>
+                        <Link to="/contact" className="btn-white">
                             Discuss Your Project
                         </Link>
+                        </div>
                     </div>
                 </div>
             </section>

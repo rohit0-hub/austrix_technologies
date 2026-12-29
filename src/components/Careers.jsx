@@ -1,10 +1,12 @@
 import React from 'react';
 import { Mail, Briefcase } from 'lucide-react';
 import SEO from './SEO';
+import { TiltCard3D, ScrollReveal3D } from './Effects3D';
 
 const Careers = () => {
     return (
-        <div style={{ backgroundColor: 'var(--bg-white)', paddingBottom: '100px' }}>
+        <div style={{ backgroundColor: 'var(--bg-white)', paddingBottom: '100px', position: 'relative', overflow: 'hidden' }}>
+            <div className="aurora-orb aurora-orb-blue" style={{ width: '360px', height: '360px', top: '0', right: '-100px' }} aria-hidden="true" />
             <SEO
                 title="Careers"
                 description="Build your career with Austrix Innovations. Explore our engineering culture and share your resume with hr@austrixinnovations.com for future opportunities."
@@ -84,14 +86,16 @@ const Careers = () => {
             {/* No Openings Message */}
             <section style={{ padding: '60px 0' }}>
                 <div className="container" style={{ textAlign: 'center' }}>
-                    <div style={{
+                    <ScrollReveal3D>
+                    <TiltCard3D maxTilt={4} style={{
                         background: 'white',
-                        padding: '60px',
-                        borderRadius: '16px',
+                        padding: '56px 32px',
+                        borderRadius: '20px',
                         border: '1px solid var(--border)',
+                        borderTop: '4px solid var(--primary)',
                         maxWidth: '800px',
                         margin: '0 auto',
-                        boxShadow: '0 10px 30px rgba(0,0,0,0.05)'
+                        boxShadow: 'var(--shadow-md)'
                     }}>
                         <div style={{
                             width: '80px', height: '80px', borderRadius: '50%',
@@ -122,7 +126,8 @@ const Careers = () => {
                                 hr@austrixinnovations.com
                             </a>
                         </div>
-                    </div>
+                    </TiltCard3D>
+                    </ScrollReveal3D>
                 </div>
             </section>
 
