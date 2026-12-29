@@ -898,7 +898,7 @@ export const HeroScene3D = () => {
                         <div className="hero-globe-telemetry">
                           <span>NAGPUR · IN</span>
                           <span>ALL SOFTWARE</span>
-                          <span>24/7 OPS</span>
+                          <span>LIVE SYSTEMS</span>
                         </div>
                       </div>
                     ) : (

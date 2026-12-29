@@ -10,14 +10,14 @@ const About = () => {
         {
             name: "Anita Tembhurne",
             role: "Founder & Director",
-            bio: "With over two decades of experience in business leadership, Anita founded Austrix Innovations with a singular vision: to create a technology company that prioritizes people and purpose. Her journey from a visionary entrepreneur to leading a successful tech firm is a testament to resilience and strategic foresight.",
-            quote: "Innovation is not just about technology; it's about solving real human problems with empathy and precision."
+            bio: "Anita leads Austrix Innovations with a clear focus on building dependable software, long-term client relationships, and a people-first culture. Under her direction, the company has grown across both IT solutions and BFSI talent development.",
+            quote: "Good software is built on trust — clear communication, honest timelines, and standing behind every project we deliver."
         },
         {
             name: "Ayush Tembhurne",
             role: "Co-Founder & CTO",
-            bio: "A technologist at heart, Ayush brings deep technical expertise and a passion for cutting-edge solutions. Having architected complex systems for global enterprises, he ensures that Austrix stays ahead of the curve. His technical leadership translates complex requirements into scalable, robust software.",
-            quote: "We don't just write code; we engineer future-proof solutions that empower businesses to scale without limits."
+            bio: "Ayush drives technology strategy and product engineering at Austrix Innovations — overseeing our flagship EduTechno School OS SaaS, multi-portal HRMS and payroll systems, custom web and mobile apps, and cloud architecture for growing businesses.",
+            quote: "We build practical, maintainable software designed to solve real operational problems and keep working reliably long after launch."
         }
     ];
 
@@ -176,6 +176,7 @@ const About = () => {
                                             <img
                                                 src={division.logo}
                                                 alt={`${division.name} logo`}
+                                                width="140"
                                                 height="40"
                                                 loading="lazy"
                                                 decoding="async"
@@ -280,7 +281,7 @@ const About = () => {
                             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '20px' }}>
                                 <div style={{ maxWidth: '680px', display: 'flex', gap: '18px', alignItems: 'flex-start', flexWrap: 'wrap' }}>
                                     <div className="card-logo-box" style={{ width: '56px', height: '56px' }}>
-                                        <img src={saasProduct.logo} alt="EduTechno logo" loading="lazy" decoding="async" />
+                                        <img src={saasProduct.logo} alt="EduTechno logo" width="44" height="44" loading="lazy" decoding="async" />
                                     </div>
                                     <div style={{ flex: 1, minWidth: '220px' }}>
                                         <span className="section-eyebrow" style={{ marginBottom: '8px' }}>
@@ -326,6 +327,8 @@ const About = () => {
                             <img
                                 src="https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&q=80&w=900"
                                 alt="Austrix Innovations Workspace"
+                                width="900"
+                                height="675"
                                 loading="lazy"
                                 decoding="async"
                                 style={{ width: '100%', height: '100%', objectFit: 'cover' }}

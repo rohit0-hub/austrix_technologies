@@ -30,9 +30,14 @@ const Footer = () => {
                                 </div>
                             </div>
                         </div>
-                        <p style={{ color: 'var(--text-body)', fontSize: '0.92rem', maxWidth: '300px', lineHeight: 1.65 }}>
-                            Parent technology group powering custom IT solutions, CRM automation, mobile apps, and specialized BFSI training through Austrix BFSI Academy.
+                        <p style={{ color: 'var(--text-body)', fontSize: '0.92rem', maxWidth: '300px', lineHeight: 1.65, marginBottom: '16px' }}>
+                            Parent technology group building all types of custom software, our flagship EduTechno School OS, and BFSI talent programs through Austrix BFSI Academy.
                         </p>
+                        <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', fontSize: '0.84rem', color: 'var(--text-light)' }}>
+                            <span>Plot 88, Kadbi Square, Kamptee Rd, Nagpur 440014</span>
+                            <a href="tel:+919970070314" style={{ color: 'var(--text-dark)', textDecoration: 'none', fontWeight: 500 }}>+91 9970070314</a>
+                            <a href="mailto:contact@austrixinnovations.com" style={{ color: 'var(--primary)', textDecoration: 'none', fontWeight: 500 }}>contact@austrixinnovations.com</a>
+                        </div>
                     </div>
 
                     <div>

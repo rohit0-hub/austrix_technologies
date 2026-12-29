@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 
 const SITE_URL = 'https://www.austrixinnovations.com';
 const SITE_NAME = 'Austrix Innovations';
-const DEFAULT_IMAGE = `${SITE_URL}/ausatlogo.jpeg`;
+const DEFAULT_IMAGE = `${SITE_URL}/og-banner.png`;
 
 const upsertMeta = (attr, key, content) => {
   if (!content) return;

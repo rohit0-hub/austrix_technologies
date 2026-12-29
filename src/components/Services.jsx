@@ -129,6 +129,8 @@ const Services = () => {
                                     <img
                                         src={service.image}
                                         alt={service.title}
+                                        width="700"
+                                        height="350"
                                         loading="lazy"
                                         decoding="async"
                                         style={{ width: '100%', height: '100%', objectFit: 'cover' }}

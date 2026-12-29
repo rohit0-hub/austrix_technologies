@@ -41,6 +41,8 @@ const Careers = () => {
                             <img
                                 src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&q=80&w=800"
                                 alt="Team Collaboration at Austrix Innovations"
+                                width="800"
+                                height="533"
                                 loading="lazy"
                                 decoding="async"
                                 style={{ width: '100%', display: 'block' }}
@@ -59,10 +61,10 @@ const Careers = () => {
 
                             <ul style={{ listStyle: 'none', padding: 0 }}>
                                 {[
-                                    { title: "Global Impact", desc: "Work on projects that reach users worldwide." },
-                                    { title: "Growth & Mentorship", desc: "Direct access to senior engineers and continuous learning paths." },
-                                    { title: "Flexible Culture", desc: "We prioritize output over hours. Work in a way that suits you." },
-                                    { title: "Cutting-Edge Tech", desc: "We don't settle for legacy. We use the latest and greatest tools." }
+                                    { title: "Real-World Products", desc: "Build live SaaS platforms, HRMS suites, mobile apps, and business websites used every day." },
+                                    { title: "Growth & Mentorship", desc: "Work closely with founders and team leads with hands-on ownership." },
+                                    { title: "Practical Culture", desc: "We value clear communication, clean output, and dependable execution." },
+                                    { title: "Modern Engineering", desc: "Work with React, Node.js, Java, mobile frameworks, and cloud tooling." }
                                 ].map((point, i) => (
                                     <li key={i} style={{ marginBottom: '24px', display: 'flex', gap: '16px' }}>
                                         <div style={{

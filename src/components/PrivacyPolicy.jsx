@@ -17,7 +17,7 @@ const PrivacyPolicy = () => {
                 <h1 style={{ fontSize: '2.5rem', fontWeight: 700, marginBottom: '40px' }}>Privacy Policy</h1>
 
                 <div style={{ lineHeight: 1.6, color: 'var(--text-body)' }}>
-                    <p style={{ marginBottom: '20px' }}>Last updated: February 14, 2026</p>
+                    <p style={{ marginBottom: '20px' }}>Last updated: December 29, 2026</p>
 
                     <h2 style={{ fontSize: '1.5rem', fontWeight: 600, color: 'var(--text-dark)', marginTop: '30px', marginBottom: '16px' }}>1. Introduction</h2>
                     <p style={{ marginBottom: '20px' }}>

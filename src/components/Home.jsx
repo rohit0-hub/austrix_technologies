@@ -24,14 +24,46 @@ import SEO from './SEO';
 import { TiltCard3D, ScrollReveal3D, ParticleMeshBg, Cube3D, InfiniteMarquee } from './Effects3D';
 import { clients, testimonials, divisions, bfsiPartners, saasProduct } from '../data/companyData';
 
+const faqs = [
+    {
+        q: 'What types of software does Austrix Innovations build?',
+        a: 'We build all types of custom software — business websites, Android and iOS mobile apps, SaaS platforms, School & Business ERPs, HRMS & payroll suites, custom CRMs, workflow automation, APIs, and cloud deployments.'
+    },
+    {
+        q: 'What is EduTechno?',
+        a: 'EduTechno (edutechno.in) is Austrix Innovations’ own AI-powered, cloud-based School Operating System and ERP covering admissions, fees, one-tap attendance, timetables, report cards, HR/payroll, transport, and dedicated portals for directors, teachers, parents, and students.'
+    },
+    {
+        q: 'Do you provide support after the software goes live?',
+        a: 'Yes. We focus on on-time delivery and 100% ongoing technical support, handling updates, bug fixes, hosting guidance, and feature enhancements after launch.'
+    },
+    {
+        q: 'Where is Austrix Innovations located and how can we start a project?',
+        a: 'Our office is at Plot 88, Post Kadbi Square, Kamptee Road, Nagpur, Maharashtra 440014. You can reach us at +91 9970070314, email contact@austrixinnovations.com, or submit your requirement on the Contact page.'
+    }
+];
+
+const faqSchema = {
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((item) => ({
+        '@type': 'Question',
+        name: item.q,
+        acceptedAnswer: {
+            '@type': 'Answer',
+            text: item.a
+        }
+    }))
+};
+
 const Home = () => {
     return (
         <div style={{ backgroundColor: 'var(--bg-white)' }}>
             <SEO
-                description="Austrix Innovations is a Nagpur-based IT solutions & SaaS company — creator of EduTechno (AI-powered School ERP), custom web & mobile apps, and field sales automation CRMs. Parent company of Austrix BFSI Academy."
-                keywords="Austrix Innovations, EduTechno, school management software India, AI school ERP SaaS, IT company Nagpur, custom CRM development, field sales automation CRM, mobile app development, Sunsy Solar CRM, Austrix BFSI Academy"
+                description="Austrix Innovations is a Nagpur-based IT solutions & SaaS company — creator of EduTechno (AI-powered School ERP), custom web & mobile apps, HRMS & payroll suites, and all types of business software. Parent company of Austrix BFSI Academy."
+                keywords="Austrix Innovations, EduTechno, software company Nagpur, custom software development India, HRMS payroll software, school management software India, AI school ERP SaaS, mobile app development, Austrix BFSI Academy"
                 path="/"
                 breadcrumbs={[{ name: 'Home', path: '/' }]}
+                schema={faqSchema}
             />
             {/* 1. Hero Section — 100% IT Focus */}
             <Hero />
@@ -72,6 +104,8 @@ const Home = () => {
                                 <img
                                     src={client.logo}
                                     alt={`${client.name} logo`}
+                                    width="36"
+                                    height="36"
                                     className="trust-logo-img"
                                     loading="lazy"
                                     decoding="async"
@@ -92,6 +126,8 @@ const Home = () => {
                             <img
                                 src={saasProduct.logo}
                                 alt={`${saasProduct.name} logo`}
+                                width="36"
+                                height="36"
                                 className="trust-logo-img"
                                 loading="lazy"
                                 decoding="async"
@@ -112,6 +148,8 @@ const Home = () => {
                             <img
                                 src="/logos/austrixbfsi.svg"
                                 alt="Austrix BFSI Academy logo"
+                                width="150"
+                                height="34"
                                 className="trust-logo-img-wide"
                                 loading="lazy"
                                 decoding="async"
@@ -173,6 +211,8 @@ const Home = () => {
                             <img
                                 src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&q=80&w=900"
                                 alt="Austrix Innovations IT Team Collaborating"
+                                width="900"
+                                height="675"
                                 loading="lazy"
                                 decoding="async"
                                 style={{ width: '100%', height: '100%', objectFit: 'cover' }}
@@ -248,7 +288,7 @@ const Home = () => {
                                         }}
                                     >
                                         <div style={{ height: '210px', overflow: 'hidden' }}>
-                                            <img src={item.image} alt={item.title} loading="lazy" decoding="async" className="service-card-image" />
+                                            <img src={item.image} alt={item.title} width="700" height="210" loading="lazy" decoding="async" className="service-card-image" />
                                         </div>
                                         <div style={{ padding: '24px' }}>
                                             <h3 style={{ color: 'var(--text-dark)', fontSize: '1.18rem', fontWeight: 700, marginBottom: '8px' }}>
@@ -337,7 +377,7 @@ const Home = () => {
                             }}>
                                 <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
                                     <div className="card-logo-box">
-                                        <img src={saasProduct.logo} alt="EduTechno logo" loading="lazy" decoding="async" />
+                                        <img src={saasProduct.logo} alt="EduTechno logo" width="38" height="38" loading="lazy" decoding="async" />
                                     </div>
                                     <div>
                                         <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.68rem', fontWeight: 500, color: 'var(--primary)', letterSpacing: '0.09em', textTransform: 'uppercase' }}>
@@ -693,6 +733,7 @@ const Home = () => {
                                             <img
                                                 src={division.logo}
                                                 alt={`${division.name} logo`}
+                                                width="140"
                                                 height="42"
                                                 loading="lazy"
                                                 decoding="async"
@@ -935,6 +976,48 @@ const Home = () => {
                                 </p>
                             </TiltCard3D>
                             </ScrollReveal3D>
+                        ))}
+                    </div>
+                </div>
+            </section>
+
+            {/* 10.5. FAQ Section — Authentic Buyer Questions + Google FAQPage Schema */}
+            <section id="faq" className="section-padding" style={{ backgroundColor: 'var(--bg-light)', borderTop: '1px solid var(--border)' }}>
+                <div className="container" style={{ maxWidth: '880px' }}>
+                    <div style={{ textAlign: 'center', marginBottom: '48px' }}>
+                        <span className="section-eyebrow">FAQ</span>
+                        <h2 className="section-title">Common Questions</h2>
+                        <p className="section-subtitle">
+                            Straight answers about what we build, how we support clients, and how to get started.
+                        </p>
+                    </div>
+
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
+                        {faqs.map((item) => (
+                            <details
+                                key={item.q}
+                                style={{
+                                    background: 'var(--bg-surface)',
+                                    border: '1px solid var(--border)',
+                                    borderRadius: '10px',
+                                    padding: '20px 24px',
+                                    boxShadow: 'var(--shadow-sm)'
+                                }}
+                            >
+                                <summary style={{
+                                    fontFamily: 'var(--font-display)',
+                                    fontSize: '1.06rem',
+                                    fontWeight: 600,
+                                    color: 'var(--text-dark)',
+                                    cursor: 'pointer',
+                                    listStylePosition: 'outside'
+                                }}>
+                                    {item.q}
+                                </summary>
+                                <p style={{ marginTop: '12px', color: 'var(--text-body)', fontSize: '0.95rem', lineHeight: 1.7 }}>
+                                    {item.a}
+                                </p>
+                            </details>
                         ))}
                     </div>
                 </div>

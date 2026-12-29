@@ -105,6 +105,8 @@ const Contact = () => {
                             <img
                                 src="https://images.unsplash.com/photo-1516387938699-a93567ec168e?auto=format&fit=crop&q=80&w=600"
                                 alt="Austrix Innovations Modern Workspace"
+                                width="600"
+                                height="300"
                                 loading="lazy"
                                 decoding="async"
                                 style={{ width: '100%', height: '100%', objectFit: 'cover' }}
@@ -118,7 +120,7 @@ const Contact = () => {
                                 </div>
                                 <div>
                                     <h3 style={{ fontSize: '1.1rem', fontWeight: 600, color: 'var(--text-dark)', marginBottom: '4px' }}>Email Us</h3>
-                                    <p style={{ color: 'var(--text-body)' }}>hello@austrix.com</p>
+                                    <a href="mailto:contact@austrixinnovations.com" style={{ color: 'var(--primary)', textDecoration: 'none', fontWeight: 500 }}>contact@austrixinnovations.com</a>
                                 </div>
                             </div>
 
@@ -128,7 +130,7 @@ const Contact = () => {
                                 </div>
                                 <div>
                                     <h3 style={{ fontSize: '1.1rem', fontWeight: 600, color: 'var(--text-dark)', marginBottom: '4px' }}>Call Us</h3>
-                                    <p style={{ color: 'var(--text-body)' }}>+91 9970070314</p>
+                                    <a href="tel:+919970070314" style={{ color: 'var(--primary)', textDecoration: 'none', fontWeight: 500 }}>+91 9970070314</a>
                                 </div>
                             </div>
 
@@ -138,7 +140,7 @@ const Contact = () => {
                                 </div>
                                 <div>
                                     <h3 style={{ fontSize: '1.1rem', fontWeight: 600, color: 'var(--text-dark)', marginBottom: '4px' }}>Visit Us</h3>
-                                    <p style={{ color: 'var(--text-body)' }}>plot 88 post kadbi square kamptee road nagpur, 440014</p>
+                                    <p style={{ color: 'var(--text-body)' }}>Plot 88, Post Kadbi Square, Kamptee Road, Nagpur, Maharashtra 440014</p>
                                 </div>
                             </div>
                         </div>
