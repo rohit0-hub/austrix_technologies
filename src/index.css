@@ -1457,7 +1457,7 @@ body::after {
 .hero-deck-viewport {
   position: relative;
   width: 100%;
-  height: 392px;
+  height: 432px;
   perspective: 1400px;
   transform-style: preserve-3d;
 }
@@ -1503,12 +1503,12 @@ body::after {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 14px;
+  gap: 12px;
   background: radial-gradient(circle at 80% 20%, rgba(31, 122, 134, 0.18), rgba(7, 11, 12, 0.62) 72%);
   border: 1px solid rgba(196, 214, 217, 0.14);
   border-radius: 10px;
-  padding: 18px;
-  margin-bottom: 14px;
+  padding: 16px;
+  margin-bottom: 12px;
 }
 
 .hero-slide-brand-row {
@@ -1681,23 +1681,13 @@ body::after {
 
 @media (max-width: 991px) {
   .hero-deck-viewport {
-    height: 386px;
-  }
-
-  .hero-3d-badge-top {
-    top: -26px;
-    left: 0;
-  }
-
-  .hero-3d-badge-bottom {
-    bottom: -24px;
-    right: 0;
+    height: 428px;
   }
 }
 
 @media (max-width: 520px) {
   .hero-deck-viewport {
-    height: 396px;
+    height: 436px;
   }
 
   .hero-deck-card:not(.is-active) {

@@ -1,7 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
 import {
-  CheckCircle2,
-  ShieldCheck,
   ArrowUpRight,
   ChevronLeft,
   ChevronRight,
@@ -698,7 +696,7 @@ const HERO_SLIDES = [
     title: 'Karna Digit — 3-Portal HRMS',
     status: 'Live',
     logo: '/logos/karnadigit.png',
-    summary: 'Corporate website paired with full Admin HR/Payroll and a phone-first Employee Self-Service portal.',
+    summary: 'Corporate website with full Admin HR/Payroll and mobile Employee Self-Service portal.',
     chips: ['Attendance', 'Leave & LWP', 'PF / TDS Payroll', 'PDF Payslips'],
     footerLabel: 'Client Deliverable',
     footerTitle: 'karnadigititservices.in',
@@ -981,17 +979,6 @@ export const HeroScene3D = () => {
               </div>
             );
           })}
-        </div>
-
-        {/* Floating Satellite Tags */}
-        <div className="hero-3d-float-badge hero-3d-badge-top">
-          <CheckCircle2 size={14} color="#0F4C54" />
-          <span>On-Time Delivery</span>
-        </div>
-
-        <div className="hero-3d-float-badge hero-3d-badge-bottom">
-          <ShieldCheck size={14} color="#0F4C54" />
-          <span>100% Dedicated Support</span>
         </div>
       </div>
 
