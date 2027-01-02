@@ -25,7 +25,10 @@ const Contact = () => {
         setStatus('');
 
         try {
-            const response = await fetch(`${import.meta.env.VITE_API_BASE_URL}/api/contact`, {
+            const apiBase = import.meta.env.DEV && import.meta.env.VITE_API_BASE_URL
+                ? import.meta.env.VITE_API_BASE_URL.replace(/\/$/, '')
+                : '';
+            const response = await fetch(`${apiBase}/api/contact`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(formData),
