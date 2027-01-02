@@ -8,9 +8,10 @@ const Navbar = () => {
 
   const navLinks = [
     { name: 'Home', path: '/' },
-    { name: 'About', path: '/about' },
+    { name: 'Work', path: '/work' },
     { name: 'Services', path: '/services' },
     { name: 'Tech Stack', path: '/tech-stack' },
+    { name: 'About', path: '/about' },
     { name: 'Careers', path: '/careers' },
   ];
 
@@ -66,7 +67,7 @@ const Navbar = () => {
             </NavLink>
           ))}
           <Link to="/contact" className="btn-primary" style={{ padding: '10px 22px', fontSize: '14px' }}>
-            Get Started
+            Get Estimate
           </Link>
         </div>
 
@@ -129,7 +130,7 @@ const Navbar = () => {
             style={{ width: '100%' }}
             onClick={() => setIsOpen(false)}
           >
-            Get Started
+            Get Estimate
           </Link>
         </div>
       )}

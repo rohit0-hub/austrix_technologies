@@ -46,11 +46,11 @@ const Hero = () => {
                     </p>
 
                     <div className="hero-actions">
-                        <Link to="/services" className="btn-primary">
-                            Explore Services <ArrowRight size={16} />
+                        <Link to="/contact" className="btn-primary">
+                            Get Free Estimate <ArrowRight size={16} />
                         </Link>
-                        <Link to="/contact" className="btn-secondary">
-                            Start a Project
+                        <Link to="/work" className="btn-secondary">
+                            View Case Studies
                         </Link>
                     </div>
 
@@ -59,10 +59,10 @@ const Hero = () => {
                             <CheckCircle2 size={15} color="var(--primary)" /> On-Time Delivery
                         </span>
                         <span style={{ display: 'inline-flex', alignItems: 'center', gap: '7px', color: 'var(--text-dark)', fontWeight: 500 }}>
-                            <ShieldCheck size={15} color="var(--primary)" /> 100% Support
+                            <ShieldCheck size={15} color="var(--primary)" /> NDA &amp; Full IP Ownership
                         </span>
                         <span style={{ display: 'inline-flex', alignItems: 'center', gap: '7px', color: 'var(--text-dark)', fontWeight: 500 }}>
-                            <Smartphone size={15} color="var(--primary)" /> Web, Mobile &amp; CRM
+                            <Smartphone size={15} color="var(--primary)" /> India · US · UK · UAE
                         </span>
                     </div>
                 </div>

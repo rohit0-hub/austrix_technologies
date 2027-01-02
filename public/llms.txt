@@ -26,11 +26,16 @@
 
 ## Key Pages
 - [Home](https://www.austrixinnovations.com/)
+- [Case Studies & Work](https://www.austrixinnovations.com/work)
 - [About](https://www.austrixinnovations.com/about)
 - [Services](https://www.austrixinnovations.com/services)
 - [Tech Stack](https://www.austrixinnovations.com/tech-stack)
 - [Careers](https://www.austrixinnovations.com/careers)
-- [Contact](https://www.austrixinnovations.com/contact)
+- [Contact & Project Estimator](https://www.austrixinnovations.com/contact)
+
+## Global Delivery & Trust
+- Serves India, United States, United Kingdom, Europe, and Middle East (daily timezone overlap).
+- Supports NDA before discovery, 100% IP & source code ownership, milestone-based billing (USD / INR via Bank Wire, Wise, Payoneer, UPI), and a 30-day post-launch warranty.
 
 ## Contact
 - Address: Lal Godam, in front of RTO Office, Teka Naka, Nagpur, Maharashtra 440026, India

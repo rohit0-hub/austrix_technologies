@@ -3,8 +3,10 @@ import { Link } from 'react-router-dom';
 import {
     ArrowRight,
     CheckCircle,
+    CheckCircle2,
     Clock,
     Shield,
+    ShieldCheck,
     Zap,
     ExternalLink,
     Star,
@@ -23,6 +25,8 @@ import Hero from './Hero';
 import SEO from './SEO';
 import { TiltCard3D, ScrollReveal3D, ParticleMeshBg, Cube3D, InfiniteMarquee } from './Effects3D';
 import { clients, testimonials, divisions, bfsiPartners, saasProduct } from '../data/companyData';
+import { engagementModels, trustCommitments } from '../data/caseStudies';
+import ProjectEstimator from './ProjectEstimator';
 
 const faqs = [
     {
@@ -30,16 +34,24 @@ const faqs = [
         a: 'We build all types of custom software — business websites, Android and iOS mobile apps, SaaS platforms, School & Business ERPs, HRMS & payroll suites, custom CRMs, workflow automation, APIs, and cloud deployments.'
     },
     {
+        q: 'Do you work with international clients (US, UK, Europe, Middle East)?',
+        a: 'Yes. We work with startups, growing businesses, and partner agencies across India, the US, UK, Europe, and the Middle East with daily timezone overlap, milestone-based billing (USD / INR via Bank Wire, Wise, Payoneer, or UPI), and direct CTO/engineer communication.'
+    },
+    {
+        q: 'Do you sign NDAs and transfer full source code ownership?',
+        a: 'Yes. We gladly sign a mutual NDA before discovery discussions, and 100% of the source code, cloud configurations, and intellectual property belong to you upon delivery.'
+    },
+    {
         q: 'What is EduTechno?',
         a: 'EduTechno (edutechno.in) is Austrix Innovations’ own AI-powered, cloud-based School Operating System and ERP covering admissions, fees, one-tap attendance, timetables, report cards, HR/payroll, transport, and dedicated portals for directors, teachers, parents, and students.'
     },
     {
         q: 'Do you provide support after the software goes live?',
-        a: 'Yes. We focus on on-time delivery and 100% ongoing technical support, handling updates, bug fixes, hosting guidance, and feature enhancements after launch.'
+        a: 'Yes. Every production launch includes a 30-day stabilization warranty plus optional ongoing support for updates, bug fixes, hosting guidance, and feature enhancements.'
     },
     {
         q: 'Where is Austrix Innovations located and how can we start a project?',
-        a: 'Our office is at Lal Godam, in front of RTO Office, Teka Naka, Nagpur, Maharashtra 440026. You can reach us at +91 9970070314, email info@austrixinnovations.com, or submit your requirement on the Contact page.'
+        a: 'Our headquarters is at Lal Godam, in front of RTO Office, Teka Naka, Nagpur, Maharashtra 440026, India. You can reach us at +91 9970070314 (Call/WhatsApp), email info@austrixinnovations.com, or submit your scope using our interactive estimator and Contact page.'
     }
 ];
 
@@ -576,6 +588,28 @@ const Home = () => {
                                     >
                                         {client.displayUrl} <ExternalLink size={13} />
                                     </a>
+                                    {(client.name === 'Sunsy Solar' || client.name === 'Karna Digit IT Services') && (
+                                        <Link
+                                            to={client.name === 'Sunsy Solar' ? '/work#sunsysolar' : '/work#karnadigit'}
+                                            style={{
+                                                display: 'inline-flex',
+                                                alignItems: 'center',
+                                                gap: '5px',
+                                                color: '#0B1112',
+                                                background: '#FFFFFF',
+                                                fontFamily: 'var(--font-mono)',
+                                                fontWeight: 600,
+                                                fontSize: '0.7rem',
+                                                padding: '6px 11px',
+                                                borderRadius: '5px',
+                                                textDecoration: 'none',
+                                                marginLeft: 'auto',
+                                                letterSpacing: '0.03em'
+                                            }}
+                                        >
+                                            Case Study <ArrowRight size={11} />
+                                        </Link>
+                                    )}
                                     {client.extraLink && (
                                         <a
                                             href={client.extraLink.url}
@@ -932,7 +966,56 @@ const Home = () => {
                 </div>
             </section>
 
-            {/* 10. Our Proven Process */}
+            {/* 9.5. Global Trust & Engagement Models */}
+            <section id="engagement" className="section-padding" style={{ backgroundColor: 'var(--bg-white)', borderTop: '1px solid var(--border)' }}>
+                <div className="container">
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: '20px', marginBottom: '44px' }}>
+                        <div style={{ maxWidth: '640px' }}>
+                            <span className="section-eyebrow">Built for Global Trust</span>
+                            <h2 className="section-title" style={{ marginBottom: '12px' }}>How We Work With India &amp; International Clients</h2>
+                            <p className="section-subtitle">
+                                Transparent milestone delivery, NDA protection, and flexible billing in USD or INR — engineered to remove the guesswork from hiring a software partner.
+                            </p>
+                        </div>
+                        <Link to="/work" className="btn-secondary">
+                            Inspect Case Studies <ArrowRight size={16} />
+                        </Link>
+                    </div>
+
+                    <div className="grid-4" style={{ marginBottom: '32px' }}>
+                        {trustCommitments.map((item) => (
+                            <div key={item.title} className="trust-light-card">
+                                <ShieldCheck size={20} color="var(--primary)" style={{ marginBottom: '12px' }} />
+                                <h3>{item.title}</h3>
+                                <p>{item.desc}</p>
+                            </div>
+                        ))}
+                    </div>
+
+                    <div className="grid-3">
+                        {engagementModels.map((model) => (
+                            <div key={model.code} className="eng-card">
+                                <div className="eng-code eng-code-light">{model.code}</div>
+                                <h3>{model.title}</h3>
+                                <div className="eng-billing eng-billing-light">{model.billing}</div>
+                                <p>{model.desc}</p>
+                                <ul className="eng-points">
+                                    {model.points.map((pt) => (
+                                        <li key={pt}>
+                                            <CheckCircle2 size={15} color="var(--primary)" style={{ flexShrink: 0 }} /> {pt}
+                                        </li>
+                                    ))}
+                                </ul>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            </section>
+
+            {/* 10. Interactive Project Scope Estimator & Live Global Time Overlap */}
+            <ProjectEstimator />
+
+            {/* 10.2. Our Proven Process */}
             <section className="section-padding" style={{ backgroundColor: 'var(--bg-white)' }}>
                 <div className="container">
                     <div style={{ textAlign: 'center', maxWidth: '680px', margin: '0 auto 56px auto' }}>

@@ -86,11 +86,12 @@ const Footer = () => {
                         <h4 style={{ fontWeight: 700, fontSize: '0.95rem', marginBottom: '18px', color: 'var(--text-dark)' }}>Quick Links</h4>
                         <div style={{ display: 'flex', flexDirection: 'column', gap: '11px' }}>
                             <Link to="/" style={linkStyle}>Home</Link>
-                            <Link to="/about" style={linkStyle}>About Us</Link>
+                            <Link to="/work" style={linkStyle}>Case Studies</Link>
                             <Link to="/services" style={linkStyle}>IT Services</Link>
                             <Link to="/tech-stack" style={linkStyle}>Tech Stack</Link>
+                            <Link to="/about" style={linkStyle}>About Us</Link>
                             <Link to="/careers" style={linkStyle}>Careers</Link>
-                            <Link to="/contact" style={linkStyle}>Contact</Link>
+                            <Link to="/contact" style={linkStyle}>Contact &amp; Quote</Link>
                         </div>
                     </div>
 
@@ -136,7 +137,7 @@ const Footer = () => {
                     fontSize: '0.85rem'
                 }}>
                     <span>&copy; {new Date().getFullYear()} Austrix Innovations. All Rights Reserved.</span>
-                    <span>IT Solutions &amp; BFSI Ventures</span>
+                    <span>Serving India, US, UK, Europe &amp; Middle East · IT Solutions &amp; BFSI Ventures</span>
                 </div>
             </div>
         </footer>

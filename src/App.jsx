@@ -7,6 +7,8 @@ import Services from './components/Services';
 import TechStack from './components/TechStack';
 import Careers from './components/Careers';
 import Contact from './components/Contact';
+import CaseStudies from './components/CaseStudies';
+import WhatsAppWidget from './components/WhatsAppWidget';
 import Footer from './components/Footer';
 import { ScrollProgressRail, CursorSpotlight, AmbientBackdrop } from './components/Effects3D';
 
@@ -39,6 +41,7 @@ function App() {
             <Route path="/" element={<Home />} />
             <Route path="/about" element={<About />} />
             <Route path="/services" element={<Services />} />
+            <Route path="/work" element={<CaseStudies />} />
             <Route path="/tech-stack" element={<TechStack />} />
             <Route path="/careers" element={<Careers />} />
             <Route path="/contact" element={<Contact />} />
@@ -47,6 +50,7 @@ function App() {
           </Routes>
         </main>
         <Footer />
+        <WhatsAppWidget />
       </div>
     </Router>
   );
